@@ -1,0 +1,18 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+;(async()=>{let b=await chromium.launch({channel:'chrome',headless:true});try{
+let c=await b.newContext(),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.stack));await p.goto('http://127.0.0.1:4318');console.log(await p.title(),errors)
+await p.locator('section button').click({timeout:3000});await p.locator('article .cta').click()
+await p.evaluate(()=>{for(let en of [false,true]){s=empty();s.en=en;for(let i=0;i<15;i++){start(i);for(let n of [1,2]){start(i,n);answer(2);if(s.done[i])throw Error('early award');answer(1)}start(i,3)}if(!valid(s)||Object.keys(s.done).length!==15)throw Error('progress')
+for(let i=0;i<24;i++){pick(i,8);go(11);pick(i,9);for(let k=0;k<27;k++){historyLog=[k%3,Math.floor(k/3)%3,Math.floor(k/9)];talk(people()[i])}}
+for(let i=0;i<8;i++){mode=i;go(10)}
+beginExam();while(pos<exam.length){marks.push(pos!==2);pos++;go(12)}beginExam(true);if(exam.length!==1)throw Error('retry')
+if(valid({...s,notes:{99:'x'}}))throw Error('backup')
+} s=empty();go(1)})
+await p.locator('input').fill('horgony');assert.equal(await p.locator('.tile').count(),1)
+await p.evaluate(()=>go(4));await p.locator('textarea').first().fill('<b>árvíz</b>');await p.reload();await p.evaluate(()=>go(4));assert.equal(await p.locator('textarea').first().inputValue(),'<b>árvíz</b>')
+await p.evaluate(()=>go(6));let down=p.waitForEvent('download');await p.getByText('JSON ↓').click();let file=await (await down).path();p.on('dialog',d=>d.accept());await p.evaluate(()=>{s=empty();go(6)});await p.locator('input[type=file]').setInputFiles(file);await p.waitForSelector('textarea',{timeout:3000});assert.equal(await p.locator('textarea').first().inputValue(),'<b>árvíz</b>')
+for(let width of [360,768,1440]){await p.setViewportSize({width,height:900});for(let i=0;i<14;i++){let w=await p.evaluate(i=>{go(i);return document.body.scrollWidth},i);assert(w<=width,'overflow '+width+' '+i+' '+w)}}
+console.log('flows, branches, search, backup, journal, responsive widths passed',errors)
+await p.evaluate(()=>navigator.serviceWorker.ready);await c.setOffline(true);await p.reload();assert.equal(await p.locator('section button').count(),1);assert.deepEqual(errors,[]);console.log('offline passed')
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})
+
