@@ -17,3 +17,12 @@ Leckesorrendben. A és B szerkesztői besorolás, P gyakorlati útmutató. A for
 13. https://openstax.org/books/psychology/pages/11-summary
 14. https://www.pon.harvard.edu/daily/negotiation-skills-daily/when-to-make-the-first-offer-in-negotiation/
 15. https://www.apa.org/news/podcasts/speaking-of-psychology/memory-manipulated
+
+16. https://www.pon.harvard.edu/tag/interest-based-negotiation/
+17. https://www.pon.harvard.edu/daily/business-negotiations/contingency-contracts-in-business-negotiations-agreeing-to-disagree/
+18. https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/
+19. https://www.pon.harvard.edu/daily/dealmaking-daily/the-benefits-of-multiple-offers/
+20. https://www.cci.health.wa.gov.au/-/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---04---How-to-Behave-More-Assertively.pdf#page=7
+21. https://www.pon.harvard.edu/daily/conflict-resolution/ask-a-negotiation-expert-negotiation-means-sometimes-having-to-say-youre-sorry-nb/
+
+Az esettanulmányok, pénzösszegek és párbeszédek szemléltető fikciók. A hivatkozások az alapelvhez adnak hátteret.

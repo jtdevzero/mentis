@@ -34,48 +34,920 @@ article .wide{padding:18px;background:var(--bg)}article .wide:hover{border-color
 @media(max-width:1049px){nav{display:flex;overflow:auto;gap:5px;margin-bottom:6px}nav button{gap:7px;white-space:nowrap;min-height:40px;padding:8px 10px;font-size:14px}}
 @media(max-width:760px){header{height:65px}section{flex-direction:column;padding:14px 22px 26px;align-items:flex-start}section>div{width:100%}#iris{position:relative;align-self:center;width:100%;height:193px}section h1{font-size:37px}section p{margin:14px 0 18px;font-size:16px}.quick{grid-template-columns:1fr}.quick .tile{min-height:90px;padding:16px 20px}.quick .tile b{margin-top:5px;font-size:19px}.quick .badge{width:98px;height:98px}.row button{max-width:100%}small{font-size:11px}}
 
-</style><header><strong onclick="go(0)"><span class=mint>◈</span> MENTIS</strong><span style="flex:1"></span><small class=gold id=xp></small><button onclick="s.en=!s.en;go(page)" id=lang></button><button onclick="s.light=!s.light;go(page)" aria-label="Theme">◐</button></header><nav></nav><main></main><output role=status></output>
+
+.reading{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 0}.reading p{color:var(--ink);font-size:clamp(17px,1.3vw,19px);line-height:1.82;max-width:68ch}.reading h3{margin:28px 0 0}.recall{margin:30px 0;padding:24px;border:1px solid var(--line);background:var(--bg);border-radius:16px}.recall h3{margin:12px 0 20px;line-height:1.4}.recall details{padding-bottom:0}.recall small{color:var(--gold)}</style><header><strong onclick="go(0)"><span class=mint>◈</span> MENTIS</strong><span style="flex:1"></span><small class=gold id=xp></small><button onclick="s.en=!s.en;go(page)" id=lang></button><button onclick="s.light=!s.light;go(page)" aria-label="Theme">◐</button></header><nav></nav><main></main><output role=status></output>
 <script>const data=[["Megtévesztés","Mit árul el egy pillantás?","Megfigyelés","Feltevés","Ellenőrzés","A kollégád félrenéz, amikor a késésről kérdezed. Mit írnál a jegyzőkönyvbe?","„Félrenézett.” Külön tisztázom az időrendet.","„Titkol valamit.” Megkérem, tartsa a szemkontaktust.","A tekintet iránya látható, az okát viszont csak feltételezed. Zavar és koncentráció is szóba jöhet. Bond és DePaulo összesítésében az igaz és hamis közlések megítélése átlagosan nagyjából 54%-ban volt helyes. Ez csoportátlag, egy konkrét ember őszinteségének esélyét nem adja meg.","A szemkontaktus kikényszerítése megváltoztatja a helyzetet, és nem tisztázza, mikor történt az átadás.","Mi döntheti el az elküldés idejét?","Az eredeti küldési napló és az időzóna","A következő beszélgetés hangszíne","Írj le három viselkedést úgy, hogy egy kamera is rögzíthesse őket. Mindegyikhez adj két lehetséges okot.","A"],["Deception","What does a glance reveal?","Observe","Infer","Verify","A colleague looks away when asked about a delay. What goes in your notes?","“Looked away.” Check the timeline separately.","“Hiding something.” Insist on eye contact.","Gaze direction is observable. Its cause is inferred. Discomfort and concentration both fit. Bond and DePaulo found average accuracy around 54% for truth and lie judgments. A group average cannot give the odds that this individual is honest.","Demanding eye contact changes the situation without dating the handover.","What could establish the time of sending?","Original send log and time zone","Tone of voice in the next conversation","Describe three actions a camera could capture. Give two explanations for each.","A"],["Memória","Az ismerősség csapdája","Olvasás","Felidézés","Javítás","Holnapután ügyfélbemutatót tartasz. Még tíz perced van ma.","Becsukom a diákat, elmondom a fő érveket, majd ellenőrzöm a hiányokat.","Addig olvasom, amíg minden mondat ismerős.","A szöveg gördülékeny olvasása közben a lap adja a támpontokat. Előadáskor magadnak kell előhívnod őket. Roediger és Karpicke kísérleteiben a gyakorló felidézés késleltetett méréskor előnyt adott az újraolvasáshoz képest. Az azonnali teszt más képet mutathat.","A diák jelenléte elfedheti, hol akadsz el önállóan.","Hogyan mérnéd a tartós tudást?","Két nap múlva segítség nélkül összefoglalom","Most megbecsülöm, mennyire tűnik könnyűnek","Holnap emlékezetből rajzold le ezt a három lépést. Más színnel pótold a hiányokat.","B"],["Memory","The familiarity trap","Read","Recall","Correct","You present to a client in two days. Ten minutes remain today.","Close the slides, explain the arguments and check gaps.","Reread until every sentence feels familiar.","Fluent reading supplies cues that disappear during a talk. In Roediger and Karpicke’s experiments, retrieval practice beat rereading on delayed tests. Immediate tests could show a different pattern.","Slides may hide where unaided recall breaks down.","How would you measure durable knowledge?","Summarise unaided two days later","Rate ease right now","Tomorrow draw these steps from memory. Correct omissions in another colour.","B"],["Tárgyalás","Mennyit ér a B terv?","Ajánlat","Váltási díj","Összköltség","A jelenlegi szolgáltató 98 ezerért hosszabbít. A másik 90 ezret kér, az átállás 12 ezer. Minden más azonos.","A hosszabbítást választom, ha nincs jobb lehetőség.","Átváltok a 90 ezres csomagra.","A BATNA a legjobb megvalósítható alternatíva, ha nincs egyezség. Azonos időtávon számolj. Az átállással együtt 102 ezret fizetnél, így a hosszabbítás 4 ezerrel kedvezőbb. Eltérő megbízhatóság esetén az ár önmagában kevés.","A 90 ezres listaárból hiányzik az átállás költsége.","Mekkora váltási díjnál egyenlő a két költség?","8 ezer","12 ezer","Írd le a következő tárgyalásod valódi alternatíváját, költségét és lejáratát. Kerüld a blöfföt.","P"],["Negotiation","What is plan B worth?","Quote","Switch fee","Total cost","Renew for 98k or switch for 90k plus 12k setup. Everything else is equal.","Renew if no better option exists.","Switch to the 90k plan.","BATNA means the best feasible alternative if talks fail. Compare equal time horizons. Switching costs 102k, making renewal 4k cheaper. Price alone is insufficient if reliability differs.","The 90k quote excludes setup.","Which fee equalises costs?","8k","12k","Record your next negotiation’s real alternative, cost and expiry. Avoid bluffing.","P"],["Értékesítés","Mi van a kifogás mögött?","Kifogás","Pontosítás","Igény","„Ez túl drága a csapatnak.” A vevő becsukja az ajánlatot.","„Mihez képest magas az összeg?”","„Akkor adok tíz százalék kedvezményt.”","Az aktív hallgatás egyik eszköze az értelmezés visszaellenőrzése. A vevő gondolhat a teljes éves díjra vagy a kihasználatlan licencekre. „Jól értem, hogy csak öt helyre lenne szükség?” A vevő javíthatja a feltételezésedet. Ez a módszer nem garantál üzletet.","Az alku már elindult, miközben a csomag mérete még tisztázatlan.","A vevő öt helyet használna húszból. Mit hasonlítsatok össze?","Öt hely teljes díját a jelenlegi megoldással","A húszas csomag színváltozatait","Fogalmazz át egy kifogást a saját szavaiddal, majd kérj helyesbítést. Fogadd el a nemet.","P"],["Sales","Behind an objection","Objection","Clarify","Need","“Too expensive for our team.” The buyer closes the proposal.","“What are you comparing the price with?”","“I can take ten percent off.”","Active listening includes checking interpretations. The buyer might mean annual cost or unused licences. “Do I understand that you need only five seats?” gives them room to correct you. It cannot guarantee a sale.","Bargaining starts before the package size is clear.","Only five seats out of twenty would be used. Compare what?","Total five-seat cost with current solution","Colours of the twenty-seat package","Paraphrase an objection and invite correction. Respect refusal.","P"],["Elemzés","Versengő hipotézisek","Két ok","Próba","Frissítés","Eltűntek a rendelések a műszerfalról. Leállt a bolt vagy hibás a riport?","Megnézem a fizetési szolgáltató független összesítését.","Megerősítést keresek ugyanazon a műszerfalon.","Az ACH módszerben minden adatot több lehetséges okkal vetsz össze. Az üres grafikon mindkettővel összeillik, így alig különbözteti meg őket. Friss sikeres fizetések gyengítik a teljes leállás magyarázatát. Az időablakot és az adatok eredetét is ellenőrizd.","Ugyanaz a hibás adat több grafikonon is megjelenhet.","Mi marad nyitott sikeres fizetések mellett?","Lehetséges részleges kiesés","Biztosan minden ügyfél tud vásárolni","Készíts kétoszlopos táblát. Jelöld, melyik megfigyelés mondana ellent az egyes okoknak.","P"],["Analysis","Competing hypotheses","Two causes","Test","Update","Orders vanish from the dashboard. Store outage or broken reporting?","Check an independent payment summary.","Seek confirmation on the same dashboard.","ACH compares each observation with multiple hypotheses. A blank chart fits both and barely distinguishes them. Recent successful payments weaken a total outage explanation. Check time windows and provenance.","One bad feed may populate several charts.","What remains possible after successful payments?","Partial outage","Every customer can definitely buy","Draw two columns. Mark which observation would contradict each explanation.","P"],["Önvédelem","Ugyanaz a szám más keretben","90 siker","10 hiba","100 eset","Két ajánlatból az egyik 90% sikert, a másik 10% hibát említ.","Azonos időszakra, azonos mércével kérek adatokat.","Az elsőt választom, mert nagyobb a szám.","Ha pontosan két kimenet van, százból kilencven siker tíz hibát jelent. Tversky és Kahneman példái szerint az egyenértékű lehetőségek megfogalmazása változtathat a választáson. A keretezés önmagában nem bizonyít megtévesztési szándékot.","A százalékok eltérő eseményeket írnak le. Előbb azonos irányba kell fordítani őket.","200 lezárt esetben 10% hiba mellett hány siker van?","180","190","Írd át egy reklám állítását az ellenkező kimenetre. Ellenőrizd, kik maradtak ki a mintából.","B"],["Defense","Same numbers, new frame","90 wins","10 losses","100 cases","One offer cites 90% success, another 10% failure.","Request matching periods and definitions.","Pick the first because the number is larger.","With binary outcomes, ninety successes in a hundred leave ten failures. Tversky and Kahneman showed that equivalent descriptions can shift choices. Framing alone cannot establish deceptive intent.","The percentages describe different events. Align their direction first.","At 10% failures in 200 completed cases, how many successes?","180","190","Rewrite an ad using the opposite outcome. Check who was excluded.","B"],["Társas dinamika","Ki szólal meg először?","Egyéni tipp","Vita","Új becslés","A vezető két hetet becsül. Mindenki bólint. Hogyan terveznéd a következő becslést?","Előbb külön kérek becslést és indoklást.","Előbb a vezető tesz javaslatot, majd kézfeltartás jön.","A csoporthoz igazodhatunk az elfogadásért vagy mert másokat tájékozottabbnak hiszünk. Az első a normatív, a második az információs hatás. A külön rögzített válaszok láthatóvá teszik a kezdeti eltéréseket. A laborhelyzetből nem jósolható meg egy csapat pontos viselkedése.","A nyilvános szavazásból nehéz megérteni, ki milyen adatra épített.","„Ő már három ilyet vezetett, ezért követem.” Melyik hatás illik rá jobban?","Információs","Normatív","Kérj a következő egyeztetésen egy ellenérvet is. Adj lehetőséget írásos válaszra.","B"],["Group dynamics","Who speaks first?","Private guess","Discuss","Reassess","The manager estimates two weeks. Everyone nods. How would you run the next estimate?","Collect individual estimates and reasons first.","Manager proposes first, then a show of hands.","People may conform for acceptance or because they think others know more. These are normative and informational influence. Private answers preserve initial differences. Lab results cannot predict one team’s exact behaviour.","A public vote obscures each person’s evidence.","“She has led three such projects, so I follow her.” Which fits better?","Informational","Normative","Invite a counterargument at your next meeting. Allow written responses.","B"],["Aktív hallgatás","A visszatükrözés próbája","Szavak","Jelentés","Javítás","A munkatársad szerint senki nem veszi komolyan az ügyeletet.","„Úgy hallom, egyedül maradtál a feladattal. Jól értem?”","„Pontosan tudom, mit érzel.”","Az FBI nyilvános tréninganyaga a parafrázist és az érzelmek megnevezését is tárgyalja. A saját szavaiddal visszaadott mondat próbára teszi az értelmezésed. A másik fél pontosíthatja, hogy valójában az elismerés hiányzik. A módszer hatása helyzetfüggő.","A biztosnak hangzó válasz kevés teret ad a helyesbítésnek.","Mi mutatja, hogy a tükrözés hasznos volt?","A beszélő pontosítja a problémát","A beszélő mindenben igazat ad","Egy percig hallgass tanács nélkül. Kérj visszajelzést az összefoglalódra.","P"],["Listening","Check your reflection","Words","Meaning","Correction","A colleague says nobody takes on-call work seriously.","“Sounds like you were left alone. Is that right?”","“I know exactly how you feel.”","Public FBI training discusses paraphrase and emotion labels. Restating meaning tests your interpretation. Your colleague may clarify that recognition is missing. Effects depend on context.","Certainty leaves little room for correction.","What signals useful reflection?","The speaker clarifies the issue","The speaker agrees with everything","Listen for one minute without advice. Invite feedback on your summary.","P"],["Határhúzás","Nemet mondani időnyomás alatt","Kérés","Kapacitás","Válasz","Pénteken újabb hétvégi munkát kérnek, pedig már elköteleződtél.","„Ezt a hétvégét nem vállalom. Hétfőn át tudom nézni.”","„Majd megoldom valahogy.”","Az asszertív elutasítás világossá teszi, mire számíthat a másik. Rövid indok vagy valódi alternatíva segíthet, de nem kötelező. Ha az elutasítást kockázatosnak érzed, kérj támogatást. Egy mondatminta nem old meg hatalmi visszaélést.","A homályos ígéretet a másik igenként értelmezheti.","Mi maradjon meg akkor is, ha nincs másik időpont?","A világos válasz","Egy teljesíthetetlen póthatáridő","Írj egy rövid nemet magyarázat nélkül, majd egyet valódi alternatívával.","P"],["Boundaries","Saying no under pressure","Request","Capacity","Reply","You are asked for weekend work after making other commitments.","“I cannot do this weekend. I can review on Monday.”","“I will manage somehow.”","Assertive refusal sets expectations. An explanation or a genuine alternative is optional. Seek support if refusal feels risky. A script cannot resolve abuse of power.","An ambiguous promise may sound like consent.","What matters without another available date?","A clear answer","An impossible alternative deadline","Write a brief refusal with and without a genuine alternative.","P"],["Testbeszéd","Ugyanaz az arc, két történet","Arc","Környezet","Kérdés","A vevő összevonja a szemöldökét a díjtáblázatnál.","„Melyik sort nézzük meg közelebbről?”","„Látom, dühös az ár miatt.”","Az arc értelmezésébe a környezet és a korábbi információ is beleszól. A vevő lehet elégedetlen, de az apró betűt is próbálhatja olvasni. A megfigyelő saját várakozása befolyásolhatja, melyik magyarázat jut először eszébe.","Az érzelem és annak oka is bizonytalan.","Mi a legszűkebb megfigyelés?","Közelebb hajolt a képernyőhöz","Elutasítja az ajánlatot","A laborban válts hátteret. Jegyezd fel, mi változott a saját értelmezésedben.","B"],["Body language","One face, two stories","Face","Setting","Ask","A buyer furrows their brow over a price list.","“Which line should we look at?”","“I see you are angry about price.”","Surroundings and prior information influence how a face is read. Dissatisfaction and small print could both explain the expression. Expectations can shape which account comes to mind first.","Both emotion and cause remain uncertain.","Which is the narrowest observation?","They leaned toward the screen","They reject the offer","Change context in the lab. Note how your interpretation changes.","B"],["Vezetés","Közös kiindulópont","Eltérés","Hatás","Kérés","A pénzügy és az IT egymást okolja a hibás riportért.","„A két rendszer más záróösszeget mutat. Hol térnek el először?”","„Ki rontotta el már megint?”","A külső szemlélő nézőpontjából megfogalmazott nyitás olyan eltérést nevez meg, amelyet mindkét fél elismerhet. Ezzel vizsgálhatóvá válik a probléma. A felelősségi kérdés később külön tisztázható.","A kérdés előre eldönti, hogy valaki hibázott.","Melyik adat segít elsőként?","Azonos időpontra vett tétellista","A csapatok népszerűsége","Írj át egy vádat két ellenőrizhető tényre és egy közös kérdésre.","P"],["Leadership","Shared starting point","Gap","Impact","Request","Finance and IT blame each other for an incorrect report.","“The totals differ. Where do they first diverge?”","“Who messed up again?”","An observer’s opening names a discrepancy both sides can recognise. It makes the issue testable. Accountability can be addressed separately.","The question presumes personal error.","Which evidence helps first?","Item lists at the same cutoff","Team popularity","Rewrite an accusation as two facts and a shared question.","P"],["Kapcsolatok","Hogyan kezdj kényes beszélgetést?","Esemény","Érzés","Kérés","Későn derült ki, hogy elmarad a közös program.","„Csalódott voltam, amikor már úton voltam. Legközelebb szólsz indulás előtt?”","„Téged soha nem érdekel az időm.”","A kíméletes indítás konkrét eseményre szűkíti a vitát. A saját érzés kimondása után teljesíthető kérés következik. A másik fél szándéka nyitott kérdés marad. Ez kölcsönösen biztonságos beszélgetést feltételez.","A soha szó az összes korábbi esetet vitatémává teszi.","Melyik kérés teljesítése figyelhető meg?","Írj indulás előtt","Legyél figyelmesebb","Válassz kis tétű témát. Kérdezd meg, alkalmas-e az idő a beszélgetésre.","P"],["Relationships","Opening a sensitive talk","Event","Feeling","Request","You learned about a cancellation while already travelling.","“I felt disappointed on my way there. Could you text before I leave next time?”","“You never care about my time.”","A gentle start narrows the discussion to an event. State a feeling and make a feasible request. Intent remains open. This assumes a mutually safe conversation.","Never puts the whole history up for debate.","Which request is observable?","Text before I leave","Be more considerate","Pick a small issue. Ask whether now is a good time.","P"],["Személyiség","Egy csendes értekezlet","Helyzet","Mintázat","Vonás","Az új kolléga az első megbeszélésen hallgatott.","Írásban is kérek véleményt és figyelem, máskor mi történik.","Introvertáltnak minősítem, így kihagyom a bemutatóból.","A Big Five folytonos dimenziókon ír le vonásokat. Az extraverzió egy ilyen dimenzió. Egyetlen megfigyelésben az újdonság, a feladat és a helyzet hatása összekeveredhet a tartós különbségekkel. Kérdezd meg, hogyan szeretne részt venni.","A címke lehetőséget vesz el, mielőtt megismerted a preferenciát.","Mi segít a részvétel tervezésében?","A kolléga saját preferenciája","A székválasztás egyetlen alkalommal","Ugyanarról a viselkedésről írj egy helyzeti és egy tartós magyarázatot.","B"],["Personality","A quiet meeting","Setting","Pattern","Trait","A new colleague stayed silent at the first meeting.","Invite written views and observe other settings.","Label them introverted and exclude them from presenting.","Big Five traits are continuous dimensions. Extraversion is one. Novelty, task and context may overlap with enduring differences in one observation. Ask how they would like to participate.","A label removes an opportunity before preferences are known.","What helps plan participation?","Their own preference","One seating choice","Write a situational and a lasting explanation for one behaviour.","B"],["Árazás","Az első szám ereje","Ajánlat","Viszonyítás","Sáv","A partner 180 ezerről indít, miközben három hasonló ajánlat 115–125 ezer között van.","Tételesen ellenőrzöm a szolgáltatási kört és a piaci sávot.","A 180 ezerből kérek tíz százalékot.","A horgony a becsléshez használt kezdőérték. A 162 ezres ellenajánlat kedvezőnek tűnhet a nyitáshoz képest, miközben a független sáv fölött marad. A magasabb ár indokolt lehet eltérő garanciával.","A százalékos engedmény a partner kiinduló számát tartja meg alapnak.","Mit ellenőriznél a sáv elfogadása előtt?","Azonos-e a garancia és a futamidő","Milyen vastag betűvel írták az árat","Gyűjts három összevethető árat még a tárgyalás előtt.","P"],["Pricing","The first number","Offer","Compare","Range","A partner opens at 180k. Three similar offers range from 115k to 125k.","Check scope and the market range item by item.","Ask for ten percent off 180k.","An anchor supplies a starting value. A counter of 162k may feel attractive relative to the opening yet remain above the independent range. Different warranties might justify a premium.","Percentage cuts preserve the other party’s reference point.","What should be checked first?","Warranty and term match","Font weight of the price","Collect three comparable quotes before talking.","P"],["Interjú","A kérdésbe rejtett válasz","Emlék","Kérdés","Forrás","Két kolléga máshogy emlékszik egy jóváhagyásra.","„Mire emlékszel a döntés előtti percekből?”","„A vezető akkor már jóváhagyta, ugye?”","Az esemény után hallott információ befolyásolhatja a későbbi felidézést. Egy sugalmazó kérdés új részletet is adhat. Rögzítsd külön a saját emléket, a másoktól hallottakat és a dokumentumokat. Az eltérés önmagában nem hazugság.","A jóváhagyást a kérdés már tényként kínálja fel.","Mi segít az eredet tisztázásában?","„Ezt hol hallottad először?”","„Biztos vagy benne, hogy így volt, igaz?”","Írj át két eldöntendő kérdést nyitott formába, majd húzd alá a megmaradt feltételezéseket.","B"],["Interview","The answer hidden in a question","Recall","Prompt","Source","Two colleagues remember approval differently.","“What do you recall before the decision?”","“The manager had already agreed, right?”","Post-event information may affect later recall. A leading question can introduce details. Separate direct memory, hearsay and documents. Disagreement alone does not establish a lie.","The question presents approval as established.","What clarifies provenance?","“Where did you first hear this?”","“You are sure, right?”","Rewrite two closed prompts as open questions and mark remaining assumptions.","B"]],urls=["https://pubmed.ncbi.nlm.nih.gov/16859438/","https://pubmed.ncbi.nlm.nih.gov/16507066/","https://www.pon.harvard.edu/daily/batna/negotiation-research-you-can-use-should-you-brandish-your-batna-nb/","https://www.pon.harvard.edu/daily/negotiation-skills-daily/listening-skills-for-maximum-success/","https://www.cia.gov/resources/csi/static/955180a45afe3f5013772c313b16face/Tradecraft-Primer-apr09.pdf#page=25","https://pubmed.ncbi.nlm.nih.gov/7455683/","https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience","https://leb.fbi.gov/articles/focus/focus-on-training-an-evaluation-tool-for-crisis-negotiators","https://cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---06---How-to-Say-No-Assertively.pdf#page=5","https://www.psychologicalscience.org/journals/current-directions/0963721411422522/","https://www.pon.harvard.edu/daily/conflict-resolution/telling-the-third-story/","https://www.gottman.com/blog/weekend-homework-assignment-tips-for-asserting-yourself/","https://openstax.org/books/psychology/pages/11-summary","https://www.pon.harvard.edu/daily/negotiation-skills-daily/when-to-make-the-first-offer-in-negotiation/","https://www.apa.org/news/podcasts/speaking-of-psychology/memory-manipulated"],authors=['Bond & DePaulo · 2006','Roediger & Karpicke · 2006','Harvard PON · BATNA','Harvard PON · Listening','CIA · Tradecraft Primer','Tversky & Kahneman · 1981','OpenStax · Psychology 2e','FBI · LEB','CCI · Assert Yourself','APS · Context','Harvard PON · Third Story','Gottman Institute','OpenStax · Personality','Harvard PON · Anchoring','APA · Loftus']
 const profiles=[["10","Félbeszakítanak","Még be sem fejeztem, már más beszél.","Erős időnyomás vagy megszokott szereposztás.","Egy mondatban befejezem, utána átadom a szót.","Most erre nincs idő.","Húsz másodpercben összefoglalom a döntési kockázatot.","Időkeretet kérek a következő napirendi pontban.","Miért nem tudsz egyszer csendben maradni?"],["10","Interrupted","Someone speaks before I finish.","Time pressure or established roles.","Let me finish one sentence, then it is yours.","No time now.","I can state the decision risk in twenty seconds.","I will ask for a slot on the next agenda.","Why can you never be quiet?"],["10","Burkolt szemrehányás","Megint nekem kell mindent megcsinálni.","Túlterhelés vagy tisztázatlan felelősség.","Melyik feladat maradt nálad, amit közösnek gondoltál?","A havi zárásból senki nem segített.","Nézzük végig a nyitott tételeket és a felelősöket.","A saját részemet vállalom, az egészet nem.","Már megint mártírkodsz."],["10","Indirect blame","I do everything again.","Overload or unclear ownership.","What did you expect us to share?","Nobody helped with closing.","Let us list open items and owners.","I can own my part, not all of it.","Playing the martyr again."],["8","Bűntudatkeltés","Ha fontos lennék, lemondanád a programot.","Csalódás vagy nyomás a korábbi döntés feladására.","Fontos vagy nekem, és ma megtartom a programomat.","Akkor ezek szerint mindegy, mit érzek.","Meghallgatlak, de a döntésem marad.","Holnap beszélhetünk, ha mindketten szeretnénk.","Rendben, akkor mindent lemondok."],["8","Guilt pressure","If I mattered you would cancel.","Disappointment or pressure to reverse a decision.","You matter and I am keeping my plans.","So my feelings do not count.","I can listen and keep my decision.","We can talk tomorrow if we both want to.","Fine, I will cancel everything."],["11","Visszahúzódás","Vita közben a párom elhallgat.","Idő kellhet a gondolkodáshoz vagy szünetet szeretne.","Tartsunk szünetet? Mikor térjünk vissza rá?","Ma már nincs erőm hozzá.","Megfelel holnap reggeli után tíz perc?","Most megállok. Írásban is jelezheted, mikor jó.","Addig nem mehetsz el, amíg nem válaszolsz."],["11","Withdrawal","My partner goes quiet during disagreements.","They may need time to think or a pause.","Would a break help? When could we return?","I am out of energy today.","Would ten minutes after breakfast work?","I will stop here. You can text a time.","You cannot leave until you answer."],["3","Áralku","Másutt olcsóbban adják.","Más csomag vagy valódi költségkeret.","Mit tartalmaz a másik ajánlat?","Nincs benne az ügyelet.","Hasonlítsuk össze ügyelettel és nélküle is.","Küldök két átlátható opciót, dönthetsz később.","Akkor most rögtön felezzük az árat."],["3","Price pressure","It costs less elsewhere.","Different scope or a real budget cap.","What does the other offer include?","It excludes on-call support.","Let us compare both with and without support.","I can send both options for later.","Let us halve the price right now."],["8","Sürgetés","Csak most mondhatsz igent.","Lejáró ajánlat vagy mesterséges sürgetés.","Kérem írásban a feltételeket és a határidőt.","Erre már nincs lehetőség.","Ellenőrzés nélkül nem vállalom.","Lezárom a beszélgetést, ha nincs idő átnézni.","Akkor bármit aláírok."],["8","Urgency","Say yes right now.","Real expiry or manufactured pressure.","Please send terms and expiry in writing.","There is no time.","I will not commit without review.","I will end this if there is no review time.","I will sign anything."],["7","Nyilvános kritika","Ezt még egy kezdő is jobban csinálná.","Indulat vagy pontatlanul megfogalmazott elvárás.","Melyik eredményt kell javítani?","Túl sok a hiba az exportban.","Kérlek, mutass két hibás sort négyszemközt.","A hibát megbeszélem, személyeskedésnél szünetet kérek.","Te sem értesz hozzá."],["7","Public criticism","A beginner could do better.","Frustration or vague standards.","Which output needs revision?","Too many export errors.","Please show me two rows privately.","I can discuss errors. I will pause for personal remarks.","You are incompetent too."],["14","Eltérő emlékek","Ilyet én soha nem ígértem.","Eltérő emlék vagy másként értett megállapodás.","Én másként emlékszem. Megnézzük a levelezést?","Csak szóban beszéltünk.","Írjuk le külön, mire emlékszünk.","A mai vállalásokat írásban szeretném rögzíteni.","Biztosan hazudsz."],["14","Different memories","I never promised that.","Recall or interpretation may differ.","I remember differently. Can we check the email?","We only spoke.","Let us record our recollections separately.","I would like to write down today’s commitments.","You must be lying."],["12","Csendes csapattag","A kolléga nem szól hozzá a vitához.","Gondolkodási idő vagy más kommunikációs preferencia.","Írásban vagy szóban osztanád meg az ötleted?","Előbb átnézném a számokat.","Holnap délig nyitva hagyjuk a dokumentumot.","A bizonytalan pontokat is megjelölheted.","A hallgatásodat igennek veszem."],["12","Quiet teammate","A colleague stays silent.","Thinking time or a different preference.","Would you prefer to write or speak?","I need to review numbers.","The document stays open until noon tomorrow.","You can mark uncertainties too.","Silence means yes."],["6","Tekintélynyomás","A vezérigazgató is ezt akarja.","Valós döntés vagy vélt konszenzus.","Mi volt a jóváhagyás pontos tárgya?","Az irányról döntöttek, a költségről nem.","Külön kérek költségjóváhagyást.","A keretig nem indítok megrendelést.","Akkor nem kell ellenőrizni."],["6","Authority pressure","The CEO wants this too.","Real decision or assumed consensus.","What exactly was approved?","Direction, not cost.","I will request budget approval separately.","No order before budget confirmation.","Then no checks are needed."],["2","Bértárgyalási holtpont","Idén már nincs keret.","Kötött büdzsé vagy döntési hatáskör hiánya.","Mikor nyílik újra a keret, és ki dönt?","Márciusban lesz felülvizsgálat.","Rögzítsük a dátumot és az értékelési szempontokat.","Átgondolom, van-e számomra elfogadható más feltétel.","Másfélszeres ajánlatom van, bár ez nem igaz."],["2","Salary deadlock","No budget this year.","Budget constraint or limited authority.","When does it reopen and who decides?","Review is in March.","Let us record the date and criteria.","I will consider whether other terms work.","I have a better offer even though I do not."],["8","Folyamatos ellenőrzés","Óránként kérek jelentést minden apróságról.","Bizonytalanság vagy tisztázatlan kockázat.","Melyik kockázat miatt kell ilyen sűrű frissítés?","A határidő miatt aggódom.","Két fix állapotjelzést és azonnali akadályjelzést javaslok.","Az óránkénti jelentés hatását is írjuk be a tervbe.","Akkor semmiről nem tájékoztatlak."],["8","Constant checks","Report every detail hourly.","Uncertainty or an unclear risk.","What risk requires this frequency?","I worry about the deadline.","Two updates plus immediate blocker alerts?","Let us budget time for hourly reports.","I will tell you nothing."],["7","Indulatos ügyfél","Ez a harmadik hibás számlám!","Ismétlődő hiba vagy másként értett díjazás.","Három alkalom után érthető a bosszúsága. Melyik tétellel kezdjük?","A roamingdíjjal.","Ellenőrizzük az időszakot és a díjcsomagot.","Jóváírást vizsgálat után tudok megerősíteni.","Biztos ön használta rosszul."],["7","Angry customer","My third incorrect bill!","Repeated error or misunderstood charges.","That sounds frustrating. Which item first?","Roaming.","Let us check dates and plan.","I can confirm a credit after review.","You must have used it wrong."],["10","Változó elvárások","Kész a riport, de most már napi bontást is kérnek.","Új üzleti igény vagy homályos átvételi feltétel.","Mi változott a múlt heti elfogadási feltétel óta?","Új vezetői kérdés érkezett.","A napi bontást új feladatként becsüljük meg.","Az eredeti határidőre a heti bontást adom át.","Innentől bármit hozzávehettek."],["10","Moving targets","Report done, now daily detail is requested.","New business need or vague acceptance criteria.","What changed since last week?","New executive request.","Let us estimate daily detail separately.","I can deliver weekly detail by the original date.","Add anything from now on."],["11","Közvetítőnek kérnek","Mondd meg neki, hogy elegem van.","Félelem a vitától vagy közvetítő iránti igény.","Segítsek megfogalmazni, mit szeretnél kérni?","Jobban örülnék, ha te mondanád.","Ha mindenki beleegyezik, segítek egy közös beszélgetésben.","Más nevében nem vállalok üzengetést.","Hozzáteszem azt is, amit szerintem gondolsz."],["11","Asked to relay","Tell them I have had enough.","Fear of conflict or desire for mediation.","Can I help phrase your request?","I would prefer you tell them.","I can join if everyone agrees.","I will not speak on your behalf.","I will add what I think you mean too."],["3","Halogató döntéshozó","Még aludjunk rá egyet.","Hiányzó információ vagy udvarias elutasítás.","Van nyitott kérdés, vagy inkább lezárjuk most?","Hiányzik a bevezetés ütemezése.","Küldök egy mérföldkőtervet a függőségekkel.","Csak akkor keresem újra, ha kéri.","Addig hívom, amíg dönt."],["3","Delayed decision","Let us sleep on it.","Missing information or polite refusal.","Open question or shall we close here?","Implementation dates are missing.","I will send milestones and dependencies.","I will follow up only on request.","I will keep calling until you decide."],["8","A nemet nem fogadják el","Csak még ezt az egyet csináld meg.","Valódi szükség vagy a korábbi határ tesztelése.","Ma már nem fér bele. Melyik feladatot ütemeznéd át?","Egyiket sem lehet.","Akkor kérjünk döntést a prioritásról.","Többletet most nem vállalok.","Jó, majd éjjel befejezem."],["8","Refusal ignored","Do just one more thing.","Genuine need or testing a limit.","I am at capacity. Which task should move?","None can move.","Let us ask for a priority decision.","I cannot take more today.","Fine, I will finish overnight."],["7","Mindentudó vitapartner","Erről felesleges beszélni, én ismerem a piacot.","Szakmai rutin vagy vita lezárásának igénye.","Melyik friss adatot tartod a legfontosabbnak?","A lemorzsolódást.","Nézzük meg együtt három hónap adatait.","Adatok híján becslésként rögzítem.","A tapasztalatod semmit nem ér."],["7","Know-it-all","No discussion needed. I know this market.","Experience or desire to close debate.","Which recent metric matters most?","Churn.","Let us look at three months together.","Without data I will mark this as an estimate.","Your experience is worthless."],["11","Figyelmen kívül maradó kérés","Már harmadszor beszélünk a házimunkáról.","Eltérő mérce vagy nem egyértelmű felelősség.","Melyik feladat maradt ki a héten?","A bevásárlás mindig rám marad.","Vállalom a szombati bevásárlást, ha péntekre összeírjuk a listát.","A teljes hetet nem tudom egyedül vinni.","Ha nem tetszik, oldd meg egyedül."],["11","Unanswered request","This is our third talk about chores.","Different standards or unclear ownership.","What was missed this week?","I always do the shopping.","I can shop Saturday if we list things Friday.","I cannot cover the full week alone.","Deal with it alone."],["4","Ellenőrizetlen híresztelés","Három kolléga is azt mondta, hogy megszűnik a részleg.","Több független értesülés vagy egy pletyka ismétlése.","Van első kézből származó tájékoztatás?","Mind ugyanarra az üzenetre hivatkoznak.","Nézzük meg a hivatalos közleményt és annak dátumát.","Megerősítés nélkül nem adom tovább.","Akkor küldjük szét mindenkinek."],["4","Unverified rumour","Three colleagues say our unit will close.","Independent reports or repeated hearsay.","Any first-hand statement?","All cite the same message.","Check the official notice and date.","I will not repeat it without confirmation.","Send it to everyone."],["13","Karizmatikus előadó","Mindenki tapsolt az üzleti tervnek.","Meggyőző érvek vagy erős előadásmód.","Milyen feltételezéseken alapul a megtérülés?","Havi tíz százalék növekedésen.","Számoljuk újra két százalékkal is.","A döntést a számítás ellenőrzéséig elhalasztom.","Ennyi taps után minek ellenőrizni?"],["13","Charismatic presenter","Everyone applauded the business plan.","Sound reasoning or powerful presentation.","What assumptions support the return?","Ten percent monthly growth.","Recalculate at two percent as well.","I will wait until the numbers are checked.","Why check after that applause?"],["10","Felelősség áthárítása","A te hibád, hogy a szolgáltatás nem indult el.","Eltérő szerepfelfogás vagy tisztázatlan átadás.","Mi volt az utolsó dokumentált átadási pont?","A tesztet jóváhagyták, az élesítést nem.","Keressük meg az élesítés felelősét és az engedélyt.","A saját lépéseimet dokumentálom, más vállalását nem igazolom.","Inkább vállalom mindenki hibáját."],["10","Blame shifting","The failed launch is your fault.","Different role expectations or unclear handover.","What was the last documented handover?","Testing was approved, release was not.","Check release ownership and approval.","I will document my steps only.","I accept all blame for everyone."],["3","Bizalmatlan ügyfél","A múltkor is mást ígértek.","Rossz tapasztalat vagy eltérő dokumentumok.","Mit ígértek és mi teljesült végül?","Két nap helyett egy hét volt a bekötés.","Elkülönítem a vállalt határidőt a becsléstől az ajánlatban.","Garantált dátumot jóváhagyás után adhatok.","Most biztosan minden tökéletes lesz."],["3","Distrustful customer","Last time they promised something else.","Bad experience or conflicting documents.","What was promised and delivered?","Installation took a week instead of two days.","I will separate commitments from estimates in writing.","I can guarantee dates only after approval.","Everything will be perfect."],["8","Kéretlen személyes kérdés","Miért nem mesélsz a magánéletedről?","Kíváncsiság vagy eltérő magánéleti határ.","Ezt szeretném megtartani magamnak.","Csak érdeklődtem.","Értem. Beszéljünk inkább a hétvégi kirándulásról.","Erről később sem szeretnék beszélni.","Jó, elmondom, pedig nem szeretném."],["8","Unwanted personal question","Why are you so private?","Curiosity or different boundaries.","I would like to keep this private.","I was only asking.","I understand. How about the weekend hike?","I prefer not to discuss this later either.","I will tell you even though I do not want to."]];
+// Original lesson IDs 0–14 remain unchanged. Paired rows are Hungarian and English.
+data.push(...[
+ [
+  "Érdekfeltárás",
+  "Miért kell éppen péntekre?",
+  "Igény",
+  "Indok",
+  "Opció",
+  "A megrendelő péntekre kéri a teljes fejlesztést. Ennyi idő alatt csak egy része készülhet el.",
+  "„Mire fogjátok használni pénteken?”",
+  "„Találkozzunk félúton, legyen hétfő.”",
+  "A pozíció a kimondott követelés. Az érdek az, amit a másik ennek segítségével el szeretne érni. Ugyanazt az érdeket több különböző megoldás is szolgálhatja.",
+  "A dátumok közötti kompromisszum mindkét fél célját elvétheti.",
+  "Mi deríti ki, hogy elég-e egy bemutató?",
+  "Milyen döntést kell meghozniuk pénteken?",
+  "Mennyire ragaszkodnak a péntek szóhoz?",
+  "Egy aktuális kéréshez írj két eltérő indokot és egy kérdést, amely különbséget tesz közöttük.",
+  "P"
+ ],
+ [
+  "Interests",
+  "Why Friday?",
+  "Demand",
+  "Reason",
+  "Option",
+  "A client wants the whole product by Friday. Only part is feasible.",
+  "“What will you use it for on Friday?”",
+  "“Let us split the difference and pick Monday.”",
+  "A position is the stated demand. An interest is the outcome it serves. Several options can meet one interest.",
+  "A midpoint can miss both parties’ goals.",
+  "What would tell you whether a demo is enough?",
+  "What decision will be made on Friday?",
+  "How strongly do you prefer the word Friday?",
+  "Write two reasons for a request and a question that separates them.",
+  "P"
+ ],
+ [
+  "Feltételes alku",
+  "Ha mindketten más jövőt vártok",
+  "Jóslat",
+  "Mérés",
+  "Feltétel",
+  "A beszállító hathetes bevezetést ígér. A korábbi projektek tíz hétig tartottak.",
+  "Közös mérföldkövet és ahhoz kötött díjat javaslok.",
+  "Vitassuk meg, melyikünk becslése ér többet.",
+  "A feltételes megállapodás előre összeköti egy jövőbeli, megfigyelhető esemény bekövetkezését azzal, hogy utána ki mit vállal. Akkor használható jól, ha az eredmény mérhető.",
+  "A becslések összeütköztetése nem rendezi a késés következményeit.",
+  "Melyik feltétel ellenőrizhetőbb?",
+  "Június 1-ig sikeresen lefut az öt rögzített átvételi teszt",
+  "A csapat látványosan jól halad",
+  "Írj egy feltételt, majd keress egy módot, ahogy valaki a cél rovására is teljesíthetné.",
+  "P"
+ ],
+ [
+  "Contingencies",
+  "Different forecasts",
+  "Forecast",
+  "Measure",
+  "Condition",
+  "A supplier promises six weeks. Previous projects took ten.",
+  "Suggest a shared milestone and a linked fee.",
+  "Debate whose estimate is worth more.",
+  "A contingent agreement ties an observable future event to a specified action. Measurement quality matters.",
+  "Forecasts alone leave the cost of delay unsettled.",
+  "Which condition is easier to verify?",
+  "Five agreed tests pass by June 1",
+  "The team makes impressive progress",
+  "Draft a condition and identify a way to meet it while harming the goal.",
+  "P"
+ ],
+ [
+  "Méltányosság",
+  "Milyen mérce alapján döntsünk?",
+  "Mérce",
+  "Összevetés",
+  "Kivétel",
+  "Két hasonló munkakörben eltérő a fizetés. Vezetőként mit kérdezel először?",
+  "Milyen felelősség és döntési jogkör tartozik a két szerephez?",
+  "Ki tudott határozottabban alkudni?",
+  "A közösen elfogadható, ellenőrizhető mérce segít különválasztani a személyes preferenciát és a döntés indokát. Egy adat akkor használható összehasonlításra, ha valóban hasonló helyzetet ír le.",
+  "Az alkukészség önmagában nem magyarázza meg a szerepek közötti szakmai különbséget.",
+  "Mit vizsgálnál meg egy bérfelmérés alkalmazása előtt?",
+  "A minta dátumát, régióját és a munkakör szintjét",
+  "Csak a legmagasabb feltüntetett összeget",
+  "Válassz két összehasonlítást, és fogalmazd meg, melyik adat hiányzik a döntéshez.",
+  "P"
+ ],
+ [
+  "Fairness",
+  "Which standard should count?",
+  "Standard",
+  "Compare",
+  "Exception",
+  "Two similar roles have different salaries. What should a manager ask first?",
+  "What decisions and responsibilities belong to each role?",
+  "Who negotiated more forcefully?",
+  "A shared, verifiable standard separates preference from justification. Comparability matters.",
+  "Bargaining strength alone does not explain role differences.",
+  "What should be checked in a salary survey?",
+  "Date, geography and seniority",
+  "Only the largest number",
+  "Compare two benchmarks and identify missing data.",
+  "P"
+ ],
+ [
+  "Ajánlattervezés",
+  "Három ajánlat, három prioritás",
+  "Érték",
+  "Csomag",
+  "Választás",
+  "A vevő hetek óta nem tud választani az ár és a támogatás között.",
+  "Két különböző, számunkra hasonló értékű csomagot mutatok egyszerre.",
+  "Egy szándékosan rossz csomaggal terelem a drágább felé.",
+  "A MESO több, az ajánlattevő számára közel azonos értékű lehetőséget mutat be egyszerre. A vevő reakciója azt is megmutathatja, melyik feltétel számít neki.",
+  "A szándékosan gyenge opció torzítja a döntést, és keveset árul el a valós igényről.",
+  "Kinek kell közel azonos értéket jelentenie a csomagoknak a tervezéskor?",
+  "Az ajánlatot összeállító félnek",
+  "Minden lehetséges vásárlónak",
+  "Készíts két eltérő csomagot. Mindkettőnél számold ki a teljesítés várható költségét.",
+  "P"
+ ],
+ [
+  "Offer design",
+  "Three offers, three priorities",
+  "Value",
+  "Package",
+  "Choice",
+  "A buyer cannot choose between cost and support.",
+  "Show two packages of similar value to us at once.",
+  "Use a deliberately poor option to steer them.",
+  "MESOs present alternatives of roughly equal value to the proposer. Reactions can reveal priorities.",
+  "A decoy obscures real needs.",
+  "Whose value should be roughly equal at design time?",
+  "The proposer’s",
+  "Every potential customer’s",
+  "Design two options and estimate delivery costs.",
+  "P"
+ ],
+ [
+  "Önvédelem",
+  "Amikor harmadszor is kérik",
+  "Elismerés",
+  "Határ",
+  "Lezárás",
+  "Már kétszer jelezted, hogy nem adod kölcsön az autódat. Most újabb indokot kérnek.",
+  "„Értem, hogy nehéz megoldani az utat. Az autót nem adom kölcsön.”",
+  "Újabb kifogást találok ki, hátha azt elfogadja.",
+  "A következetes ismétlés során röviden elismered a másik szempontját, majd visszatérsz a saját döntésedhez. Nem kell minden új érvre külön indokkal felelned.",
+  "Minden új kifogás újabb vitatható feltételt ad a másiknak.",
+  "Mi segít lezárni a körkörös beszélgetést?",
+  "Jelzem, hogy befejeztem a témát, és kilépek a vitából",
+  "Addig ismétlem a mondatot, amíg a másik elismeri, hogy igazam van",
+  "Írj egy rövid választ és egy lezáró mondatot ugyanarra a kérésre.",
+  "P"
+ ],
+ [
+  "Defense",
+  "When they ask a third time",
+  "Acknowledge",
+  "Limit",
+  "End",
+  "You twice declined to lend your car. They want a new reason.",
+  "“Travel is difficult. I will not lend my car.”",
+  "Invent another excuse.",
+  "Acknowledge the concern and restate the decision. Each argument need not receive a new explanation.",
+  "New excuses create negotiable conditions.",
+  "What can end a circular discussion?",
+  "State that the discussion is over and leave it",
+  "Repeat until they agree you are right",
+  "Write a short refusal and a closing line.",
+  "P"
+ ],
+ [
+  "Bizalomépítés",
+  "Bocsánatkérés a hiba után",
+  "Tett",
+  "Hatás",
+  "Jóvátétel",
+  "Hibás számot küldtél az ügyfélnek, aki már továbbította a vezetőjének.",
+  "Megnevezem a hibámat, elküldöm a javítást és segítek értesíteni az érintetteket.",
+  "„Sajnálom, ha félreérthető volt.”",
+  "Egy használható bocsánatkérésből kiderül, mi történt, milyen felelősséget vállalsz, és mit teszel most. A másik félnek lehetősége marad elmondani, milyen következménye volt a hibának.",
+  "A félreérthetőségre hivatkozás az ügyfél értelmezésére tereli a figyelmet, miközben az adat volt hibás.",
+  "Mi mutatja legjobban, hogy a javítás ellenőrizhető?",
+  "A javított fájl verziója és az ellenőrzés felelőse",
+  "A bocsánatkérés hossza",
+  "Fogalmazz meg egy helyreigazítást, amelyet az érintett változtatás nélkül továbbíthat.",
+  "P"
+ ],
+ [
+  "Trust",
+  "An apology after an error",
+  "Action",
+  "Impact",
+  "Repair",
+  "You sent the wrong figure and a client forwarded it to management.",
+  "Name my error, send a correction and help inform recipients.",
+  "“Sorry if it was unclear.”",
+  "A useful apology identifies the event, responsibility and repair while leaving room for the affected person’s experience.",
+  "Ambiguity shifts attention to their reading of a wrong number.",
+  "What makes a correction verifiable?",
+  "File version and named reviewer",
+  "Length of the apology",
+  "Draft a correction the recipient can forward unchanged.",
+  "P"
+ ]
+])
+profiles.push(...[
+ [
+  "15",
+  "Mindent azonnal kérnek",
+  "A teljes elemzés legyen kész délre.",
+  "Üléshez kell egy szám vagy tényleg minden adat szükséges.",
+  "Melyik döntéshez kell a déli anyag?",
+  "A keretről szavazunk.",
+  "A keretösszeget és a bizonytalanságot délig elküldöm.",
+  "A részletes bontást holnapra tudom ellenőrizni.",
+  "Meglesz az egész, majd valahogy összerakom."
+ ],
+ [
+  "15",
+  "Everything is urgent",
+  "All analysis by noon.",
+  "One figure for a vote or a genuine full report.",
+  "What decision needs this by noon?",
+  "We vote on budget.",
+  "I can send the total and uncertainty by noon.",
+  "I can verify details tomorrow.",
+  "I will somehow deliver it all."
+ ],
+ [
+  "15",
+  "Visszarendelés az irodába",
+  "Mostantól mindenki legyen bent hétfőn.",
+  "Koordináció vagy ügyfélfogadás.",
+  "Melyik feladat igényel közös jelenlétet?",
+  "Az új belépők betanítása.",
+  "Szervezzünk mentori beosztást a belépésekhez.",
+  "Az állandó hétfő helyett két próbaalkalmat vállalok.",
+  "Aki bejár, biztosan hatékonyabb."
+ ],
+ [
+  "15",
+  "Back to office",
+  "Everyone in on Mondays.",
+  "Coordination or client coverage.",
+  "Which task requires presence?",
+  "Onboarding.",
+  "Schedule mentors around start dates.",
+  "I can pilot two Mondays.",
+  "Attendance proves productivity."
+ ],
+ [
+  "16",
+  "Túl optimista beszállító",
+  "Garantáljuk a két hét alatti átállást.",
+  "Más kezdőpont vagy eltérő erőforrás.",
+  "Melyik eseménytől számoljuk a két hetet?",
+  "Az összes adat átvételétől.",
+  "Írjuk le az adatlista tartalmát és az átvételi tesztet.",
+  "Teszt nélkül nem igazolom a teljesítést.",
+  "Az ígéret önmagában elég."
+ ],
+ [
+  "16",
+  "Optimistic supplier",
+  "Migration in two weeks guaranteed.",
+  "Different starting point or resources.",
+  "When does the clock start?",
+  "On receipt of all data.",
+  "List the data and acceptance test.",
+  "No sign-off without a test.",
+  "A promise alone is enough."
+ ],
+ [
+  "16",
+  "Forgalmi kedvezmény",
+  "Évi ezer előfizetésre kérünk jobb díjat.",
+  "Biztos volumen vagy előrejelzés.",
+  "Mennyi a már jóváhagyott mennyiség?",
+  "Hatszáz biztos, a többi terv.",
+  "Legyen külön ársáv az igazolt ezer elérésekor.",
+  "A tervezett mennyiséget nem könyvelem teljesítettnek.",
+  "A terv már megrendelés."
+ ],
+ [
+  "16",
+  "Volume discount",
+  "We want a rate for a thousand lines.",
+  "Forecast or commitment.",
+  "How many are approved?",
+  "Six hundred confirmed.",
+  "Define a tier at a verified thousand.",
+  "I cannot count forecasts as orders.",
+  "A plan is an order."
+ ],
+ [
+  "17",
+  "Kivételezés gyanúja",
+  "Ő mindig jobb műszakot kap.",
+  "Eltérő képesítés vagy következetlen beosztás.",
+  "Milyen szabály alapján készül a beosztás?",
+  "A hétvégi jogosultság is számít.",
+  "Hasonlítsuk össze az azonos jogosultságú műszakokat.",
+  "Személyes adatok helyett a szabályt kérem.",
+  "Biztosan kedvenc."
+ ],
+ [
+  "17",
+  "Suspected favouritism",
+  "They always get better shifts.",
+  "Qualifications or inconsistent allocation.",
+  "How are shifts allocated?",
+  "Weekend certification matters.",
+  "Compare similarly qualified shifts.",
+  "I want rules rather than private details.",
+  "Obviously a favourite."
+ ],
+ [
+  "17",
+  "Előléptetés elutasítása",
+  "Még nem állsz készen.",
+  "Eltérő teljesítménykép vagy hiányzó példa.",
+  "Melyik konkrét elvárást nem teljesítettem?",
+  "Önálló projektvezetést várunk.",
+  "Jelöljünk ki egy projektet és ellenőrzési időpontot.",
+  "Írásban szeretném látni a következő szint feltételeit.",
+  "Akkor soha nem leszek elég jó."
+ ],
+ [
+  "17",
+  "Promotion denied",
+  "You are not ready.",
+  "Different assessment or missing evidence.",
+  "Which expectation is unmet?",
+  "Independent project leadership.",
+  "Choose a project and review date.",
+  "Please put the criteria in writing.",
+  "I will never be enough."
+ ],
+ [
+  "18",
+  "Szűk éves keret",
+  "Kevesebb pénzből kell ugyanaz a csomag.",
+  "Likviditás vagy kisebb tényleges igény.",
+  "Az első évi kiadás vagy a teljes költség a korlát?",
+  "Az első év a nehéz.",
+  "Megmutatom a fokozatos indulást és a kisebb csomagot teljes költséggel.",
+  "A későbbi díjakat is feltüntetem.",
+  "A második évről hallgassunk."
+ ],
+ [
+  "18",
+  "Annual budget cap",
+  "Same package for less.",
+  "Cash flow or smaller need.",
+  "Is year one or total cost constrained?",
+  "The first year.",
+  "Compare phased launch and smaller scope at full cost.",
+  "I will show later fees too.",
+  "Hide year two."
+ ],
+ [
+  "18",
+  "Ügyfélmegtartás",
+  "Másik szolgáltatóhoz megyünk.",
+  "Ár vagy elégtelen támogatás.",
+  "Mi hiányzott legutóbb?",
+  "A helyszíni segítség.",
+  "Külön árazom az eseti és a rendszeres kiszállást.",
+  "Ha már döntöttek, elfogadom.",
+  "Csak úgy teszek, mintha lenne másik lehetőség."
+ ],
+ [
+  "18",
+  "Customer retention",
+  "We plan to switch.",
+  "Cost or insufficient support.",
+  "What was missing last time?",
+  "On-site help.",
+  "Compare ad hoc and regular visits.",
+  "I respect a final decision.",
+  "I will pretend alternatives exist."
+ ],
+ [
+  "19",
+  "Szívességből elvárás",
+  "Múltkor is te vittél haza.",
+  "Korábbi segítségből kialakult elvárás vagy utazási gond.",
+  "Ma nem viszlek haza.",
+  "De csak tíz perc kitérő.",
+  "Értem, hogy rövid. Ma nem vállalom.",
+  "A válaszom nem változott, indulok.",
+  "Akkor innentől mindig elviszlek."
+ ],
+ [
+  "19",
+  "A favour becomes expected",
+  "You drove me last time.",
+  "Expectation or transport difficulty.",
+  "I cannot drive you today.",
+  "It is only ten minutes.",
+  "I understand. I still decline.",
+  "My answer stands. I am leaving.",
+  "I will always drive you."
+ ],
+ [
+  "19",
+  "Kolléga újra rád terhel egy feladatot",
+  "Ezt még gyorsan csináld meg helyettem.",
+  "Időzavar vagy megszokott munkamegosztás.",
+  "Ma nem veszem át az ellenőrzést.",
+  "Te gyorsabb vagy.",
+  "Megmutatom a leírást, az ellenőrzés nálad marad.",
+  "A mai vállalásaimhoz térek vissza.",
+  "Jó, mindig én csinálom."
+ ],
+ [
+  "19",
+  "Work pushed back to you",
+  "Do this quick check for me.",
+  "Time pressure or habit.",
+  "I am not taking over the check today.",
+  "You are faster.",
+  "I can show the instructions. You own the check.",
+  "I am returning to my work.",
+  "Fine, I will always do it."
+ ],
+ [
+  "20",
+  "Elfelejtett találkozó",
+  "Fél órát vártam rád.",
+  "Naptárhiba vagy elfelejtett egyeztetés.",
+  "Lekéstem a találkozót, sajnálom, hogy várnod kellett.",
+  "Ma már nincs időm.",
+  "Küldök rövid összefoglalót, amikor neked jó, folytatjuk.",
+  "Nem foglalok új időpontot az egyeztetésed nélkül.",
+  "Te is emlékeztethettél volna."
+ ],
+ [
+  "20",
+  "Missed meeting",
+  "I waited half an hour.",
+  "Calendar error or oversight.",
+  "I missed our meeting. I am sorry you waited.",
+  "No time left today.",
+  "I will send a summary and work around you.",
+  "I will wait for your agreement before rescheduling.",
+  "You could have reminded me."
+ ],
+ [
+  "20",
+  "Más ötlete sajátként hangzott el",
+  "Az én javaslatomat mutattad be a nevem nélkül.",
+  "Hiányzó forrásmegjelölés vagy félreértett közös munka.",
+  "Nem jeleztem, hogy tőled származott az ötlet. Sajnálom.",
+  "A vezetőség már látta.",
+  "A következő egyeztetésen pontosítom a szerzőséget és javítom a diát.",
+  "A helyesbítésben csak az egyeztetett részleteket osztom meg.",
+  "Úgysem számít, ki találta ki."
+ ],
+ [
+  "20",
+  "Missing credit",
+  "You presented my idea without credit.",
+  "Omission or confusion over collaboration.",
+  "I left out your contribution. I am sorry.",
+  "Management saw it.",
+  "I will correct the slide and acknowledge you at the next meeting.",
+  "I will share agreed details only.",
+  "Credit does not matter."
+ ]
+])
+urls.push(...["https://www.pon.harvard.edu/tag/interest-based-negotiation/","https://www.pon.harvard.edu/daily/business-negotiations/contingency-contracts-in-business-negotiations-agreeing-to-disagree/","https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/","https://www.pon.harvard.edu/daily/dealmaking-daily/the-benefits-of-multiple-offers/","https://www.cci.health.wa.gov.au/-/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---04---How-to-Behave-More-Assertively.pdf#page=7","https://www.pon.harvard.edu/daily/conflict-resolution/ask-a-negotiation-expert-negotiation-means-sometimes-having-to-say-youre-sorry-nb/"])
+authors.push('Harvard PON · Interests','Harvard PON · Contingency','Harvard PON · Criteria','Harvard PON · MESO','CCI · Assert Yourself 04','Harvard PON · Apology')
+const casesByLanguage=[
+ [
+  "A késés idővonala",
+  "„Már pénteken elküldtem” – mondja Ági, majd félrenéz. Ha a következő kérdésed az, hogy „Miért nem mersz a szemembe nézni?”, a beszélgetés már a tekintetéről szól. Azt továbbra sem tudod, hogy mi lett a fájllal. A mondatában az „elküldtem” a fontos szó. Jelentheti, hogy lezárta a munkát, rákattintott a küldésre, vagy visszaigazolást is kapott.",
+  "Először hagyd, hogy a saját szavaival mondja el az eseményeket. „Mi történt, miután elkészült az anyag?” Csak ezután tisztázd a címzettet, az időpontot és a visszajelzést. Egy pénteki kimenő levél egy rossz címre egyszerre magyarázná Ági emlékét és a címzett üres postafiókját. A félrenézés egyik lehetőséget sem zárta ki.",
+  "Ha csak hétfői küldési nyom van, pontosítsd, volt-e korábbi kísérlet vagy másik csatorna. Az időpont eltérése már ellenőrizhető ügy. A szándék kérdése továbbra is nyitott. A jegyzetbe külön sorba kerüljön a kijelentés, a megtalált adat és a még hiányzó információ."
+ ],
+ [
+  "A late file",
+  "“I sent it Friday,” says Ági, looking away. Asking why she avoids eye contact shifts the conversation to her gaze. The file is still missing. “Sent” might mean finishing the work, clicking send or receiving confirmation.",
+  "Start with “What happened once the file was ready?” Then clarify recipient, time and confirmation. A Friday message to the wrong address would explain both her recollection and an empty inbox. Gaze cannot distinguish these explanations.",
+  "If only a Monday record exists, ask about earlier attempts and other channels. Record the statement, evidence and unknowns separately. A date discrepancy leaves intent open."
+ ],
+ [
+  "A felismerés és a felidézés próbája",
+  "Képzeld el, hogy egy ügyfél megkérdezi, mit tartalmaz a prémium csomag. A dián egymás mellett látod a három szolgáltatást, ezért mind ismerős. A tárgyalóban azonban az ügyfél kérdése lesz az egyetlen kapaszkodód. Az, hogy egy választ meglátva felismered, más feladat, mint amikor magadtól kell előállítanod.",
+  "Oszd három részre a tíz percedet. Két percben nézd át az anyagot, majd négy percben csukott jegyzet mellett mondd el egy ügyfélnek szánt magyarázatként. A maradék időben ellenőrizd a kihagyott feltételeket. Külön jelöld, amit nagy bizonyossággal rosszul mondtál. Itt a tévedéshez erős magabiztosság társult, így segítség nélkül nehezebb észrevenni.",
+  "Másnap változtasd meg a kérdést. „Mi maradna ki, ha az alapcsomagot választanám?” Ha erre is pontosan válaszolsz, már új szempont szerint is elő tudod hívni a tudást. Az időbeosztás gyakorlási javaslat, nem kutatásban igazolt optimális arány."
+ ],
+ [
+  "Recognition and retrieval",
+  "On a slide the three premium services look familiar. In a meeting the customer’s question is your only cue. Recognising a visible answer and producing one from scratch make different demands.",
+  "Try two minutes of review, four explaining without notes and four checking omissions. Mark confident errors separately. Confidence can make those gaps difficult to spot independently.",
+  "Tomorrow ask “What would I lose on the basic plan?” This checks retrieval under a different cue. The timing is a practice suggestion, not an experimentally optimal ratio."
+ ],
+ [
+  "Mikor érdemes felállni az asztaltól?",
+  "A másik szolgáltató ajánlata csak akkor valódi alternatíva, ha érvényes, elérhető és át tudsz állni rá. Ha januárban indulhat, de decemberben már szükséged van a szolgáltatásra, a köztes hónapot is meg kell oldanod. Az ajánlat ellenőrzése még az alku előtt megváltoztathatja, mennyit ér számodra a jelenlegi szerződés.",
+  "Az egyszeri váltási díj csak az első időszakban jelentkezik. Egy évre a 98 ezres hosszabbítás kedvezőbb a 90 + 12 ezres váltásnál. Két évre, változatlan éves árakkal, a hosszabbítás 196 ezer, a váltás 192 ezer. Ugyanazokkal az árakkal megfordult a sorrend. A két évre vállalt kötöttség értékét még külön mérlegelni kell.",
+  "A BATNA maga a megvalósítható másik lépés. A rezervációs pont az a határ, amelynél már közömbös, hogy elfogadod az ajánlatot vagy inkább váltasz. Ha a két lehetőség kockázata eltér, a határ meghatározásához a pénzen kívül más szempont is kell."
+ ],
+ [
+  "When would you walk away?",
+  "An alternative must still be valid and available. A January start leaves a December service gap. Covering that gap can change what renewal is worth before talks even begin.",
+  "The switching fee is paid once. Over one year renewal costs 98k and switching 102k. At unchanged annual rates, two years cost 196k versus 192k. The ranking reverses. Consider the commitment separately.",
+  "BATNA is the feasible action you could take. The reservation point is where you become indifferent between that action and an agreement. Different risks may change your threshold."
+ ],
+ [
+  "Három különböző „drága”",
+  "Az ügyfél mondhatja, hogy drága, mert az éves díj meghaladja a jóváhagyási keretet. Az is lehet, hogy csak öt helyre van szüksége, vagy nem látja, milyen eredményt kap a pénzéért. Az első esetben az ütemezés, a másodikban a csomagméret, a harmadikban az üzleti érték a kérdés. Az automatikus engedmény mindháromra ugyanazt a választ adná.",
+  "Kérdezd meg, melyik korábbi megoldással hasonlítja össze az ajánlatot. Ha a válasz az, hogy eddig saját táblázatot használtak, kérj egy tipikus heti példát a munkáról. Együtt számoljátok ki, mennyi idő takarítható meg, és abból mennyi használható fel ténylegesen. A felszabaduló munkaóra nem feltétlenül jelent készpénzben mérhető megtakarítást.",
+  "Ha a kisebb csomagból hiányzik egy nélkülözhetetlen jogosultság, ezt még az ajánlás előtt mondd el. Ha a jelenlegi megoldás jobban megfelel, az is érvényes következtetés. A feltárás akkor volt eredményes, ha mindketten pontosabban látjátok a döntést."
+ ],
+ [
+  "Three meanings of expensive",
+  "The annual bill may exceed approval limits, fifteen seats may go unused, or the value may be unclear. Payment schedule, scope and value call for different questions. A discount answers all three the same way.",
+  "Ask what the buyer compares against. If it is a spreadsheet, walk through a typical week. Estimate time saved together, then ask how much can be redeployed. Released hours do not automatically become cash savings.",
+  "Disclose any essential permission missing from a smaller plan. Keeping the current tool may be a sound outcome. Success means a clearer decision for both parties."
+ ],
+ [
+  "Mi különbözteti meg a magyarázatokat?",
+  "A rendelési grafikon üres, a heti összefoglaló pedig nulla forgalmat mutat. Elsőre két bizonyítékod van. Aztán kiderül, hogy az összefoglaló ugyanazt a táblát olvassa, mint a grafikon. Egyetlen adatbetöltési hiba mindkettőt lenullázhatta. A források függetlenségét az adat útja alapján vizsgáld.",
+  "Írj fel három lehetőséget. A teljes bolt leállt, csak a riport hibás, vagy egyetlen fizetési mód esett ki. Két friss bankkártyás fizetés ellentmond a teljes leállásnak, de az utolsó két magyarázatba belefér. Ezért érdemes a következő ellenőrzést fizetési módonként bontani. Egy harmadik, azonos táblából készülő grafikon ezt nem oldaná meg.",
+  "Egy hasznos jelentés így hangozhat. „A teljes leállás kevéssé valószínű, mert két friss fizetést látunk. Az átutalásos rendelésekről még nincs független adatunk.” A módszer a gondolatmenetet teszi ellenőrizhetővé. A hiányos vagy hibás bemeneteket önmagában nem javítja ki."
+ ],
+ [
+  "What separates explanations?",
+  "An empty chart and a zero weekly summary look like two pieces of evidence until you discover they read the same table. Trace the data path to check independence.",
+  "Consider total outage, reporting failure and failure of one payment method. Two recent card payments conflict with total outage but fit the other two. Check payment methods separately rather than adding another chart from the same feed.",
+  "Report “A complete outage looks unlikely given two recent payments. We lack independent data for transfers.” The method exposes reasoning but cannot fix faulty inputs."
+ ],
+ [
+  "Ki maradt ki a százalékból?",
+  "A szolgáltató száz lezárt ügyből kilencvenet időben megoldott. Ez valóban 90%. Csakhogy ugyanabban a hónapban további húsz ügy érkezett, és azok még nyitottak. Ha az érdekel, hogy az összes beérkezett ügy mekkora részéről tudod már biztosan, hogy időben megoldódott, akkor 90 osztva 120-szal, vagyis 75% a válasz.",
+  "A két szám más kérdésre felel. A nyitott ügyek egy részének határideje még nem járt le, ezért hiba lenne mindet késésként elszámolni. Írd fel külön a határidőn belül lezárt, a késve lezárt, a már lejárt nyitott és a még határidőn belüli nyitott ügyeket. A kategóriák tisztázása után lehet értelmesen összehasonlítani két céget.",
+  "Először fordítsd meg a keretet ugyanazon a mintán. Kilencven időben megoldott ügy mellett tíz késett. Utána külön vizsgáld a minta kiválasztását. A megfogalmazás és a nevező megváltoztatása két külön művelet, más hibát tárnak fel."
+ ],
+ [
+  "Who is missing from the percentage?",
+  "Ninety of a hundred closed cases were on time. Another twenty were still open. Among all 120 arrivals, 75% are already known to have closed on time.",
+  "Some open cases are still within deadline. Counting all of them as late would mislead. Separate on-time closures, late closures, overdue open cases and open cases still within time.",
+  "First reverse the frame on the same sample. Then examine sample selection separately. Changing wording and changing the denominator answer different questions."
+ ],
+ [
+  "Amikor mindenki bólogat",
+  "A vezető két hetet mond. Dóra háromra gondolt, de nem akarja feltartani a megbeszélést. Bence szintén hármat becsült, aztán eszébe jut, hogy a vezető már látott egy hasonló átállást. A két ember kívülről ugyanúgy bólint. Dóra a társas következményeket mérlegeli, Bence az információ értékét.",
+  "A következő alkalommal a beszélgetés előtt mindenki írjon egy időtartamot és egy feltételezést. A számokat egyszerre fedjétek fel. Ha az egyik becslés tartalmazza a beszállítói tesztet, a másik nem, máris találtatok egy lényeges különbséget. A cél nem a többségi szám kiválasztása, hanem annak tisztázása, mit számoltatok bele.",
+  "A vita után kérj új, külön leadott becslést. A változás önmagában nem probléma. Hasznos kérdés, hogy melyik konkrét új adat változtatta meg a véleményt. A névtelenség sem garantál függetlenséget, ha mindenki ugyanabból a hibás tervből indult ki."
+ ],
+ [
+  "When everyone nods",
+  "Dóra estimated three weeks but dislikes holding up a meeting. Bence also estimated three, then recalled the manager’s previous migration experience. Both nod at two weeks for different reasons.",
+  "Collect estimates and one assumption privately, then reveal together. One person may include vendor testing while another excludes it. Find scope differences before counting votes.",
+  "Ask for another private estimate after discussion. What new evidence changed it? Even anonymous answers can inherit a common planning error."
+ ],
+ [
+  "Amikor a másik kijavít",
+  "„Azt hallom, hogy túl sok az ügyelet.” A kollégád erre azt feleli, hogy a darabszámmal semmi gondja. Azt nehezményezi, hogy pénteken tudja meg, szombaton be kell jönnie. Ez a helyesbítés a beszélgetés fordulópontja. Ha ennél a pontnál védekezni kezdesz, hogy te csak segíteni próbáltál, könnyen elveszhet a probléma lényege.",
+  "Próbáld így folytatni. „Akkor a kiszámíthatóság hiányzik. Mennyi idővel előre lenne használható a beosztás?” Ha a válasz két hét, már vizsgálható, ki állítja össze a tervet, mikor érkeznek be az adatok, és milyen kivételek szoktak lenni. A megértés ellenőrzése és a megoldás keresése két egymást követő feladat.",
+  "Ha a másik azt mondja, hogy most csak szeretné elmondani, mi történt, kérdezd meg, jól esne-e neki később közösen gondolkodni. Együttérzést akkor is kifejezhetsz, ha nincs hatásköröd beosztást változtatni. Ígéretet csak olyan lépésre tegyél, amelyet valóban meg tudsz tenni."
+ ],
+ [
+  "Being corrected",
+  "“Too many shifts?” Your colleague says the number is fine. Learning on Friday about Saturday duty is the problem. Defending your first interpretation would bury the useful correction.",
+  "Try “So predictability matters. How much notice would help?” Two weeks makes it possible to investigate scheduling, information flow and exceptions. Check understanding before solving.",
+  "If they only want to talk, ask whether later problem-solving would help. You can acknowledge frustration without authority to change shifts. Promise only actions you control."
+ ],
+ [
+  "Mitől tartható egy határ?",
+  "„Ne írj nekem este” egy kérés a másik ember felé. „Az esti üzeneteket reggel olvasom el” a saját elérhetőségedet írja le. Mindkettőnek lehet helye, de a másodikat közvetlenebbül tudod betartani. Előtte tisztázd, hogy az adott napon van-e vállalt ügyeleted vagy más megállapodásod.",
+  "A másik válasza lehet, hogy neki is csak este jut ideje írni. Ekkor kiderül, hogy az üzenet elküldésének és a válasz elvárásának időpontja két külön dolog. „Írhatsz este, reggel kilenc után válaszolok. Ha ügyeleti ügy, a közös csatornán éred el az aznapi felelőst.” Ez mindkét fél számára ellenőrizhető szabály.",
+  "Ha az egyezség ellenére rendszeresen számonkérnek, térj vissza egy konkrét példához és kérj egyértelmű prioritást. Hatalmi különbségnél a közvetlen vita következményeit is mérlegeld. Ha tartasz a megtorlástól, keress megbízható támogatást, mielőtt újra beleállsz a helyzetbe."
+ ],
+ [
+  "A boundary you can keep",
+  "“Please do not message at night” requests someone else’s action. “I read evening messages in the morning” defines your availability. Check any agreed on-call duties first.",
+  "The sender may only have time at night. Separate when a message is sent from when an answer is expected. Agree on a morning reply and a designated route for duty matters.",
+  "If challenged despite agreement, return to a specific example. Consider power differences and seek trusted support before another discussion if retaliation is a concern."
+ ],
+ [
+  "A megfigyelő is része a helyzetnek",
+  "Két értékesítő ugyanazt a vevőt látja. Aki attól tart, hogy magas az ár, az összehúzott szemöldökből árellenállásra gondol. Aki előző nap panaszt kapott a táblázat olvashatóságára, rögtön nagyítana a képen. Mindketten a saját előzetes tapasztalatukból emeltek át valamit a jelenetbe.",
+  "Bontsd három rétegre a történetet. A vevő közelebb hajolt. Ezt követően arra gondoltál, hogy nem látja jól a táblát. Ezután felajánlottad a nagyítást. Ha a vevő azt mondja, a számok eltérése zavarta, a magyarázatodat érdemes módosítani. A megfigyelés közben érvényes maradhat.",
+  "Egy semleges kérdés több irányt hagy nyitva. „Mi tűnt fel ezen a soron?” Ha viszont azt kérdezed, hogy „Ugye túl magas az ár?”, már te választottad ki a vitatémát. A laborban először írd le az arcot érzelmi jelző nélkül, majd változtass környezetet."
+ ],
+ [
+  "The observer matters",
+  "A salesperson worried about price sees resistance. A colleague who heard about unreadable print thinks the buyer needs a larger font. Each brings prior experience into the same scene.",
+  "Separate the lean forward, your interpretation and the offer to zoom. If the buyer points out a mismatch between totals, revise the explanation while retaining the observation.",
+  "“What caught your eye on that line?” leaves options open. “Too expensive, right?” supplies a topic. Describe the face without emotion words before changing context."
+ ],
+ [
+  "A hiányzó 2,4 millió",
+  "A pénzügy riportjában 102,4 millió forint, az operatív nézetben 100 millió szerepel. A két vezető már arról vitázik, ki javítsa a hibát. Mielőtt felelőst keresel, állapodjatok meg abban, mit jelent a két összeg. Lehet, hogy az egyik a számla kiállítását, a másik a könyvelési dátumot veszi alapul.",
+  "Kérj egyetlen olyan tételt, amely csak az egyik listán szerepel. Kövessétek végig az azonosítóját, a dátumait, a pénznemét és a státuszát. Ha a tételt december 31-én állították ki, de január 2-án könyvelték, mindkét nézet következetes lehet. Egy tétel azonban csak megmutat egy lehetséges okot. A teljes eltérésre külön egyeztetés kell.",
+  "A megbeszélés végén rögzítsétek, ki készíti el az eltéréslistát, milyen dátumszabály szerint és mikorra. A következő jelentésben tüntessétek fel a használt dátumot. Így a javítás eredményét a következő záráskor bárki ellenőrizheti."
+ ],
+ [
+  "The missing 2.4 million",
+  "Finance reports HUF 102.4 million and operations 100 million. One may use invoice date while the other uses posting date. Define the totals before assigning blame.",
+  "Trace one unmatched item by ID, dates, currency and status. An invoice issued on December 31 and posted on January 2 could fit both views. One example suggests a cause but cannot explain the entire gap.",
+  "Agree who will reconcile the remainder, under which date rule and by when. Display the rule on the next report so others can check the result."
+ ],
+ [
+  "Egy kérés, amelyre lehet válaszolni",
+  "A „fontosabb akarok lenni neked” érthető vágy, de a partnered más cselekvésre gondolhat, mint te. Lehet, hogy több közös idővel próbál segíteni, miközben neked az számítana, hogy időben értesülj a változásról. Érdemes egy olyan közelmúltbeli eseményt választani, amelyet mindketten fel tudtok idézni.",
+  "„Tegnap már a villamoson ültem, amikor megtudtam, hogy elmarad a vacsora. Csalódott voltam, mert előbb elindultam a munkából. Ha legközelebb bizonytalanná válik az este, tudnál már akkor írni?” A kérés a bizonytalanság jelzésére vonatkozik. Nem kívánja meg, hogy a másik előre biztosan tudja a végkimenetelt.",
+  "Mi történik, ha a válasz az, hogy munka közben nem lehet telefonálni? Itt lehet közösen tervet készíteni. Például indulás előtt csak akkor indulsz el, ha van visszaigazolás. Az egyezséget a következő alkalom után érdemes együtt értékelni."
+ ],
+ [
+  "A request someone can answer",
+  "“I want to matter more” might prompt more time together when what you wanted was earlier notice. Choose a recent event you both remember.",
+  "“I was on the tram when dinner was cancelled. I left work early and felt disappointed. Could you text when plans become uncertain?” This asks for notice of uncertainty rather than perfect prediction.",
+  "If phones are unavailable during work, consider requiring confirmation before setting out. Review together after trying the arrangement once."
+ ],
+ [
+  "Mi vész el a címkével?",
+  "„Ő csendes típus” – hangzik el a csapatban. Ez gyors összefoglalásnak tűnik, de eltűnik belőle, hogy a kolléga melyik helyzetben volt csendes. Nagy értekezleten ritkán szólal meg, páros munkában hosszasan magyaráz, írásban pedig ő küldi a legtöbb észrevételt. A három leírás jól megfér egymás mellett.",
+  "Ha a címke miatt soha nem kap lehetőséget előadni, később aligha lesz olyan tapasztalatod, amely megváltoztatná az első képet. Ajánlj fel több egyenértékű részvételi módot. „A bemutatót vállalnád inkább, vagy az élő kérdéseket?” Legyen lehetőség más megoldást is javasolni.",
+  "A válasza az adott feladat megszervezését segíti. Egy sikeres bemutató nem teszi őt automatikusan extravertálttá, ahogy egy visszautasítás sem bizonyítja az ellenkezőjét. Ellenőrizd, hogy a döntésedhez tényleg szükség van-e személyiségmagyarázatra."
+ ],
+ [
+  "What a label removes",
+  "A colleague rarely speaks in large meetings, explains ideas at length in pairs and sends the most written comments. “Quiet type” discards the circumstances that distinguish these observations.",
+  "If a label prevents invitations to present, you may never observe contrary evidence. Offer equal roles such as giving the introduction or taking questions. Leave room for alternatives.",
+  "Their answer helps plan this assignment. Neither a successful presentation nor declining it establishes a trait. Ask whether a personality inference is needed at all."
+ ],
+ [
+  "Az engedmény illúziója",
+  "A 180 ezer forintos ajánlatból 18 ezret engedtek. Az elért kedvezmény látványos szám, ezért könnyű sikerként elkönyvelni. Ha azonban a hasonló ajánlatok felső széle 125 ezer, akkor a 162 ezres ár még 37 ezerrel magasabb ennél. A „mennyit engedtek?” és a „mit ér nekem?” két külön kérdés.",
+  "Kérj tételes bontást. Tegyük fel, hogy az ár különbsége hétvégi támogatást tartalmaz. Milyen gyakran kellett ez tavaly, és mennyi kiesést előzött volna meg? Ha a támogatás csak munkaidőben nyújt számotokra értéket, a felár indoklása gyenge. Ha hétvégén fut a fő értékesítési kampány, más eredményre juthatsz.",
+  "Írd le a saját elfogadható sávodat a tárgyalás előtt. Ha később módosítod, jegyezd mellé az új adatot is. Így visszanézhető, hogy a szolgáltatásról tanultál valamit, vagy csak megszoktad a másik fél által mondott összeget."
+ ],
+ [
+  "Discount illusion",
+  "A reduction from 180k to 162k feels substantial. Yet the new price is 37k above a comparable upper quote of 125k. Discount size and value are distinct questions.",
+  "Suppose the difference buys weekend support. Review past incidents and avoided disruption. A weekday operation and a weekend sales campaign could reasonably value it differently.",
+  "Record a range before negotiation. When revising it, add the new evidence so you can distinguish learning about scope from growing familiar with a price."
+ ],
+ [
+  "Honnan tudod, hogy elhangzott?",
+  "Réka fel tudja idézni a „mehet” szót. Amikor megkérdezed, ki mondta, elbizonytalanodik. Lehet, hogy a megbeszélésen hallotta, de az is lehet, hogy az utána érkezett összefoglalóban olvasta. A tartalom és a forrás felidézése két külön kérdés. Az egyik részlet élénksége önmagában nem válaszolja meg a másikat.",
+  "Először hagyd végigmondani a történetet. Ezután kérdezz rá arra, amit ő már említett. „Azt mondtad, hogy mehet. Mi történt közvetlenül előtte?” A következő körben kérdezd meg, milyen levelet vagy jegyzetet látott később. Ha te olvasod fel előbb az összefoglalót, nehezebb elkülöníteni a korábbi emléket az imént hallottaktól.",
+  "A jegyzetben őrizd meg a bizonytalanságot is. „Úgy rémlik, hogy jóváhagyták” nem azonos azzal, hogy „jóváhagyták”. Ha a döntés nagy jelentőségű, az eredeti jóváhagyási nyomot keresd meg. A beszámoló egyetlen részlete nem pótolja a dokumentumot."
+ ],
+ [
+  "How do you know it was said?",
+  "Réka remembers “go ahead” but cannot identify the speaker. It might come from the meeting or the later summary. Vivid recall of wording does not establish its source.",
+  "Let her finish first. Follow her own words with “What happened immediately before that?” Ask about later emails separately. Reading the summary first would introduce another possible source.",
+  "Preserve uncertainty in notes. “I think they approved it” differs from “they approved it.” For consequential decisions seek the original approval record."
+ ],
+ [
+  "A határidő mögötti esemény",
+  "Pénteken az igazgatóság a következő negyedéves keretről dönt. A megrendelő működő terméket kért, mert így képzelte el a legkönnyebben, hogyan tudná bizonyítani, hogy érdemes folytatni. A fejlesztőcsapat viszont végleges adatokkal, jogosultságokkal és ügyféltámogatással számolt. Ugyanaz a szó két különböző munkamennyiséget takart.",
+  "Kérdezd meg, mit szeretnének látni a döntéshozók. Ha a fő kérdés a folyamat hossza, elég lehet egy végigjárható bemutató mintaadatokkal. Pontosan jelöljétek, mely részek működnek már, és melyek szemléltetnek egy későbbi állapotot. A bemutató félrevezető lenne, ha a nézői kész rendszerként értelmeznék.",
+  "Ha viszont pénteken valódi ügyfeleket kell kiszolgálni, a bemutató kiesik az alternatívák közül. Ilyenkor szűkebb szolgáltatási kör vagy későbbi indulás jöhet szóba. A jó kérdés értéke abban is áll, hogy kizárja a helyzethez nem illő kompromisszumot."
+ ],
+ [
+  "The event behind the date",
+  "A board needs evidence for funding. The client imagined a product while the team assumed production data, permissions and support.",
+  "If process duration matters, a walkthrough using sample data might work. Label simulated functions clearly so viewers understand what exists.",
+  "A real customer launch rules out a demo. Consider reduced scope or a later date. A good question eliminates unsuitable compromises."
+ ],
+ [
+  "Mit jutalmaz a mérőszám?",
+  "A kedvező ár feltétele az volt, hogy hat hét alatt legyen kész a rendszer. Az egyik fél az első belépést, a másik az összes adat sikeres átvételét érti készültségen. A vitát így csak későbbre tették. A mérés szabályát még azelőtt célszerű rögzíteni, hogy kiderülne, kinek kedvez.",
+  "Határozzátok meg, mikor indul az óra, ki adja a tesztadatokat, és mely hibák zárják ki az elfogadást. Ha a megrendelő késve ad hozzáférést, annak hatását külön rögzítsétek. A teljesülésről lehetőleg mindkét fél által elérhető jegyzőkönyv készüljön.",
+  "Vizsgáld meg az ösztönzőt a másik fél szemével. Ha kizárólag a gyorsaság számít, megérheti elhagyni a minőségi ellenőrzést. A sebesség mellé tegyél elfogadási feltételt is. Ez tárgyalási gyakorlat, a konkrét szerződés feltételeihez külön szakmai ellenőrzés kell."
+ ],
+ [
+  "What does the metric reward?",
+  "One side defines completion as first login, the other as successful migration. A six-week promise alone defers the dispute.",
+  "Agree when time starts, who supplies test data and what blocks acceptance. Record customer delays and use a shared test log.",
+  "Rewarding speed alone may encourage skipping checks. Include acceptance criteria. Actual contract wording requires separate review."
+ ],
+ [
+  "Az azonos címke nem elég",
+  "Két álláshirdetés egyaránt senior elemzőt keres. Az egyik ember önálló riportokat készít, a másik jóváhagyja egy teljes üzletág előrejelzését és három kollégát mentorál. Az állásnév alapján azonosnak látszanak, a felelősségük viszont különbözik.",
+  "Még az összegek megtekintése előtt egyeztessétek a szempontokat. Éves teljes juttatást vagy csak alapbért vizsgáltok? Azonos a munkaidő és a készenléti terhelés? Ha csak az eredmény ismeretében választotok mércét, mindkét fél könnyen a neki kedvező mutatót emeli ki.",
+  "Ha két elfogadható mérce eltérő eredményt ad, mutasd be mindkettőt és az eltérés okát. A piaci adat leírja, mit fizetnek mások. A belső felelősségi rend más kérdést vizsgál. Egyik szám sem dönti el automatikusan, mi a méltányos döntés."
+ ],
+ [
+  "Identical labels",
+  "Two senior analysts may produce reports or sign off a division forecast and mentor three people. Titles alone conceal responsibility.",
+  "Define compensation, hours and on-call duties before seeing the numbers. Choosing afterwards makes convenient standards tempting.",
+  "Show disagreements between valid measures. Market rates describe external pay while internal responsibility measures something else. Neither determines fairness alone."
+ ],
+ [
+  "Mit jelent az azonos érték?",
+  "Az A csomag havi 120 ezer forintba kerül, a teljesítés várható költsége 50 ezer. A B csomag 100 ezer, szűkebb támogatással és 30 ezres költséggel. A két fedezet ugyanúgy 70 ezer. A példában a fizetési kockázat és a lekötött idő azonos. Ha ezek eltérnek, a fedezet már nem elég az értékeléshez.",
+  "A vevő a drágább csomag felé hajlik, de kéri, hogy a hétvége helyett munkanapokon már reggel hattól legyen segítség. Ebből többet tanulhatsz, mint egy egyszerű igenből. Kérdezd meg, melyik munkafolyamat indul akkor, és mi történik, ha ott elakadás van.",
+  "Ha az ügyfél egyik opciót sem kéri, hagyj teret a visszautasításnak. Ne következtess automatikusan az árérzékenységére. Elképzelhető, hogy az ajánlatból teljesen hiányzik egy fontos feltétel, például a helyszíni betanítás."
+ ],
+ [
+  "Equal in what sense?",
+  "A price of 120k with 50k delivery cost and a price of 100k with 30k cost both yield 70k contribution. Assume equal risk and time demands.",
+  "The buyer prefers the premium option but asks for 6 a.m. weekday support instead of weekends. Ask which process starts then and what a delay costs.",
+  "Allow rejection of both. The issue might be missing on-site training rather than price."
+ ],
+ [
+  "Hogyan lesz egy indokból alkualap?",
+  "„Most kevés a benzin.” A válasz azonnal érkezik. „Megtankolom.” Ha valójában nem szeretnéd másnak átadni az autót, a benzinszint megoldása után ugyanott tartasz. A másik közben úgy érezheti, hogy teljesítette a feltételedet. Egy közvetett kifogás akaratlanul is feltételes igenné változhat.",
+  "Különítsd el az együttérzést és a vállalást. „Hallom, hogy sürgős. Az autót nem adom oda.” Ha szeretnél segíteni, felajánlhatsz valamit, amit tényleg megtennél. „A menetrendet szívesen megnézem veled.” Segítséget ajánlani választható, az elutasításhoz nem kell ellenszolgáltatás.",
+  "Ha a másik új információt ad, mérlegelheted a döntésedet. Ha csupán ugyanazt a nyomást ismétli, lezárhatod a beszélgetést. Fenyegető helyzetben ne próbáld mindenáron végigvinni a gyakorlatot. A biztonságos távolodás és a támogatás fontosabb a mondat tökéletes megfogalmazásánál."
+ ],
+ [
+  "How an excuse becomes a condition",
+  "“There is little fuel.” “I will fill up.” If you simply do not lend your car, the fuel offer changes nothing. Your excuse sounded like a conditional yes.",
+  "Separate concern from commitment. You may offer to check a timetable if you wish. No compensation is required for declining.",
+  "Reconsider genuine new information. End repeated pressure. If threatened, prioritise getting away safely and seeking support over completing the exercise."
+ ],
+ [
+  "Mit kap kézhez a másik ember?",
+  "A riportban 14,2 helyett 12,4 millió szerepelt. A hiba miatt az ügyfél már megkérdőjelezte a csapat teljesítményét egy vezetői fórumon. A helyes szám elküldése kijavítja a táblázatot, de az ügyfélnek még mindig meg kell magyaráznia, miért változott az adat. Kérdezd meg, kik jutottak hozzá a korábbi verzióhoz.",
+  "„A tegnapi összefoglalóban felcseréltem két számjegyet. A helyes érték 14,2 millió. Sajnálom, hogy emiatt újra egyeztetned kell. Tíz óráig küldök egy rövid, továbbítható helyesbítést és a javított táblát.” Ezzel világossá válik, melyik terhet veszed vissza az érintettől.",
+  "A következő riportnál mutasd meg, milyen ellenőrzés történt, például ki vetette össze az összefoglalót az alapadattal. A bizalom helyreállítását nem lehet a bocsánatkérés elfogadásával kipipálni. A másik embernek időre és új tapasztalatra lehet szüksége."
+ ],
+ [
+  "What will the recipient get?",
+  "The report showed 12.4 million instead of 14.2. The client already questioned performance at a leadership meeting. They now have to explain the revision. Ask who saw the original.",
+  "“I transposed two digits. The correct value is 14.2 million. I am sorry you have to revisit this. By ten I will send a corrected file and a note you can forward.”",
+  "Show the extra check on the next report. Acceptance of an apology does not guarantee restored trust. The other person may need time and evidence."
+ ]
+]
+const reflection=[
+ [
+  "Mi változik, ha megtalálod a pénteki levelet, de más címzettel?",
+  "A küldés időpontja alátámasztható. A megfelelő címre történő kézbesítés és a szándék külön kérdés.",
+  "What does a Friday email to another address establish?",
+  "It supports timing. Correct delivery and intent remain separate questions."
+ ],
+ [
+  "Miért érdemes másnap fordítva megkérdezni a csomagok különbségét?",
+  "Másik előhívási támponttal kiderülhet, hogy az összefüggést vagy csak a diához kötött sorrendet jegyezted meg.",
+  "Why reverse the question tomorrow?",
+  "A different cue tests whether recall depends on slide order."
+ ],
+ [
+  "Melyik ajánlat nyer három évre, változatlan éves díjakkal?",
+  "A hosszabbítás 294 ezer, a váltás 270 + 12 = 282 ezer. A váltás 12 ezerrel kedvezőbb, ha csak egyszer kell átállni.",
+  "Which offer wins over three years?",
+  "Renewal costs 294k versus 282k with one switch, a 12k advantage for switching."
+ ],
+ [
+  "Mit kérdezel, ha a vevő saját fejlesztéssel hasonlítja össze az ajánlatot?",
+  "Ki tartja karban most, és milyen munkát váltana ki a változtatás? Az időráfordítás és a ténylegesen elkerülhető kiadás külön mérhető.",
+  "What if the alternative is built in-house?",
+  "Ask who maintains it and what work would disappear. Separate time from avoidable spend."
+ ],
+ [
+  "Mit bizonyít három üres grafikon ugyanabból az adatbázisból?",
+  "Közös bemenetre utalnak. Az üzlet működéséről független adat, például a fizetési szolgáltató időbélyeges összesítése kell.",
+  "Three empty charts, one database. What next?",
+  "Find an independent record such as time-stamped payment totals."
+ ],
+ [
+  "Kijelenthető, hogy a 120 eset negyede elkésett?",
+  "Nem. Tíz ismerten késett, húsz nyitott. Az utóbbiak határidejét még külön ellenőrizni kell.",
+  "Were 25% of 120 cases late?",
+  "Only ten are known late. Check deadlines on the twenty open items."
+ ],
+ [
+  "Mikor lehet indokolt átvenni a vezető becslését?",
+  "Ha olyan ellenőrizhető információt ad, amelyet korábban nem ismertél, például igazolja, hogy a beszállítói teszt már lezárult.",
+  "When might adopting the manager’s estimate make sense?",
+  "When new evidence such as a completed vendor test changes scope."
+ ],
+ [
+  "Mit mondasz, ha a másik kijavítja az összefoglalásodat?",
+  "„Köszönöm, így már értem, hogy a rövid értesítési idő zavar. Mikorra kellene ismerned a beosztást?” A javított részletből indulj ki.",
+  "How do you handle a correction?",
+  "Use the corrected detail. “How much notice would help with scheduling?”"
+ ],
+ [
+  "Mi a különbség a kérés és a saját határod között?",
+  "A kérés a másik viselkedésére vonatkozik. A határnál azt is megnevezed, te mit fogsz tenni, ha a helyzet ismétlődik.",
+  "How does a boundary differ from a request?",
+  "A request addresses their behaviour. A boundary specifies your own action."
+ ],
+ [
+  "Mi marad igaz, ha a vevő később azt mondja, hogy csak számolt?",
+  "A közelebb hajolás megfigyelése megmarad. A düh vagy az olvasási nehézség hipotézisét felül kell vizsgálni.",
+  "What if the buyer was doing arithmetic?",
+  "The lean remains observed. Revise guesses about anger or legibility."
+ ],
+ [
+  "Egyetlen számla eltérő dátuma magyarázza a teljes különbséget?",
+  "Csak akkor, ha értékben is egyezik, és az összes többi tételt összevetetted. Egymást kioltó eltérések is előfordulhatnak.",
+  "Can one invoice explain the entire difference?",
+  "Verify the amount and reconcile remaining lines. Other mismatches may offset."
+ ],
+ [
+  "Mikor működhet az indulás előtti visszaigazolás?",
+  "Ha mindketten elfogadjátok, mi történik visszajelzés hiányában. Például a találkozó új időpontra kerül.",
+  "When can pre-trip confirmation work?",
+  "Agree what happens if no confirmation arrives, such as rescheduling."
+ ],
+ [
+  "Mit kérdeznél a csendes kollégától a következő bemutató előtt?",
+  "„Melyik részt vállalnád szívesen?” A válasz egy konkrét feladat kiosztását segíti, diagnózis nélkül.",
+  "What could you ask before the presentation?",
+  "“Which part would you like to take?” It informs role assignment."
+ ],
+ [
+  "Mekkora heti támogatási felárat kellene indokolni egy 37 ezres éves különbségnél?",
+  "52 héttel számolva körülbelül 712 forintot hetente. Az átlag elfedheti, ha az érték néhány kiemelt hétvégére koncentrálódik.",
+  "What is a 37k annual premium per week?",
+  "About 712 units over 52 weeks. Value may concentrate on a few weekends."
+ ],
+ [
+  "Miért a szabad beszámoló után mutatnád meg az emlékeztetőt?",
+  "Így külön rögzíthető, mire emlékezett a beszélő az új információ megismerése előtt.",
+  "Why show minutes after free recall?",
+  "Preserve a record of what was recalled before seeing additional information."
+ ],
+ [
+  "Mikor félrevezető a működőnek tűnő bemutató?",
+  "Ha a döntéshozók valódi üzemet feltételeznek, miközben az adatok vagy funkciók szimuláltak. Jelöld a korlátokat a bemutató elején.",
+  "When might a demo mislead?",
+  "When simulated functions appear production-ready. State limitations up front."
+ ],
+ [
+  "Miért kevés a „hat hét alatt” vállalás?",
+  "Kezdőpont, átvételi feltétel és a külső késések kezelése nélkül több különböző eredményt is teljesítésnek nevezhetnek.",
+  "Why is “within six weeks” insufficient?",
+  "Define start, acceptance and external delays."
+ ],
+ [
+  "Mikor félrevezető az azonos havi alapbér?",
+  "Eltérő munkaidő, ügyelet vagy juttatás esetén. Közös időtávon hasonlítsd össze a teljes csomagokat.",
+  "When do equal base salaries mislead?",
+  "When hours, duties or benefits differ. Compare total packages on one basis."
+ ],
+ [
+  "Mi történik, ha a B csomag tényleges költsége 45 ezerre nő?",
+  "A fedezete 55 ezerre csökken. Az A 70 ezres fedezetével szemben 15 ezer a különbség, ezért újra kell értékelni a csomagokat.",
+  "What if B’s cost rises to 45k?",
+  "Contribution falls to 55k, 15k below A. Reassess the options."
+ ],
+ [
+  "Mit teszel, ha a harmadik kérés már új információt tartalmaz?",
+  "Vizsgáld meg, hogy ez változtat-e a saját döntéseden. A következetesség nem kötelez az új körülmények figyelmen kívül hagyására.",
+  "What if a third request adds information?",
+  "Decide whether it changes your choice. Consistency allows reconsideration."
+ ],
+ [
+  "Mitől lehet hasznosabb egy továbbítható helyesbítés egy hosszú bocsánatkérésnél?",
+  "Az ügyfél pontosan megmutathatja az érintetteknek a hibás és javított adatot, a verziót és az érvényesség időpontját.",
+  "Why send a forwardable correction?",
+  "Recipients can see the exact change, version and effective time."
+ ]
+]
+function reading(i){
+ const [title,first,second,third]=casesByLanguage[2*i+Number(s.en)]
+ const [ask,sample]=reflection[i].slice(s.en?2:0)
+ return '<div class="reading"><small>'+t('ESETTANULMÁNY','CASE STUDY')+'</small><h2>'+title+'</h2><p>'+first+'</p><h3>'+t('Hogyan gondold végig?','Reasoning through the case')+'</h3><p>'+second+'</p><h3>'+t('Mire figyelj a gyakorlatban?','In practice')+'</h3><p>'+third+'</p><div class="recall"><small>'+t('ÖNELLENŐRZÉS','SELF-CHECK')+'</small><h3>'+ask+'</h3><details><summary>'+t('Mintaválasz megtekintése','Show sample answer')+'</summary><p>'+sample+'</p></details></div></div>'
+}
+function verifyCatalog(){
+ const n=data.length/2
+ if(n!==reflection.length||n!==authors.length||n!==urls.length||n*2!==casesByLanguage.length||profiles.length%2)throw Error('Missing translation or source')
+ for(const [items,width] of [[data,15],[profiles,9],[casesByLanguage,4],[reflection,4]])if(items.some(row=>row.length!==width||row.some(v=>!v.trim())))throw Error('Invalid row')
+ if(profiles.some((r,i)=>!data[2*Number(r[0])]||profiles[i^1][0]!==r[0]))throw Error('Unlinked case')
+ for(let lang=0;lang<2;lang++)if(new Set(data.filter((_,k)=>k%2===lang).map(r=>r[1])).size!==n)throw Error('Duplicate lesson')
+}
+verifyCatalog()
+function fold(v){return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()};
 const original='<!doctype html>'+document.documentElement.outerHTML;
 function offline(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([original],{type:'text/html;charset=utf-8'}));a.download='MENTIS.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 const $=q=>document.querySelector(q),M=$('main'),day=86400000,empty=()=>({version:1,notes:{},done:{},due:{},en:false,light:false,still:false})
-function valid(x){return x?.version===1&&(!x.theme||['Intelligence','Classified','Neural','Academy'].includes(x.theme))&&['en','light','still'].every(k=>typeof x[k]=='boolean')&&['notes','done','due'].every(k=>x[k]?.constructor===Object&&Object.entries(x[k]).every(([i,v])=>/^(?:[0-9]|1[0-4])$/.test(i)&&(k=='notes'?typeof v=='string'&&v.length<=8000:Number.isSafeInteger(v)&&v>0&&v<8640000000000000)))}
+function valid(x){return x?.version===1&&(!x.theme||['Intelligence','Classified','Neural','Academy'].includes(x.theme))&&['en','light','still'].every(k=>typeof x[k]=='boolean')&&['notes','done','due'].every(k=>x[k]?.constructor===Object&&Object.entries(x[k]).every(([i,v])=>/^(0|[1-9][0-9]*)$/.test(i)&&Number(i)<data.length/2&&(k=='notes'?typeof v=='string'&&v.length<=8000:Number.isSafeInteger(v)&&v>0&&v<8640000000000000)))}
 let s=empty(),page=0,id=0,L,step=0,choice=-1,flip=false
 try{let x=JSON.parse(localStorage.mentis1);if(valid(x))s=x}catch{}
 const t=(a,b)=>s.en?b:a,save=()=>{try{localStorage.mentis1=JSON.stringify(s)}catch{$('output').textContent=t('Mentés sikertelen, exportálj!','Storage unavailable, export now!')}}
 function btn(label,fn,c=''){return '<button class="'+c+'" onclick="'+fn+'">'+label+'</button>'}
 function start(i,n=0){id=i;step=n;choice=-1;flip=Math.random()<.5;go(7)}
 function source(i){return '<a target="_blank" rel="noopener noreferrer" href="'+urls[i]+'">'+authors[i]+' ↗</a> · '+({P:t('Szakmai útmutató','Practice guide'),B:t('B · empirikus háttér','B · empirical support'),A:t('A · metaanalízis','A · meta-analysis')})[L[i][14]]}
-function cards(q='',n=0){if(!L.some(r=>r.join(' ').toLowerCase().includes(q.toLowerCase())))return t('Nincs találat','No results');return '<div class=grid>'+L.map((r,i)=>r.join(' ').toLowerCase().includes(q.toLowerCase())?btn('<small>'+String(i+1).padStart(2,'0')+' / '+r[0]+' '+(s.done[i]?'✓':'')+'</small><b>'+r[1]+'</b>','start('+i+','+n+')','tile'):'').join('')+'</div>'}
+function cards(q='',n=0){if(!L.some(r=>fold(r.join(' ')+' '+casesByLanguage[data.indexOf(r)].join(' ')).includes(fold(q))))return t('Nincs találat','No results');return '<div class=grid>'+L.map((r,i)=>fold(r.join(' ')+' '+casesByLanguage[data.indexOf(r)].join(' ')).includes(fold(q))?btn('<small>'+String(i+1).padStart(2,'0')+' / '+r[0]+' '+(s.done[i]?'✓':'')+'</small><b>'+r[1]+'</b>','start('+i+','+n+')','tile'):'').join('')+'</div>'}
 function art(){let a='';for(let i=0;i<38;i++)a+='<ellipse cx="200" cy="170" rx="'+(96+22*Math.sin(i/6))+'" ry="139" transform="rotate('+i*4.74+' 200 170)" stroke="'+(i%8?'#62daca':'#ffce87')+'" opacity=".45"/>';return '<svg viewBox="0 0 400 340" fill="none" aria-hidden="true">'+a+'<path d="M37 170H363 M200 8V332" stroke="#77dac8" stroke-dasharray="2 6"/><circle cx="200" cy="170" r="8" fill="#ffcc81"/></svg>'}
 function go(p){page=p;save();document.documentElement.dataset.theme=s.theme||'Intelligence';document.body.className=(s.light?'light ':'')+(s.still?'still':'');document.documentElement.lang=t('hu','en');$('#lang').textContent=t('EN','HU');L=data.filter((_,i)=>i%2==+s.en)
-let keys=Object.keys(s.done),k=keys.length,next=L.findIndex((_,i)=>!s.done[i]),daily=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/day)%15;if(next<0)next=daily
+let keys=Object.keys(s.done),k=keys.length,next=L.findIndex((_,i)=>!s.done[i]),daily=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/day)%L.length;if(next<0)next=daily
 $('#xp').textContent=k*50+' XP'
 let nav=t(['Kezdőlap','Akadémia','Esetek','Kártyák','Napló','Források','Beállítások'],['Home','Academy','Cases','Cards','Journal','Sources','Settings'])
 nav.push('',...t(['Emberismeret','Szimulátor','Labor','Élethelyzetek','Vizsga','Tudástérkép'],['People','Simulator','Lab','Life coach','Exam','Map']));$('nav').innerHTML=[0,1,8,9,10,11,12,13,2,3,4,5,6].map(i=>[nav[i],i]).map(([v,i])=>btn(v,'go('+i+')',p===i?'on':'')).join('')
 let h=p>0&&p!==7?'<h2>'+nav[p]+'</h2>':''
-if(!p)h='<section>'+art()+'<div><small class=gold>HUMAN INTELLIGENCE ACADEMY</small><h1>'+L[next][1]+'</h1><p>'+L[next][5]+'</p>'+btn(t('Lecke indítása →','Start lesson →'),'start('+next+')','cta')+'</div></section><div class=row><b>'+t('Tanulási út','Learning path')+' · '+k+'/15</b><span style="flex:1"></span>'+btn(t('Napi eset ↗','Daily case ↗'),'start('+daily+',1)')+'</div><progress max=15 value='+k+'></progress><h2>'+t('Felfedezés','Explore')+'</h2>'+cards()
+if(!p)h='<section>'+art()+'<div><small class=gold>HUMAN INTELLIGENCE ACADEMY</small><h1>'+L[next][1]+'</h1><p>'+L[next][5]+'</p>'+btn(t('Lecke indítása →','Start lesson →'),'start('+next+')','cta')+'</div></section><div class=row><b>'+t('Tanulási út','Learning path')+' · '+k+'/'+L.length+'</b><span style="flex:1"></span>'+btn(t('Napi eset ↗','Daily case ↗'),'start('+daily+',1)')+'</div><progress max='+L.length+' value='+k+'></progress><h2>'+t('Felfedezés','Explore')+'</h2>'+cards()
 if(p===1||p===2)h+='<input type=search aria-label="Search" placeholder="'+t('Keresés a tananyagban…','Search course…')+'" oninput="document.getElementById(\'results\').innerHTML=cards(this.value,'+(p-1)+')"><div id=results>'+cards('',p-1)+'</div>'
 if(p===3)h+=L.map((r,i)=>[r,i]).sort((a,b)=>(s.due[a[1]]||0)-(s.due[b[1]]||0)).map(([r,i])=>'<article><small>'+r[0]+' · '+(s.due[i]>Date.now()?new Date(s.due[i]).toLocaleDateString():t('Esedékes','Due'))+'</small><h3>'+r[10]+'</h3><details><summary>'+t('Válasz','Reveal')+'</summary><b>'+r[11]+'</b><p>'+r[8]+'</p>'+[1,3,7].map(d=>btn('+'+d+t(' nap',' days'),'s.due['+i+']=Date.now()+'+d+'*day;go(3)')).join(' ')+'</details></article>').join('')
-if(p===4)h+='<h3>'+['Explorer','Observer','Analyst','Practitioner','Strategist','Advanced Practitioner','Master'][Math.min(6,Math.floor(k*6/15))]+' · '+k+'/15</h3>'+L.map((r,i)=>'<h3>'+r[1]+'</h3><small>'+(s.done[i]?new Date(s.done[i]).toLocaleString():t('Nyitott','Open'))+'</small>'+note(i)).join('')
+if(p===4)h+='<h3>'+['Explorer','Observer','Analyst','Practitioner','Strategist','Advanced Practitioner','Master'][Math.min(6,Math.floor(k*6/L.length))]+' · '+k+'/'+L.length+'</h3>'+L.map((r,i)=>'<h3>'+r[1]+'</h3><small>'+(s.done[i]?new Date(s.done[i]).toLocaleString():t('Nyitott','Open'))+'</small>'+note(i)).join('')
 if(p===5)h+=L.map((r,i)=>'<h3>'+r[1]+'</h3>'+source(i)).join('')
 if(p===6)h+='<p>'+t('Az adatok ebben a böngészőben maradnak. Az export tartalmazza a jegyzeteidet.','Data stays in this browser. Exports include notes.')+'</p><div class=row>'+btn(t('Mozgás csökkentése','Reduce motion')+(s.still?' ✓':''),'s.still=!s.still;go(6)')+btn(t('HTML letöltése','Download HTML'),'offline()')+btn('JSON ↓','download()')+'<label>JSON ↑ <input type=file accept=".json" onchange="restore(this.files[0])"></label></div>'
 if(p===7)h=lesson(L[id])+practiceLink(id);if(p>=8)h+=extra(p);if(p===6)h+=themes();if(!p)h=h.replace('<h2>',shortcuts()+'<h2>')
 M.innerHTML=h;renderDesign(p);document.querySelectorAll('textarea').forEach(el=>el.value=s.notes[el.dataset.i]||'');scrollTo(0,0)}
 function note(i){return '<textarea maxlength=8000 data-i="'+i+'" placeholder="'+t('Saját jegyzet…','Your notes…')+'" oninput="s.notes[this.dataset.i]=this.value;save()"></textarea>'}
 function lesson(r){let h='<article><small>'+r[0]+' / 0'+(step+1)+'</small><h2>'+r[1]+'</h2>'
-if(!step)h+='<p>'+r[8]+'</p><div class=flow>'+r.slice(2,5).map((v,i)=>btn(v,'document.getElementById(\'detail\').textContent=L[id]['+[5,8,6][i]+']')).join(' → ')+'</div><p id=detail>'+r[5]+'</p>'+btn(t('Eset megoldása →','Solve case →'),'start(currentLesson(),1)','cta')
+if(!step)h+='<p>'+r[8]+'</p>'+reading(id)+'<div class=flow>'+r.slice(2,5).map((v,i)=>btn(v,'document.getElementById(\'detail\').textContent=L[id]['+[5,8,6][i]+']')).join(' → ')+'</div><p id=detail>'+r[5]+'</p>'+btn(t('Eset megoldása →','Solve case →'),'start(currentLesson(),1)','cta')
 else if(step<3){let j=step===1?5:10;h+='<h3>'+r[j]+'</h3>';if(choice<0)h+=(flip?[2,1]:[1,2]).map(a=>btn(r[j+a],'answer('+a+')','wide')).join('')
 else h+='<b class=gold>'+t(choice===1?'Helyes döntés':'Érdemes újragondolni',choice===1?'Good choice':'Reconsider')+'</b><p>'+r[j+choice]+'</p><p>'+((choice===2&&step===1)?r[9]:r[8])+'</p>'+btn(choice===2?t('Újra','Retry'):t('Tovább →','Continue →'),'start(currentLesson(),'+(choice===2?step:step+1)+')','cta')}
 else h+='<h3>'+t('Gyakorlati feladat','Field exercise')+'</h3>'+r[13]+note(id)+btn(t('Vissza az akadémiára','Academy'),'go(1)','cta')
 return h+'<p>'+source(id)+'</p></article>'}
 function answer(a){choice=a;if(step===2&&a===1&&!s.done[id]){s.done[id]=Date.now();s.due[id]=Date.now()+day}go(7)}
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='mentis.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-async function restore(f){try{if(!f||f.size>500000)throw Error();let x=JSON.parse(await f.text());if(!valid(x))throw Error();if(confirm(t('Felülírod a helyi haladást és jegyzeteket?','Replace local progress and notes?'))){s=x;go(4)}}catch{alert(t('Hibás mentés','Invalid backup'))}}
+async function restore(f){try{if(!f||f.size>data.length*50000)throw Error();let x=JSON.parse(await f.text());if(!valid(x))throw Error();if(confirm(t('Felülírod a helyi haladást és jegyzeteket?','Replace local progress and notes?'))){s=x;go(4)}}catch{alert(t('Hibás mentés','Invalid backup'))}}
 
 
-function practiceLink(i){let a=people().map((r,k)=>+r[0]===i?btn(r[1],'pick('+k+',9)'):'').join('');let m=[1,3,2,7,1,4,5,7,7,0,6,7,0,5,6][i];return '<article><h3>'+t('Gyakorlás','Practice')+'</h3><div class=row>'+a+btn(t('Kapcsolódó labor','Related lab'),'mode='+m+';turn=0;matches=[];labChoice=-1;go(10)')+'</div></article>'}
+function practiceLink(i){let a=people().map((r,k)=>+r[0]===i?btn(r[1],'pick('+k+',9)'):'').join('');let m=[1,3,2,7,1,4,5,7,7,0,6,7,0,5,6,7,2,6,2,7,7][i];return '<article><h3>'+t('Gyakorlás','Practice')+'</h3><div class=row>'+a+btn(t('Kapcsolódó labor','Related lab'),'mode='+m+';turn=0;matches=[];labChoice=-1;go(10)')+'</div></article>'}
 function currentLesson(){return id}
 ;
 let person=-1,historyLog=[],hard=false,aim=0,mode=0,exam=[],marks=[],pool=[],pos=0,shuffled=false,labChoice=-1
@@ -83,7 +955,7 @@ function people(){return profiles.filter((_,i)=>i%2===+s.en)}
 function themes(){return '<h3>'+t('Megjelenés','Appearance')+'</h3><div class=row>'+['Intelligence','Neural','Academy','Classified'].map((v,i)=>btn(v,"s.theme='"+v+"';s.light="+(i===2)+";go(6)",s.theme===v?'on':'')).join('')+'</div>'}
 function shortcuts(){return '<div class="grid quick">'+[8,9,11].map((p,i)=>btn('<small>'+['01 / ATLAS','02 / LIVE','03 / COACH'][i]+' ↗</small><b>'+t(['Viselkedési minták','Próbabeszélgetés','Mit mondjak?'],['Patterns','Practice talk','What can I say?'])[i]+'</b>','person=-1;go('+p+')','tile')).join('')+'</div>'}
 function pick(i,p){person=i;historyLog=[];go(p)}
-function list(p,q=''){return people().map((r,i)=>r.join(' ').toLowerCase().includes(q.toLowerCase())?btn('<small>'+L[r[0]][0]+'</small><b>'+r[1]+'</b><p>„'+r[2]+'”</p>','pick('+i+','+p+')','tile'):'').join('')||t('Nincs találat','No results')}
+function list(p,q=''){return people().map((r,i)=>fold(r.join(' ')+' '+L[r[0]][0]).includes(fold(q))?btn('<small>'+L[r[0]][0]+'</small><b>'+r[1]+'</b><p>„'+r[2]+'”</p>','pick('+i+','+p+')','tile'):'').join('')||t('Nincs találat','No results')}
 function extra(p){
 if(p===10)return lab()
 if(p===12)return quiz()
@@ -104,9 +976,9 @@ for(let i=0;i<b;i++)h+='<p class=mine>'+options[i][a[i]]+'</p>'+(i<2?'<blockquot
 if(b===3){let score=a.filter(x=>x>0).length;return h+'<h3>'+score+'/3 · '+t('Építő válasz','Constructive responses')+'</h3>'+a.map((v,i)=>'<p>'+ (i+1)+' · '+(v===0?t('A mondat lezárja a választ vagy feltételez valamit. Próbáld így: ','The line closes discussion or assumes something. Try ')+options[i][1]:v===2?t('Határt vagy alternatívát jeleztél. Ellenőrizd, hogy valóban vállalható-e.','You set a limit or alternative. Check feasibility.'):t('Konkrétumra terelted a beszélgetést. Hagyj időt a pontosításra.','You made the discussion specific. Allow time for corrections.'))+'</p>').join('')+btn(t('Másik út kipróbálása','Replay'),'pick(person,9)')+btn(t('Kapcsolódó lecke','Related lesson'),'start('+r[0]+')')}
 if(b===1&&stress)h+='<p class=gold>'+t('A másik sürget. „Most rögtön választ kérek.”','They press for an immediate reply.')+'</p>'
 return h+'<small>'+ (b+1)+'/3</small>'+[0,1,2].map(n=>(n+person+b+1)%3).map(i=>btn(options[b][i],'historyLog.push('+i+');go(9)','wide')).join('')}
-function mapView(){let paths=[[1,14,0,9],[12,6,7,11],[3,13,2,8],[5,4,10]];return '<p>'+t('A kiemelt csomópontok teljesített leckék. Minden útvonal szabadon bejárható.','Highlighted nodes are completed. All paths are open.')+'</p>'+paths.map((ids,i)=>'<article><small>'+t(['MEGFIGYELÉS','KAPCSOLAT','TÁRGYALÁS','DÖNTÉS'],['OBSERVATION','RELATIONSHIPS','NEGOTIATION','DECISIONS'])[i]+'</small><div class=row>'+ids.map(j=>btn((s.done[j]?'✓ ':'')+L[j][0],'start('+j+')',s.done[j]?'on':'')).join(' → ')+'</div></article>').join('')}
-function beginExam(retry=false){pool=retry?exam.filter((_,i)=>!marks[i]):L.map((_,i)=>i).sort((a,b)=>(s.done[a]?1:0)-(s.done[b]?1:0)||(s.due[a]||0)-(s.due[b]||0));exam=pool.slice(0,15);marks=[];pos=0;shuffled=Math.random()<.5;go(12)}
-function quiz(){if(!exam.length)return '<p>'+t('15 kérdés. A még nyitott leckék kerülnek előre, utána a korábban esedékes témák. A végén újrapróbálhatod a hibákat.','15 questions. Open lessons come first, then earlier reviews. Retry missed questions afterwards.')+'</p>'+btn(t('Vizsga indítása','Begin exam'),'beginExam()','cta')
+function mapView(){let paths=[[1,14,0,9],[12,6,7,11],[3,13,2,15,16,18],[5,4,10,17],[8,19,20]];return '<p>'+t('A kiemelt csomópontok teljesített leckék. Minden útvonal szabadon bejárható.','Highlighted nodes are completed. All paths are open.')+'</p>'+paths.map((ids,i)=>'<article><small>'+t(['MEGFIGYELÉS','KAPCSOLAT','TÁRGYALÁS','DÖNTÉS','HATÁROK ÉS BIZALOM'],['OBSERVATION','RELATIONSHIPS','NEGOTIATION','DECISIONS','BOUNDARIES AND TRUST'])[i]+'</small><div class=row>'+ids.map(j=>btn((s.done[j]?'✓ ':'')+L[j][0],'start('+j+')',s.done[j]?'on':'')).join(' → ')+'</div></article>').join('')}
+function beginExam(retry=false){pool=retry?exam.filter((_,i)=>!marks[i]):L.map((_,i)=>i).sort((a,b)=>(s.done[a]?1:0)-(s.done[b]?1:0)||(s.due[a]||0)-(s.due[b]||0));exam=pool.slice();marks=[];pos=0;shuffled=Math.random()<.5;go(12)}
+function quiz(){if(!exam.length)return '<p>'+t(L.length+' kérdés. A még nyitott leckék kerülnek előre, utána a korábban esedékes témák. A végén újrapróbálhatod a hibákat.',L.length+' questions. Open lessons come first, then earlier reviews. Retry missed questions afterwards.')+'</p>'+btn(t('Vizsga indítása','Begin exam'),'beginExam()','cta')
 if(pos>=exam.length)return '<article><h2>'+marks.filter(Boolean).length+' / '+exam.length+'</h2>'+(marks.includes(false)?btn(t('Hibák ismétlése','Retry mistakes'),'beginExam(true)','cta'):'')+btn(t('Új vizsga','New exam'),'beginExam()')+exam.map((j,i)=>'<h3>'+(marks[i]?'✓ ':'× ')+L[j][10]+'</h3><b>'+L[j][11]+'</b><p>'+L[j][8]+'</p>').join('')+'</article>'
 let r=L[exam[pos]];return '<article><small>'+(pos+1)+' / '+exam.length+'</small><h2>'+r[10]+'</h2>'+(shuffled?[11,12]:[12,11]).map(i=>btn(r[i],'marks.push('+(i===11)+');pos++;shuffled=Math.random()<.5;go(12)','wide')).join('')+'</article>'}
 
