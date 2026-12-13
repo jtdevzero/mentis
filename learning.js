@@ -14,7 +14,7 @@ h+=btn(t('← Másik helyzet','← Change case'),'pick(-1,page)')+'<article><sma
 if(p===9)return h+talk(r)+'</article>'
 if(p===11)h+='<h3>'+t('Mi a célod?','Your aim?')+'</h3><div class=row>'+t(['Megérteni','Megoldást találni','Határt húzni'],['Understand','Resolve','Set a limit']).map((v,i)=>btn(v,'aim='+i+';go(11)',aim===i?'on':'')).join('')+'</div><blockquote>'+r[[4,6,7][aim]]+'</blockquote><p>'+r[3]+'</p>'
 else h+='<small>'+t('LEHETSÉGES HÁTTÉR','POSSIBLE CONTEXT')+'</small><p>'+r[3]+'</p>'+t(['Nyitás','Lehetséges válasz','Következő lépés','Határ vagy alternatíva','Kerüld'],['Opening','Possible reply','Next step','Limit or alternative','Avoid']).map((v,i)=>'<details><summary>'+v+'</summary><p>'+r[4+i]+'</p></details>').join('')
-return h+'<div class=row>'+btn(t('Párbeszéd gyakorlása','Practice talk'),'pick(person,9)','cta')+btn(L[r[0]][1],'start('+r[0]+')')+'</div><p>'+source(r[0])+'</p></article>'}
+return h+'<div class=row>'+btn(t('Párbeszéd gyakorlása','Practice talk'),'pick(person,9)','cta')+btn(L[r[0]][1],'start('+r[0]+')')+'</div><p>'+source(r[0])+'</p>'+related(person,'role')+'</article>'}
 function talk(r){
 let a=historyLog,b=a.length,bad=a.includes(0),stress=hard||bad
 let options=[[r[8],r[4],r[7]],[t('Ezt csak beképzeled.','You are imagining this.'),r[6],r[7]],[t('A hallgatásodat beleegyezésnek tekintem.','Silence means consent.'),t('Mit értettünk most egyformán, és mi maradt nyitva?','Where do we agree and what remains open?'),t('Most megállok. Csak közös beleegyezéssel folytassuk.','I will pause. Let us resume only by mutual agreement.')]]

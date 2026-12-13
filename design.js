@@ -1,7 +1,7 @@
 const glyphs=['M3 11 12 3 21 11V21H15V14H9V21H3Z','M12 6Q6 2 2 5V19Q6 16 12 20Q18 16 22 19V5Q18 2 12 6V20','M4 5H10L12 8H21V20H4Z','M4 9H16V21H4ZM8 5H20V17','M5 4H19V20H5ZM9 9H15M9 13H14','M4 20V7M9 20V3M14 20V6L19 19M2 21H22','M2 7H22M2 17H22M7 4V10M16 14V20','','M4 21Q4 14 12 14T20 21M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7','M3 4H21V17H11L6 21V17H3ZM7 10H17','M9 3H15M10 3V10L4 20H20L14 10V3M8 14H16','M12 2A10 10 0 1 1 11.99 2M8 16L10 10L16 8L14 14Z','M5 4H19V21H5ZM8 12L11 15L16 9','M4 4H9V9H4ZM15 15H20V20H15ZM9 6H18V15M6 9V18H15']
-function icon(i){return '<svg class=icon aria-hidden="true" viewBox="0 0 24 24"><path d="'+glyphs[i]+'" /></svg>'}
+glyphs[14]='M4 3H20V21L12 16L4 21ZM8 7H16M8 11H14';function icon(i){return '<svg class=icon aria-hidden="true" viewBox="0 0 24 24"><path d="'+glyphs[i]+'" /></svg>'}
 function renderDesign(p){
-document.querySelectorAll('nav button').forEach((el,k)=>{let i=[0,1,8,9,10,11,12,13,2,3,4,5,6][k];el.insertAdjacentHTML('afterbegin',icon(i))})
+document.querySelectorAll('nav button').forEach((el,k)=>{let i=[0,1,14,8,9,10,11,12,13,2,3,4,5,6][k];el.insertAdjacentHTML('afterbegin',icon(i))})
 let art=document.querySelector('section>svg')
 if(art){art.outerHTML='<canvas id=iris aria-hidden=true></canvas>';eye()}
 document.querySelectorAll('.quick .tile').forEach((el,k)=>{el.insertAdjacentHTML('afterbegin',badge(k))})

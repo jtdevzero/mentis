@@ -26,3 +26,14 @@ Leckesorrendben. A és B szerkesztői besorolás, P gyakorlati útmutató. A for
 21. https://www.pon.harvard.edu/daily/conflict-resolution/ask-a-negotiation-expert-negotiation-means-sometimes-having-to-say-youre-sorry-nb/
 
 Az esettanulmányok, pénzösszegek és párbeszédek szemléltető fikciók. A hivatkozások az alapelvhez adnak hátteret.
+
+## Mélyolvasás
+
+1. [Narcissistic admiration and rivalry: disentangling the bright and dark sides of narcissism.](https://pubmed.ncbi.nlm.nih.gov/24128186/)
+2. [Message effects on psychological reactance: meta-analyses](https://academic.oup.com/hcr/article/52/1/38/8178818?searchresult=1)
+3. [Two ways to the top: evidence that dominance and prestige are distinct yet viable avenues to social rank and influence.](https://pubmed.ncbi.nlm.nih.gov/23163747/)
+4. [Reading Lies: Nonverbal Communication and Deception.](https://pubmed.ncbi.nlm.nih.gov/30609913/)
+5. [A Meta-Analytical Review of the Demand/Withdraw Pattern of Interaction and its Associations with Individual, Relational, and Communicative Outcomes](https://www.tandfonline.com/doi/abs/10.1080/03637751.2013.813632)
+6. [Employee Voice and Silence: Taking Stock a Decade Later](https://www.annualreviews.org/content/journals/10.1146/annurev-orgpsych-120920-054654)
+7. [Emotion regulation: affective, cognitive, and social consequences.](https://pubmed.ncbi.nlm.nih.gov/12212647/)
+8. [Why it pays to get inside the head of your opponent: the differential effects of perspective taking and empathy in negotiations.](https://pubmed.ncbi.nlm.nih.gov/18399891/)

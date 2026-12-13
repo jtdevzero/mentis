@@ -2,7 +2,7 @@
 
 1. Navigáció, keresés, helyi mentés, export és offline gyorsítótár működik. Felhőszinkron nincs.
 2. Négy színvilág és csökkentett mozgás. A térhatású felület hiányzik.
-3. 21 lecke részletes esetmagyarázattal és önellenőrzéssel. A teljes húszelemű tananyagstruktúra és az 1200 lecke hiányzik.
+3. 21 lecke részletes esetmagyarázattal és önellenőrzéssel, 8 magyar mélyolvasási fejezet angol kivonatokkal. A teljes húszelemű tananyagstruktúra és az 1200 lecke hiányzik.
 4. 36 viselkedési helyzet a tervezett 100-ból.
 5. Három döntés párbeszédenként, két gyakorlási mód. Hosszabb ágak és differenciált értékelés szükséges.
 6. Határhúzás, sürgetés, bűntudatkeltés. További önvédelmi témák szükségesek.

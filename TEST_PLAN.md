@@ -4,3 +4,5 @@ A test.cjs valódi Chrome-ban kattint a nyitó leckére és a továbblépésre. 
 
 
 A bővített teszt 21 leckét és 36 helyzetet fed le. A külön migrációs próbában a 15 leckés példányra telepített frissítés offline újratöltés után is megőrizte a korábbi jegyzetet és teljesítést.
+
+A Mélyolvasás tesztje lefedi mind a nyolc magyar fejezetet és angol kivonatot, a válaszokat, a könyvjelző ellenőrzését és a korábbi 21 leckés kiadásról történő offline átállást. A migrációs teszthez a MENTIS_PREVIOUS_DIST környezeti változó a korábbi dist mappa útvonala legyen záró perjellel.
