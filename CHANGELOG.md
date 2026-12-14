@@ -61,3 +61,9 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 - Minimum betűméret 13 px, érintési célpontok legalább 44 px.
 - Új alap téma: Jewel (világos slate, smaragd, arany, serif címek) új állapotoknál; a meglévő mentések témája nem változik.
 - sw.js: mentis-core-15.
+
+## Eszközök: kalibrációs edző, módszer-sablonok, keresés, gyorskártyák
+- Kalibráció (24 tényállítás, százalékos biztonság, találati arány, Brier-pontszám, sávonkénti találat).
+- Sablonok: ACH-mátrix (ellentmondás-számlálás, nem diagnosztikus bizonyíték jelzése), kulcsfeltevések, premortem, PEACE terv. A válaszok a JSON-exportba kerülnek, külön validátorral.
+- Keresés a leckékben és az atlaszban, Gyorskártyák oldal modulonként.
+- sw.js: mentis-core-16.
