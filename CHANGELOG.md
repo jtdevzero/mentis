@@ -49,3 +49,7 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 - A leckeoldal hierarchiát kapott: bevezető, kiemelt „Módszer" kártya (technika, mechanizmus, bizonyítékszint), „Használd most", ábra, szimuláció, kvíz, feladat. A bizonyíték, példák, tévhitek, források és kártyák összecsukhatók; a 19 gombos tartalomjegyzék megszűnt.
 - Új modul: Előrejelzés és kalibráció (fct-overconfidence, fct-average, fct-tournament, fct-intel). 4 lecke, 4 Crossref-ellenőrzött DOI.
 - sw.js: mentis-core-13.
+
+## Sötét pszichológia: felismerés és védekezés modul
+- Új modul (darkpsych): drk-triad, drk-bonding, drk-silent, drk-viral. Csak felismerés és védekezés, manipulációs forgatókönyv nélkül. A drk-viral a TikTok, YouTube és Reddit állítások szűrését tanítja.
+- sw.js: mentis-core-14.
