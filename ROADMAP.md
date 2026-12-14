@@ -6,7 +6,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 
 ## 1.0 Foundation 🟡
 ✅ Navigáció, keresés, helyi mentés, JSON export/import, offline PWA, négy téma, csökkentett mozgás, CI (build + tartalom-audit + böngészőteszt + frissítési teszt), heti forrás-audit.
-🟡 Stabil szöveges kulcsok: az új tartalom (s.kb) ezt használja, a 21 régi lecke numerikus azonosítója mentési szerződés marad.
+🟡 Stabil szöveges kulcsok: az új tartalom (s.kb) ezt használja, a régi lecke numerikus azonosítója mentési szerződés marad.
 ⬜ Opcionális felhőszinkron (fizetős szolgáltatás nélkül: fájlalapú vagy WebDAV). ⬜ IndexedDB-re váltás, ha a mentés meghaladja a localStorage keretét.
 
 ## 2.0 Psychology Academy 🟡
@@ -15,7 +15,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 
 ## 3.0 Behavioral Intelligence 🟡
 ✅ 21 lecke és 36 viselkedési helyzet (megtévesztés, megfigyelés, interjú). ✅ Atlaszban: „a hazug elárulja magát” tévhit (E), igazság-alapállás, utólagos félretájékoztatás, verbális elfedés.
-⬜ A 20 elemes leckeszerkezet a régi leckéken. ✅ Információgyűjtő interjú és kapcsolatépítés modul: 4 teljes lecke (PEACE B, kognitív interjú A, bizonyítékok stratégiai használata C, kapcsolatépítés B), a testbeszéd-alapú hazugságfelismerés cáfolatával. ⬜ Face Lab, Body Language Lab, Interview Analysis Lab.
+✅ A 20 elemes leckeszerkezet a régi leckéken: Esetkönyv modul 15 teljes, forrásolt lecke (a régi numerikus azonosítók változatlanok). ✅ Információgyűjtő interjú és kapcsolatépítés modul: 4 teljes lecke (PEACE B, kognitív interjú A, bizonyítékok stratégiai használata C, kapcsolatépítés B), a testbeszéd-alapú hazugságfelismerés cáfolatával. ⬜ Face Lab, Body Language Lab, Interview Analysis Lab.
 ✅ Tárgyalás modul: 4 lecke (horgonyzás és első ajánlat A, BATNA B, integratív tárgyalás B, perspektívavétel B).
 ✅ Manipuláció elleni védekezés modul: 4 lecke (befolyásolási elvek B, social engineering B, kényszerítő kontroll és gaslighting mint leíró fogalom C, DARVO D), csak felismerésre és védekezésre.
 ✅ Pszichológiai alapok modul: 4 lecke (figyelem A, emlékezet A, stressz C, szokások B).
@@ -60,3 +60,5 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 | Szimulátor | 15 | 9 (8 labor + torzítás-szimulátor) + 7 leckeszimuláció |
 | Tudásellenőrző kérdés | 2000 | 21 vizsga + 100 önellenőrzés + 21 kurzuskvíz + 21 eset |
 | Ismétlőkártya | 1000 | 21 + 100 + 14 |
+
+✅ Módszer-lépések: minden teljes lecke 3–5 lépéses Módszer-mezővel. ✅ Új modulok: Tanulás és emlékezet, Kutatásmódszertan, Motiváció, Digitális dezinformáció (16 lecke).
