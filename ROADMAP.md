@@ -15,7 +15,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 
 ## 3.0 Behavioral Intelligence 🟡
 ✅ 21 lecke és 36 viselkedési helyzet (megtévesztés, megfigyelés, interjú). ✅ Atlaszban: „a hazug elárulja magát” tévhit (E), igazság-alapállás, utólagos félretájékoztatás, verbális elfedés.
-⬜ A 20 elemes leckeszerkezet a régi leckéken. ⬜ Interjúmódszertan (PEACE, kognitív interjú, stratégiai bizonyítékhasználat) önálló modulként. ⬜ Face Lab, Body Language Lab, Interview Analysis Lab.
+⬜ A 20 elemes leckeszerkezet a régi leckéken. ✅ Információgyűjtő interjú és kapcsolatépítés modul: 4 teljes lecke (PEACE B, kognitív interjú A, bizonyítékok stratégiai használata C, kapcsolatépítés B), a testbeszéd-alapú hazugságfelismerés cáfolatával. ⬜ Face Lab, Body Language Lab, Interview Analysis Lab.
 
 ## 4.0 Sales & Negotiation 🟡
 ✅ Kifogáskezelés, árazás, BATNA, feltételes alku leckék és laborok.
@@ -48,8 +48,8 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 ## Célértékek (spec 13. pont)
 | Mérőszám | Cél | Most |
 |---|---|---|
-| Oktatási modul | 30 | 11 (8 téma + torzítás-atlasz + Strukturált elemzés + Forráskritika) |
-| Teljes értékű lecke | 400 | 32 (21 régi + 11 teljes, 20 elemes) |
+| Oktatási modul | 30 | 12 (8 téma + torzítás-atlasz + Strukturált elemzés + Forráskritika + Interjú) |
+| Teljes értékű lecke | 400 | 36 (21 régi + 15 teljes, 20 elemes) |
 | Kognitív torzítás | 100 | 100 ✅ |
 | Szimulátor | 15 | 9 (8 labor + torzítás-szimulátor) + 7 leckeszimuláció |
 | Tudásellenőrző kérdés | 2000 | 21 vizsga + 100 önellenőrzés + 21 kurzuskvíz + 21 eset |
