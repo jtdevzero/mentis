@@ -6,3 +6,7 @@ Korlátok: a depth.js hozzáfűzi a bővítést és ellenőrzi a nyelvpárokat. 
 
 
 A chapters.js tartalmazza a fejezeteket, a reader.js építi az olvasót. A bookmark opcionális [fejezet, alfejezet] számpár, a korábbi bejegyzéseket megtartva bővítsd az állományt.
+
+## Tudásbázis-réteg
+
+A biases.js adat, az atlas.js felület (15: atlasz, 16: szimulátor). Az állapot az s.kb objektumban van (done, cards, notes, sim), szöveges kulcsokkal. A valid() kiterjesztése ellenőrzi, ezért ismeretlen kulcs vagy hibás kártyaérték nem tölthető vissza. A NAV_ORDER tömb a menü sorrendje. Új modul ugyanezt a mintát kövesse: külön adatfájl, stabil kulcsok, saját állapotrész, validátor és teszt.

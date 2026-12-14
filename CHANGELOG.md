@@ -10,3 +10,7 @@ Minden korábbi témához részletes elemzés, hat új lecke, tizenkét új pár
 ## Mélyolvasás
 
 Kereshető fejezetek, alfejezetenkénti könyvjelző, kapcsolódó feladat és szimulátor. A korábbi mentések könyvjelző nélkül is betölthetők.
+
+## Torzítás-atlasz (2.0 első szelet)
+
+64 kognitív torzítás és döntési jelenség két nyelven, A–E bizonyítékszinttel, replikációs megjegyzéssel és DOI-forrásokkal. Szűrés szint és terület szerint, önellenőrzés, saját jegyzet, SM-2 ismétlés, háromszintű szimulátor (felismerés, ellenlépés, kalibráció). Az új tartalom stabil szöveges kulcsokat használ (s.kb), a régi mentések változatlanul betölthetők. A service worker kulcsa mentis-core-6 lett, és törli a régi gyorsítótárat, így a telepített példányok offline is frissülnek. Új: CI (GitHub Actions), tools/validate-content.cjs, tools/check-links.cjs (link + Crossref-egyeztetés), heti forrás-audit.
