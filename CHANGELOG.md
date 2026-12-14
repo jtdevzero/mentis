@@ -24,3 +24,8 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 ## Kurzusok és Strukturált elemzés (5.0 első szelet)
 
 Új kurzusmotor a spec 20 elemes leckeszerkezetével: célok, bevezetés, elmélet, mechanizmus, bizonyíték A–E szinttel, korlátok, leckeábra, hétköznapi, munkahelyi és értékesítési példa, esettanulmány, döntési szimuláció következményekkel, tévhitek, etika, gyakorlati feladat jegyzettel, háromkérdéses kvíz magyarázattal, kapcsolódó torzítások, források és ismétlőkártyák (SM-2). Első modul: Strukturált elemzési technikák, 7 lecke két nyelven, a technikák saját bizonyítékszintjével (az ACH D szintű a vegyes kísérleti eredmények miatt). Az állapot az s.ac objektumban, validálva. Új: LOOP.md és tools/loop.sh helyi Claude Code-loophoz, független kapukkal.
+
+
+## Forráskritika és OSINT (loop-előtti tartalmi kör)
+
+Új kurzus 4 teljes, kétnyelvű, 20 elemes lecke: oldalirányú olvasás (B), forrás és információ külön értékelése az Admiralty-kód logikájával (D, a korlátokkal), kép- és állításellenőrzés (C) és félretájékoztatás elleni védekezés (B). 9 új DOI, mind a Crossref-fel egyeztetve. A validátor mostantól a lecke- és modulhibákat is kiírja. SW-kulcs: mentis-core-9.

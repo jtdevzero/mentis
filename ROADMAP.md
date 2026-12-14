@@ -24,7 +24,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 ## 5.0 Intelligence Academy 🟡
 ✅ ACH, aktív hallgatás, bizonyítékfal.
 ✅ Strukturált elemzési technikák modul: 7 teljes lecke a 20 elemes szerkezetben (hírszerzési ciklus, kulcsfeltevések, ACH, ördögügyvéd/Red Team/valódi ellenvélemény, premortem, valószínűségi nyelv és kalibráció ICD 203 szerint, indikátorok), a technikák saját bizonyítékszintjével (A 1 · B 2 · C 3 · D 1).
-⬜ OSINT és forráskritika modul. ⬜ HUMIN-alapelvek, etikus kapcsolatépítés. ⬜ Evidence Board több dossziéval.
+✅ Forráskritika és OSINT modul: 4 teljes lecke (oldalirányú olvasás B, forrás- és információértékelés D, kép- és állításellenőrzés C, félretájékoztatás és prebunking B), saját ábrával; a magánszemélyek célzása kizárt. ⬜ OSINT-labor és forrásértékelő szimulátor. ⬜ HUMIN-alapelvek, etikus kapcsolatépítés. ⬜ Evidence Board több dossziéval.
 
 ## 6.0 Psychological Defense 🟡
 ✅ Határhúzás, sürgetés, bűntudatkeltés. ✅ Atlaszban: tekintély, szűkösség, ismétlés keltette igazság, alapértelmezés etikája, kölcsönösség, láb az ajtóban, ajtó az arcba, reaktancia, társas bizonyíték, igazság-alapállás.
@@ -48,8 +48,8 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 ## Célértékek (spec 13. pont)
 | Mérőszám | Cél | Most |
 |---|---|---|
-| Oktatási modul | 30 | 10 (8 téma + torzítás-atlasz + Strukturált elemzés) |
-| Teljes értékű lecke | 400 | 28 (21 régi + 7 teljes, 20 elemes) |
+| Oktatási modul | 30 | 11 (8 téma + torzítás-atlasz + Strukturált elemzés + Forráskritika) |
+| Teljes értékű lecke | 400 | 32 (21 régi + 11 teljes, 20 elemes) |
 | Kognitív torzítás | 100 | 100 ✅ |
 | Szimulátor | 15 | 9 (8 labor + torzítás-szimulátor) + 7 leckeszimuláció |
 | Tudásellenőrző kérdés | 2000 | 21 vizsga + 100 önellenőrzés + 21 kurzuskvíz + 21 eset |
