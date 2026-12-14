@@ -61,3 +61,13 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 - Minimum betűméret 13 px, érintési célpontok legalább 44 px.
 - Új alap téma: Jewel (világos slate, smaragd, arany, serif címek) új állapotoknál; a meglévő mentések témája nem változik.
 - sw.js: mentis-core-15.
+
+## Eszközök: kalibrációs edző, módszer-sablonok, keresés, gyorskártyák
+- Kalibráció (24 tényállítás, százalékos biztonság, találati arány, Brier-pontszám, sávonkénti találat).
+- Sablonok: ACH-mátrix (ellentmondás-számlálás, nem diagnosztikus bizonyíték jelzése), kulcsfeltevések, premortem, PEACE terv. A válaszok a JSON-exportba kerülnek, külön validátorral.
+- Keresés a leckékben és az atlaszban, Gyorskártyák oldal modulonként.
+- sw.js: mentis-core-16.
+
+## Mindhunter: a profilozás igaz története
+
+Új modul három leckével: az FBI interjúprojekt (C), a szervezett és szervezetlen tipológia kritikája (D), a profilozás pontossága (D). Új Profilozó-labor oldal: öt lépéses interjúszimuláció (PEACE-elvek) és Barnum-profilteszt. Források: Ressler és Burgess (1985), Canter és mtsai (2004), Snook és mtsai (2007, 2008), mind ellenőrizve. Nincs részletes erőszak, nincs módszer elkövetők azonosítására. Mérve: validátor 0 hiba (16 modul, 66 lecke), 250 DOI Crossref ellen 0 eltérés, test.cjs lefutott.
