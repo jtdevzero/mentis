@@ -11,4 +11,4 @@ A Beállításokban JSON fájlba mentheted a haladást, majd a másik példányb
 
 ## Fejlesztési loop (Claude Code)
 
-Helyben, tiszta munkakönyvtárral: MAX_ITER=5 tools/loop.sh. Minden kör a LOOP.md utasítását futtatja Claude Code-dal, utána a szkript maga futtatja a buildet, a tartalom- és forrás-auditot, a böngészőtesztet és a frissítési tesztet. Csak zöld kör kerül fel a mentis-next ágra. Piros kör a loop-failed-* ágra kerül félre. A szkript soha nem merge-el.
+Helyben, tiszta munkakönyvtárral: MAX_ITER=5 tools/loop.sh. Minden kör a LOOP.md utasítását futtatja Claude Code-dal, utána a szkript maga futtatja a buildet, a tartalom- és forrás-auditot, a böngészőtesztet és a frissítési tesztet. Csak zöld kör kerül fel a mentis-next ágra. Piros kör a loop-failed-* ágra kerül félre. A szkript soha nem merge-el. Előfeltétel: telepített és bejelentkezett Claude Code CLI (legalább v2.1.259, mert a --permission-prompts kapcsoló ettől van), Node 22+, valamint npm i --no-save playwright@1 && npx playwright install chromium. A Claude a körben csak fájlt szerkeszthet, és csak node-, playwright- és git add/commit parancsot futtathat. Pusholni nem tud.

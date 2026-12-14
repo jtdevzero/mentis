@@ -7,11 +7,15 @@
 # iterations in a row, a STOP result, or MAX_ITER ends the loop. It never merges and never touches main.
 #
 # Requirements: Claude Code CLI (`claude`), Node 22+, git, `npm i --no-save playwright@1 && npx playwright install chromium`.
-# CLAUDE_FLAGS is passed to every `claude -p` call. Check `claude --help` for the permission options of your
-# version; the default lets Claude edit files and asks the CLI's normal permission rules for everything else.
+# Permissions (Claude Code headless docs): -p runs in Manual mode and denies anything that would prompt.
+# acceptEdits lets Claude edit files; --allowedTools adds exactly the shell commands a round needs
+# (node for build/tests/audits, npx playwright, git add/commit). git push is NOT allowed: the script pushes
+# only after its own gates pass. --permission-prompts none (Claude Code v2.1.259+) denies, instead of
+# waiting on, anything else. Override with CLAUDE_ALLOWED / CLAUDE_EXTRA if your setup needs it.
 set -uo pipefail
 MAX_ITER="${MAX_ITER:-5}"
-CLAUDE_FLAGS="${CLAUDE_FLAGS:---permission-mode acceptEdits}"
+CLAUDE_ALLOWED="${CLAUDE_ALLOWED:-Bash(node *),Bash(npx playwright *),Bash(npm i --no-save playwright*),Bash(git add *),Bash(git commit *)}"
+CLAUDE_EXTRA="${CLAUDE_EXTRA:-}"
 BRANCH=mentis-next
 LOG_DIR=".loop-logs"; mkdir -p "$LOG_DIR"
 command -v claude >/dev/null || { echo "Claude Code CLI (claude) not found"; exit 1; }
@@ -43,7 +47,7 @@ fails=0
 for i in $(seq 1 "$MAX_ITER"); do
   base=$(git rev-parse HEAD); ts=$(date +%Y%m%d-%H%M%S); log="$LOG_DIR/$ts.log"
   echo "== iteration $i/$MAX_ITER ($ts) =="
-  claude $CLAUDE_FLAGS -p "$(cat LOOP.md)" >"$log" 2>&1
+  claude -p "$(cat LOOP.md)" --permission-mode acceptEdits --permission-prompts none --allowedTools "$CLAUDE_ALLOWED" $CLAUDE_EXTRA >"$log" 2>&1
   result=$(grep -o 'LOOP-RESULT:.*' "$log" | tail -1)
   echo "${result:-LOOP-RESULT: (missing)}"
   if [[ "$result" == "LOOP-RESULT: STOP"* ]]; then echo "Claude stopped the loop."; git reset -q --hard "$base"; break; fi

@@ -2,6 +2,9 @@
 
 Ezt a fájlt a `tools/loop.sh` adja át Claude Code-nak minden körben (`claude -p`). Egy kör = egy ellenőrzött szelet a ROADMAP.md felé. A kapukat (build, audit, teszt) a szkript is lefuttatja a kör után, és ha bármelyik piros, a kör munkáját félreteszi egy `loop-failed-*` ágra, nem pusholja.
 
+## Jogosultságok
+Csak a `node`, `npx playwright`, `git add` és `git commit` parancs van engedélyezve, plusz a fájlszerkesztés. Ha valami más kellene, ne próbáld megkerülni: írd le a kimenetben, és a kör érjen véget. A pusht a szkript végzi, a kapuk után.
+
 ## Előtte olvasd el
 AGENTS.md, ROADMAP.md, CONTENT_STANDARD.md, ARCHITECTURE.md, TEST_PLAN.md. Ezek kötelezők.
 
