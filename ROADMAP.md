@@ -20,6 +20,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 ✅ Manipuláció elleni védekezés modul: 4 lecke (befolyásolási elvek B, social engineering B, kényszerítő kontroll és gaslighting mint leíró fogalom C, DARVO D), csak felismerésre és védekezésre.
 ✅ Pszichológiai alapok modul: 4 lecke (figyelem A, emlékezet A, stressz C, szokások B).
 ✅ Személyiség modul: 4 lecke (Big Five A, típusrendszerek D, személy és helyzet B, Barnum-hatás A), rövid megfigyelésből történő diagnózis nélkül.
+✅ Döntéspszichológia (prospektumelmélet A, heurisztikák B, szakértői intuíció B, alapértelmezések B), Érzelem (szabályozás B, arcról olvasás korlátai B, érzelem és döntés B, hangulat mint információ C), Meggyőzés (kettős feldolgozás B, alvó hatás C, helyreigazítás B, folyamatos befolyás B), Csoportok (konformitás A, engedelmesség C, rejtett profil B, pszichológiai biztonság B), Kommunikáció (hallgatás B, kérdezés B, önfeltárás B, visszajelzés B) modulok: 20 teljes lecke.
 ✅ Értékesítési pszichológia modul: 4 lecke (társas bizonyíték B, hiány C, választék-túlterhelés D, bizalom és bizalomjavítás C), a tisztességtelen alkalmazás jelölésével.
 
 ## 4.0 Sales & Negotiation 🟡
@@ -53,8 +54,8 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 ## Célértékek (spec 13. pont)
 | Mérőszám | Cél | Most |
 |---|---|---|
-| Oktatási modul | 30 | 17 (8 téma + torzítás-atlasz + Strukturált elemzés + Forráskritika + Interjú + Tárgyalás + Védekezés + Pszichológiai alapok + Személyiség + Értékesítési pszichológia) |
-| Teljes értékű lecke | 400 | 56 (21 régi + 35 teljes, 20 elemes) |
+| Oktatási modul | 30 | 22 (az előző 17 + Döntéspszichológia + Érzelem + Meggyőzés + Csoportok + Kommunikáció) |
+| Teljes értékű lecke | 400 | 76 (21 régi + 55 teljes, 20 elemes) |
 | Kognitív torzítás | 100 | 100 ✅ |
 | Szimulátor | 15 | 9 (8 labor + torzítás-szimulátor) + 7 leckeszimuláció |
 | Tudásellenőrző kérdés | 2000 | 21 vizsga + 100 önellenőrzés + 21 kurzuskvíz + 21 eset |
