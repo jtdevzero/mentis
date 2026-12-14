@@ -38,4 +38,4 @@ jobs:
           if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then echo "no base commit"; exit 0; fi
           mkdir -p /tmp/prev
           for f in index.html sw.js manifest.webmanifest mark.svg; do git show "$BASE:$f" > /tmp/prev/$f; done
-          MENTIS_PREVIOUS_DIST=/tmp/prev/ node upgrade.cjs || { echo "retrying once (known rare service-worker timing flake, see TEST_PLAN.md)"; sleep 2; MENTIS_PREVIOUS_DIST=/tmp/prev/ node upgrade.cjs; }
+          MENTIS_PREVIOUS_DIST=/tmp/prev/ node upgrade.cjs
