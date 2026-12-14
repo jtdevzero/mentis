@@ -29,3 +29,8 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 ## Forráskritika és OSINT (loop-előtti tartalmi kör)
 
 Új kurzus 4 teljes, kétnyelvű, 20 elemes lecke: oldalirányú olvasás (B), forrás és információ külön értékelése az Admiralty-kód logikájával (D, a korlátokkal), kép- és állításellenőrzés (C) és félretájékoztatás elleni védekezés (B). 9 új DOI, mind a Crossref-fel egyeztetve. A validátor mostantól a lecke- és modulhibákat is kiírja. SW-kulcs: mentis-core-9.
+
+
+## Információgyűjtő interjú és kapcsolatépítés
+
+Új kurzus 4 teljes, kétnyelvű lecke: PEACE-modell (B), kognitív interjú (A), bizonyítékok stratégiai használata a testbeszéd-alapú hazugságfelismerés cáfolatával (C), kapcsolatépítés a nyomás helyett (B). 7 új DOI, mind a Crossref-fel egyeztetve. SW-kulcs: mentis-core-10.
