@@ -10,3 +10,12 @@ Minden korábbi témához részletes elemzés, hat új lecke, tizenkét új pár
 ## Mélyolvasás
 
 Kereshető fejezetek, alfejezetenkénti könyvjelző, kapcsolódó feladat és szimulátor. A korábbi mentések könyvjelző nélkül is betölthetők.
+
+## Torzítás-atlasz (2.0 első szelet)
+
+64 kognitív torzítás és döntési jelenség két nyelven, A–E bizonyítékszinttel, replikációs megjegyzéssel és DOI-forrásokkal. Szűrés szint és terület szerint, önellenőrzés, saját jegyzet, SM-2 ismétlés, háromszintű szimulátor (felismerés, ellenlépés, kalibráció). Az új tartalom stabil szöveges kulcsokat használ (s.kb), a régi mentések változatlanul betölthetők. A service worker kulcsa mentis-core-6 lett, és törli a régi gyorsítótárat, így a telepített példányok offline is frissülnek. Új: CI (GitHub Actions), tools/validate-content.cjs, tools/check-links.cjs (link + Crossref-egyeztetés), heti forrás-audit.
+
+
+Az atlasz elérte a 100 tételt: befolyásolás és önvédelem (kölcsönösség, láb az ajtóban, ajtó az arcba, reaktancia, társas bizonyíték), megtévesztés-felismerés (a nonverbális hazugságjelek tévhite, igazság-alapállás), csoportdöntés (rejtett profil, polarizáció, társas lazsálás), AI-döntések (automatizációs torzítás, algoritmus-idegenkedés), pénz és emlékezet. A forrás-audit 6 rossz cikkre mutató DOI-t talált, ezeket javítottuk. Mind a 180 DOI címe kézzel is ellenőrizve.
+
+Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás előbb átveszi az irányítást, csak utána törli a régi gyorsítótárat (mentis-core-7). A frissítési teszt ingadozásának oka egy hibás várakozás volt (async waitForFunction), ezt javítottuk: 40/40 sikeres futás.

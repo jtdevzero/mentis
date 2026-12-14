@@ -1,0 +1,20 @@
+name: Source audit
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths: ['biases.js', 'SCIENTIFIC_SOURCES.md', 'tools/check-links.cjs']
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Resolve links and match DOIs against Crossref
+        run: node tools/check-links.cjs

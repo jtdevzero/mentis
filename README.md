@@ -4,6 +4,6 @@ Magyar és angol nyelvű interaktív tanulótér. A gyökérben lévő index.htm
 
 ## Helyi fejlesztés
 
-A dist/index.html önállóan is megnyitható. Az offline gyorsítótárhoz HTTPS vagy localhost kell. Node 24 mellett futtasd a node build.cjs, majd a node serve.cjs parancsot. A helyi cím http://127.0.0.1:4330. A teszt másik terminálban a node test.cjs paranccsal indul, Playwright és Chrome szükséges hozzá. A dist mappa tartalma statikus kiszolgálóra másolható.
+A dist/index.html önállóan is megnyitható. Az offline gyorsítótárhoz HTTPS vagy localhost kell. Node 24 mellett futtasd a node build.cjs, majd a node serve.cjs parancsot. A helyi cím http://127.0.0.1:4330. A teszt másik terminálban a node test.cjs paranccsal indul, ehhez Playwright és Chrome kell, vagy MENTIS_BROWSER=chromium mellett a Playwright saját Chromiuma. A tartalom-audit a node tools/validate-content.cjs, a forrás-audit a node tools/check-links.cjs paranccsal fut. Ugyanezeket a GitHub Actions is lefuttatja. A dist mappa tartalma statikus kiszolgálóra másolható.
 
 A Beállításokban JSON fájlba mentheted a haladást, majd a másik példányban visszatöltheted. A korábbi hét lecke azonosítói megmaradtak. A különböző webcímek nem osztoznak a helyi adatokon.

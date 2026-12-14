@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright (Chromium)
+        run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Build
+        run: node build.cjs
+      - name: Committed index.html matches the build
+        run: git diff --exit-code index.html
+      - name: Content audit
+        run: node tools/validate-content.cjs
+      - name: Browser tests
+        env:
+          MENTIS_BROWSER: chromium
+        run: |
+          node serve.cjs & sleep 1
+          node test.cjs
+      - name: Upgrade from previous release (offline, saved state)
+        env:
+          MENTIS_BROWSER: chromium
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then echo "no base commit"; exit 0; fi
+          mkdir -p /tmp/prev
+          for f in index.html sw.js manifest.webmanifest mark.svg; do git show "$BASE:$f" > /tmp/prev/$f; done
+          MENTIS_PREVIOUS_DIST=/tmp/prev/ node upgrade.cjs
