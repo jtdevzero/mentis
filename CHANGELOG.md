@@ -19,3 +19,8 @@ Kereshető fejezetek, alfejezetenkénti könyvjelző, kapcsolódó feladat és s
 Az atlasz elérte a 100 tételt: befolyásolás és önvédelem (kölcsönösség, láb az ajtóban, ajtó az arcba, reaktancia, társas bizonyíték), megtévesztés-felismerés (a nonverbális hazugságjelek tévhite, igazság-alapállás), csoportdöntés (rejtett profil, polarizáció, társas lazsálás), AI-döntések (automatizációs torzítás, algoritmus-idegenkedés), pénz és emlékezet. A forrás-audit 6 rossz cikkre mutató DOI-t talált, ezeket javítottuk. Mind a 180 DOI címe kézzel is ellenőrizve.
 
 Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás előbb átveszi az irányítást, csak utána törli a régi gyorsítótárat (mentis-core-7). A frissítési teszt ingadozásának oka egy hibás várakozás volt (async waitForFunction), ezt javítottuk: 40/40 sikeres futás.
+
+
+## Kurzusok és Strukturált elemzés (5.0 első szelet)
+
+Új kurzusmotor a spec 20 elemes leckeszerkezetével: célok, bevezetés, elmélet, mechanizmus, bizonyíték A–E szinttel, korlátok, leckeábra, hétköznapi, munkahelyi és értékesítési példa, esettanulmány, döntési szimuláció következményekkel, tévhitek, etika, gyakorlati feladat jegyzettel, háromkérdéses kvíz magyarázattal, kapcsolódó torzítások, források és ismétlőkártyák (SM-2). Első modul: Strukturált elemzési technikák, 7 lecke két nyelven, a technikák saját bizonyítékszintjével (az ACH D szintű a vegyes kísérleti eredmények miatt). Az állapot az s.ac objektumban, validálva. Új: LOOP.md és tools/loop.sh helyi Claude Code-loophoz, független kapukkal.

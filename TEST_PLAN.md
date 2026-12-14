@@ -12,3 +12,8 @@ A Mélyolvasás tesztje lefedi mind a nyolc magyar fejezetet és angol kivonatot
 A test.cjs mindkét nyelven megnyitja mind a 64 bejegyzést, ellenőrzi a forráslinket, a helytelen és a helyes önellenőrző választ, a szintszűrőt, az ismétlés ütemezését és a szimulátor három szintjét maximális pontszámmal, a mentés validálását hibás kulccsal és értékkel, a jegyzetet újratöltés után, valamint a JSON-körutat. A CI minden PR-nál buildel, ellenőrzi, hogy a commitolt index.html a build eredménye-e, futtatja a tartalom-auditot, a böngészőtesztet és az alapágról történő offline frissítést. A böngésző a MENTIS_BROWSER=chromium változóval választható. A forrás-audit hetente és forrásváltozáskor fut.
 
 Megoldott ingadozás: az upgrade.cjs az eredeti változattól kezdve időnként elbukott. Ennek oka, hogy a Playwright waitForFunction egy async predikátum által visszaadott Promise-t igaz értéknek tekint, így a teszt nem várta meg az új service worker aktiválását. Most explicit lekérdező ciklus fut: 40 futásból 40 sikeres. A vizsgálat közben két valódi service worker-hibát is javítottunk. A telepítés ezután megkerüli a HTTP-cache-t (a GitHub Pages max-age=600 mellett régi index kerülhetett az offline tárba). Az aktiváláskor pedig előbb átveszi az irányítást, és csak utána törli a régi gyorsítótárat.
+
+
+## Kurzusok
+
+A test.cjs mindkét nyelven megnyitja mind a 7 leckét, ellenőrzi a 19–20 szakaszt, a tartalomjegyzéket és az ábrát, lefuttatja a jó szimulációs döntést, a kvíz hibás és helyes válaszait (a teljesítés csak mindhárom helyes válasz után jár), a kártyák ütemezését, az s.ac validálását hibás kulcsokkal, a jegyzetet újratöltés után, valamint a túlcsordulást 360, 768 és 1440 px-en. Mért: 10/10 sikeres frissítési teszt az élesről.

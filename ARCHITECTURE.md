@@ -10,3 +10,12 @@ A chapters.js tartalmazza a fejezeteket, a reader.js építi az olvasót. A book
 ## Tudásbázis-réteg
 
 A biases.js adat, az atlas.js felület (15: atlasz, 16: szimulátor). Az állapot az s.kb objektumban van (done, cards, notes, sim), szöveges kulcsokkal. A valid() kiterjesztése ellenőrzi, ezért ismeretlen kulcs vagy hibás kártyaérték nem tölthető vissza. A NAV_ORDER tömb a menü sorrendje. Új modul ugyanezt a mintát kövesse: külön adatfájl, stabil kulcsok, saját állapotrész, validátor és teszt.
+
+
+## Kurzusmotor
+
+A modules.js adat (modulok, leckék a 20 elemes szerkezetben), az academy.js felület és leckeábra-motor (17: Kurzusok). Az állapot az s.ac objektumban van (done, quiz, cards, notes), lecke- és kártyakulcsokkal (lecke#n). Új modul új bejegyzés a modules.js tömbben; az ábratípusok a lessonFigure függvényben bővíthetők.
+
+## Loop
+
+A LOOP.md egy iteráció utasítása, a tools/loop.sh helyben futtatja Claude Code-dal, és minden kör után függetlenül lefuttatja a kapukat. Piros kör nem kerül fel a távoli ágra.

@@ -1,5 +1,5 @@
 # MENTIS · Állapot
 
-21 kétnyelvű lecke, 21 eset, 36 párbeszéd, 8 gyakorlómodul, 8 mélyolvasási fejezet és egy 100 tételes torzítás-atlasz (A–E bizonyítékszint, 180 DOI-forrás, szerzőre, évre és címre a Crossref adataival egyeztetve), háromszintű torzítás-szimulátorral és SM-2 ismétléssel. A részletes állapot és a 10.0-ig hátralévő munka a ROADMAP.md-ben van.
+21 kétnyelvű lecke, 21 eset, 36 párbeszéd, 8 gyakorlómodul, 8 mélyolvasási fejezet és egy 7 leckés Strukturált elemzés kurzus a 20 elemes leckeszerkezetben, egy 100 tételes torzítás-atlasz (A–E bizonyítékszint, 180 DOI-forrás, szerzőre, évre és címre a Crossref adataival egyeztetve), háromszintű torzítás-szimulátorral és SM-2 ismétléssel. A részletes állapot és a 10.0-ig hátralévő munka a ROADMAP.md-ben van.
 
-Utolsó mért ellenőrzés: build, tartalom-audit (0 hiba), test.cjs és upgrade.cjs Chromiumban zöld. Forrás-audit: 210 link, 0 hiba, 4 kiadói oldal tiltja a botokat (ellenőrizetlen).
+Utolsó mért ellenőrzés: build, tartalom-audit (0 hiba), test.cjs és upgrade.cjs Chromiumban zöld. Forrás-audit: 225 link, 0 hiba, 188 DOI Crossref-egyezéssel, 4 kiadói oldal tiltja a botokat (ellenőrizetlen).

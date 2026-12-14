@@ -7,6 +7,7 @@ function list(p,q=''){return people().map((r,i)=>fold(r.join(' ')+' '+L[r[0]][0]
 function extra(p){
 if(p===15)return atlasView()
 if(p===16)return biasSim()
+if(p===17)return coursesView()
 if(p===10)return lab()
 if(p===12)return quiz()
 if(p===13)return mapView()
