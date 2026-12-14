@@ -16,6 +16,11 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 ## 3.0 Behavioral Intelligence 🟡
 ✅ 21 lecke és 36 viselkedési helyzet (megtévesztés, megfigyelés, interjú). ✅ Atlaszban: „a hazug elárulja magát” tévhit (E), igazság-alapállás, utólagos félretájékoztatás, verbális elfedés.
 ⬜ A 20 elemes leckeszerkezet a régi leckéken. ✅ Információgyűjtő interjú és kapcsolatépítés modul: 4 teljes lecke (PEACE B, kognitív interjú A, bizonyítékok stratégiai használata C, kapcsolatépítés B), a testbeszéd-alapú hazugságfelismerés cáfolatával. ⬜ Face Lab, Body Language Lab, Interview Analysis Lab.
+✅ Tárgyalás modul: 4 lecke (horgonyzás és első ajánlat A, BATNA B, integratív tárgyalás B, perspektívavétel B).
+✅ Manipuláció elleni védekezés modul: 4 lecke (befolyásolási elvek B, social engineering B, kényszerítő kontroll és gaslighting mint leíró fogalom C, DARVO D), csak felismerésre és védekezésre.
+✅ Pszichológiai alapok modul: 4 lecke (figyelem A, emlékezet A, stressz C, szokások B).
+✅ Személyiség modul: 4 lecke (Big Five A, típusrendszerek D, személy és helyzet B, Barnum-hatás A), rövid megfigyelésből történő diagnózis nélkül.
+✅ Értékesítési pszichológia modul: 4 lecke (társas bizonyíték B, hiány C, választék-túlterhelés D, bizalom és bizalomjavítás C), a tisztességtelen alkalmazás jelölésével.
 
 ## 4.0 Sales & Negotiation 🟡
 ✅ Kifogáskezelés, árazás, BATNA, feltételes alku leckék és laborok.
@@ -48,8 +53,8 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 ## Célértékek (spec 13. pont)
 | Mérőszám | Cél | Most |
 |---|---|---|
-| Oktatási modul | 30 | 12 (8 téma + torzítás-atlasz + Strukturált elemzés + Forráskritika + Interjú) |
-| Teljes értékű lecke | 400 | 36 (21 régi + 15 teljes, 20 elemes) |
+| Oktatási modul | 30 | 17 (8 téma + torzítás-atlasz + Strukturált elemzés + Forráskritika + Interjú + Tárgyalás + Védekezés + Pszichológiai alapok + Személyiség + Értékesítési pszichológia) |
+| Teljes értékű lecke | 400 | 56 (21 régi + 35 teljes, 20 elemes) |
 | Kognitív torzítás | 100 | 100 ✅ |
 | Szimulátor | 15 | 9 (8 labor + torzítás-szimulátor) + 7 leckeszimuláció |
 | Tudásellenőrző kérdés | 2000 | 21 vizsga + 100 önellenőrzés + 21 kurzuskvíz + 21 eset |

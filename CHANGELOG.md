@@ -34,3 +34,8 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 ## Információgyűjtő interjú és kapcsolatépítés
 
 Új kurzus 4 teljes, kétnyelvű lecke: PEACE-modell (B), kognitív interjú (A), bizonyítékok stratégiai használata a testbeszéd-alapú hazugságfelismerés cáfolatával (C), kapcsolatépítés a nyomás helyett (B). 7 új DOI, mind a Crossref-fel egyeztetve. SW-kulcs: mentis-core-10.
+
+
+## Következő 20 lecke (5 modul)
+
+Öt új kurzus, modulonként 4 teljes, kétnyelvű, 20 elemes lecke: Tárgyalás, Manipuláció elleni védekezés, Pszichológiai alapok, Személyiség és egyéni különbségek, Értékesítési pszichológia. 24 új DOI, mind a Crossref-fel egyeztetve (265 link, 0 hibás). Mért: tartalom-audit 0 hiba (8 modul, 35 teljes lecke), test.cjs és upgrade.cjs zöld. A gyenge bizonyítékú témák (típusrendszerek, választék-túlterhelés, DARVO) D szintet kaptak. SW-kulcs: mentis-core-11.
