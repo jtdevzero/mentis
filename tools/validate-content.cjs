@@ -44,4 +44,4 @@ for(const m of ctx.modules){if(!/^[a-z0-9-]{1,48}$/.test(m.k)||mk.has(m.k))error
    if(['D','E'].includes(l.l)&&x.lim.length<120)errors.push(id+'.'+L+': contested technique needs a substantive limits note')}
   if(l.hu&&l.en&&(l.hu.cards.length!==l.en.cards.length||!!l.hu.sales!==!!l.en.sales||l.hu.myths.length!==l.en.myths.length))errors.push(id+': hu/en structure mismatch')}}
 console.log(ctx.modules.length+' modules · '+lessonCount+' lessons')
-console.log(errors.length+' errors, '+warn.length+' warnings');if(errors.length)process.exitCode=1
+errors.forEach(e=>console.log('  ✗ '+e));warn.forEach(w=>console.log('  ! '+w));console.log(errors.length+' errors, '+warn.length+' warnings');if(errors.length)process.exitCode=1
