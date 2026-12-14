@@ -39,3 +39,8 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 ## Következő 20 lecke (5 modul)
 
 Öt új kurzus, modulonként 4 teljes, kétnyelvű, 20 elemes lecke: Tárgyalás, Manipuláció elleni védekezés, Pszichológiai alapok, Személyiség és egyéni különbségek, Értékesítési pszichológia. 24 új DOI, mind a Crossref-fel egyeztetve (265 link, 0 hibás). Mért: tartalom-audit 0 hiba (8 modul, 35 teljes lecke), test.cjs és upgrade.cjs zöld. A gyenge bizonyítékú témák (típusrendszerek, választék-túlterhelés, DARVO) D szintet kaptak. SW-kulcs: mentis-core-11.
+
+
+## Következő 20 lecke: döntés, érzelem, meggyőzés, csoportok, kommunikáció
+
+Öt új kurzus, modulonként 4 teljes, kétnyelvű, 20 elemes lecke. 14 új DOI, mind a Crossref-fel egyeztetve (279 link, 0 hibás, 5 kiadói 403). Mért: tartalom-audit 0 hiba (13 modul, 55 teljes lecke), test.cjs és upgrade.cjs zöld. Az arcalapú érzelemolvasás leckéje a korlátokat tárgyalja, nincs kamerás érzelem- vagy hazugságdetektálás. SW-kulcs: mentis-core-12.
