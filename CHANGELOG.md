@@ -44,3 +44,12 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 ## Következő 20 lecke: döntés, érzelem, meggyőzés, csoportok, kommunikáció
 
 Öt új kurzus, modulonként 4 teljes, kétnyelvű, 20 elemes lecke. 14 új DOI, mind a Crossref-fel egyeztetve (279 link, 0 hibás, 5 kiadói 403). Mért: tartalom-audit 0 hiba (13 modul, 55 teljes lecke), test.cjs és upgrade.cjs zöld. Az arcalapú érzelemolvasás leckéje a korlátokat tárgyalja, nincs kamerás érzelem- vagy hazugságdetektálás. SW-kulcs: mentis-core-12.
+
+## Leckenézet átdolgozása és Előrejelzés modul
+- A leckeoldal hierarchiát kapott: bevezető, kiemelt „Módszer" kártya (technika, mechanizmus, bizonyítékszint), „Használd most", ábra, szimuláció, kvíz, feladat. A bizonyíték, példák, tévhitek, források és kártyák összecsukhatók; a 19 gombos tartalomjegyzék megszűnt.
+- Új modul: Előrejelzés és kalibráció (fct-overconfidence, fct-average, fct-tournament, fct-intel). 4 lecke, 4 Crossref-ellenőrzött DOI.
+- sw.js: mentis-core-13.
+
+## Sötét pszichológia: felismerés és védekezés modul
+- Új modul (darkpsych): drk-triad, drk-bonding, drk-silent, drk-viral. Csak felismerés és védekezés, manipulációs forgatókönyv nélkül. A drk-viral a TikTok, YouTube és Reddit állítások szűrését tanítja.
+- sw.js: mentis-core-14.
