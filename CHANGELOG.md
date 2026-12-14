@@ -53,3 +53,11 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 ## Sötét pszichológia: felismerés és védekezés modul
 - Új modul (darkpsych): drk-triad, drk-bonding, drk-silent, drk-viral. Csak felismerés és védekezés, manipulációs forgatókönyv nélkül. A drk-viral a TikTok, YouTube és Reddit állítások szűrését tanítja.
 - sw.js: mentis-core-14.
+
+## Design: menü, kezdőlap, összecsukható modulok, Jewel téma
+- A menü 4 csoportra szűkült (Tanulás, Gyakorlás, Tudástár, Napló), mobilon fül + almenü, asztalon csoportcímkés oldalsáv.
+- Kezdőlap: a következő teljes lecke és a napi ismétlés az egyetlen fő akció, a többi a „Felfedezés" alatt.
+- A modulok összecsukhatók, a következő lecke modulja nyitva.
+- Minimum betűméret 13 px, érintési célpontok legalább 44 px.
+- Új alap téma: Jewel (világos slate, smaragd, arany, serif címek) új állapotoknál; a meglévő mentések témája nem változik.
+- sw.js: mentis-core-15.

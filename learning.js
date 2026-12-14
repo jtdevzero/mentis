@@ -1,6 +1,6 @@
 let person=-1,historyLog=[],hard=false,aim=0,mode=0,exam=[],marks=[],pool=[],pos=0,shuffled=false,labChoice=-1
 function people(){return profiles.filter((_,i)=>i%2===+s.en)}
-function themes(){return '<h3>'+t('Megjelenés','Appearance')+'</h3><div class=row>'+['Intelligence','Neural','Academy','Classified'].map((v,i)=>btn(v,"s.theme='"+v+"';s.light="+(i===2)+";go(6)",s.theme===v?'on':'')).join('')+'</div>'}
+function themes(){return '<h3>'+t('Megjelenés','Appearance')+'</h3><div class=row>'+['Jewel','Intelligence','Neural','Academy','Classified'].map((v,i)=>btn(v,"s.theme='"+v+"';s.light="+(i===0||i===3)+";go(6)",s.theme===v?'on':'')).join('')+'</div>'}
 function shortcuts(){return '<div class="grid quick">'+[8,9,11].map((p,i)=>btn('<small>'+['01 / ATLAS','02 / LIVE','03 / COACH'][i]+' ↗</small><b>'+t(['Viselkedési minták','Próbabeszélgetés','Mit mondjak?'],['Patterns','Practice talk','What can I say?'])[i]+'</b>','person=-1;go('+p+')','tile')).join('')+'</div>'}
 function pick(i,p){person=i;historyLog=[];go(p)}
 function list(p,q=''){return people().map((r,i)=>fold(r.join(' ')+' '+L[r[0]][0]).includes(fold(q))?btn('<small>'+L[r[0]][0]+'</small><b>'+r[1]+'</b><p>„'+r[2]+'”</p>','pick('+i+','+p+')','tile'):'').join('')||t('Nincs találat','No results')}
