@@ -23,7 +23,8 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 
 ## 5.0 Intelligence Academy 🟡
 ✅ ACH, aktív hallgatás, bizonyítékfal.
-⬜ Strukturált elemzési technikák teljes kurzusa (Key Assumptions Check, Red Team, Devil’s Advocacy, Premortem, indikátorok, valószínűségi nyelv). ⬜ Evidence Board több dossziéval.
+✅ Strukturált elemzési technikák modul: 7 teljes lecke a 20 elemes szerkezetben (hírszerzési ciklus, kulcsfeltevések, ACH, ördögügyvéd/Red Team/valódi ellenvélemény, premortem, valószínűségi nyelv és kalibráció ICD 203 szerint, indikátorok), a technikák saját bizonyítékszintjével (A 1 · B 2 · C 3 · D 1).
+⬜ OSINT és forráskritika modul. ⬜ HUMIN-alapelvek, etikus kapcsolatépítés. ⬜ Evidence Board több dossziéval.
 
 ## 6.0 Psychological Defense 🟡
 ✅ Határhúzás, sürgetés, bűntudatkeltés. ✅ Atlaszban: tekintély, szűkösség, ismétlés keltette igazság, alapértelmezés etikája, kölcsönösség, láb az ajtóban, ajtó az arcba, reaktancia, társas bizonyíték, igazság-alapállás.
@@ -34,7 +35,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 ⬜ A 15 laborból a többi. ⬜ Közös forgatókönyv-motor (állapotgép, következmények, utólagos értékelés). ⬜ Adaptív nehézség.
 
 ## 8.0 Visual Intelligence 🟡
-✅ Lépésábrák, interaktív grafikonok, bizonyítékszint-sáv.
+✅ Lépésábrák, interaktív grafikonok, bizonyítékszint-sáv. ✅ Leckeábra-motor 7 típussal (ciklus, ellenőrzőlista, ACH-mátrix, összevetés, idővonal, valószínűségi skála, frissítési görbe), leckénként tartalmi adatokból.
 ⬜ Újrafelhasználható vizualizációs motor (döntési fa, kapcsolati háló, játékelméleti mátrix, bizonyítéktérkép). ⬜ Leckénként tartalmilag releváns ábra.
 
 ## 9.0 Mastery System 🟡
@@ -47,9 +48,9 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 ## Célértékek (spec 13. pont)
 | Mérőszám | Cél | Most |
 |---|---|---|
-| Oktatási modul | 30 | 9 (8 téma + torzítás-atlasz) |
-| Teljes értékű lecke | 400 | 21 |
+| Oktatási modul | 30 | 10 (8 téma + torzítás-atlasz + Strukturált elemzés) |
+| Teljes értékű lecke | 400 | 28 (21 régi + 7 teljes, 20 elemes) |
 | Kognitív torzítás | 100 | 100 ✅ |
-| Szimulátor | 15 | 9 (8 labor + torzítás-szimulátor) |
-| Tudásellenőrző kérdés | 2000 | 21 vizsga + 100 önellenőrzés + 21 eset |
-| Ismétlőkártya | 1000 | 21 + 100 |
+| Szimulátor | 15 | 9 (8 labor + torzítás-szimulátor) + 7 leckeszimuláció |
+| Tudásellenőrző kérdés | 2000 | 21 vizsga + 100 önellenőrzés + 21 kurzuskvíz + 21 eset |
+| Ismétlőkártya | 1000 | 21 + 100 + 14 |

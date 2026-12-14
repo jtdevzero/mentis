@@ -3,8 +3,8 @@
 // Publisher pages that block bots (401/403/429) are reported as unverified, not failed.
 // Usage: node tools/check-links.cjs   (exit 1 on a failed link or a metadata mismatch)
 const fs=require('fs'),vm=require('vm')
-const ctx={};vm.runInNewContext(fs.readFileSync(__dirname+'/../biases.js','utf8')+';this.biases=biases',ctx)
-const cites=ctx.biases.flatMap(b=>b.s),urls=new Set(cites.map(x=>x[1]))
+const ctx={};vm.runInNewContext(fs.readFileSync(__dirname+'/../biases.js','utf8')+';'+fs.readFileSync(__dirname+'/../modules.js','utf8')+';this.biases=biases;this.modules=modules',ctx)
+const seen=new Set(),cites=[...ctx.biases.flatMap(b=>b.s),...ctx.modules.flatMap(m=>m.lessons.flatMap(l=>l.s))].filter(c=>!seen.has(c[1])&&seen.add(c[1])),urls=new Set(cites.map(x=>x[1]))
 for(const m of fs.readFileSync(__dirname+'/../SCIENTIFIC_SOURCES.md','utf8').matchAll(/https?:\/\/[^\s)]+/g))urls.add(m[0])
 const fold=v=>v.normalize('NFD').replace(/[\u0300-\u036f\u2019']/g,'').toLowerCase()
 async function check(u){for(const method of ['HEAD','GET']){try{const r=await fetch(u,{method,redirect:'manual',headers:{'user-agent':'Mozilla/5.0 MENTIS link check'},signal:AbortSignal.timeout(20000)});if(r.status<400)return ['ok',r.status];if(method==='GET')return [[401,403,429].includes(r.status)?'blocked':'fail',r.status]}catch(e){if(method==='GET')return ['fail',e.cause?.code||e.name]}}}
