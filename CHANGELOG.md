@@ -95,3 +95,7 @@ Négy teljes lecke a 20 elemes szerkezetben: alkalmazkodó értékesítés (B), 
 ## Bizonyítékfal több dossziéval
 
 A Labor Bizonyítékfal fülén három dosszié választható: független és az okokat elkülönítő adatok kijelölése magyarázattal. Gyorsítótár: mentis-core-23.
+
+## Régi kártyák: SM-2
+
+A Kártyák oldal fix +1/+3/+7 napos gombjai helyett három értékelés (Nem ment, Nehéz, Jó), ugyanaz az SM-2 ütemezés, mint a torzításkártyáknál. A s.due mező változatlan, az intervallum és a nehézség a tools.sm alatt van, validálva. Gyorsítótár: mentis-core-24.

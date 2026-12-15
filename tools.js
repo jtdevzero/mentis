@@ -30,6 +30,7 @@ function validTools(x){if(x===undefined)return true;if(!x||x.constructor!==Objec
  if(x.cal!==undefined&&!(Array.isArray(x.cal)&&x.cal.length<=1000&&x.cal.every(r=>Array.isArray(r)&&r.length===3&&[50,60,70,80,90,100].includes(r[0])&&(r[1]===0||r[1]===1)&&Number.isSafeInteger(r[2]))))return false
  if(x.ach!==undefined){let a=x.ach;if(!a||a.constructor!==Object||!Array.isArray(a.h)||a.h.length>5||!a.h.every(v=>typeof v=='string'&&v.length<=200)||!Array.isArray(a.e)||a.e.length>10||!a.e.every(v=>typeof v=='string'&&v.length<=300)||!a.m||a.m.constructor!==Object||!Object.entries(a.m).every(([k,v])=>/^[0-9]-[0-9]$/.test(k)&&['C','I','N'].includes(v)))return false}
  if(x.tpl!==undefined){if(!x.tpl||x.tpl.constructor!==Object)return false;if(!Object.entries(x.tpl).every(([k,v])=>TPL.some(p=>p.k===k)&&Array.isArray(v)&&v.length<=8&&v.every(z=>typeof z=='string'&&z.length<=4000)))return false}
+ if(x.sm!==undefined){if(!x.sm||x.sm.constructor!==Object)return false;if(!Object.entries(x.sm).every(([k,v])=>/^(0|[1-9][0-9]{0,2})$/.test(k)&&Array.isArray(v)&&v.length===2&&Number.isSafeInteger(v[0])&&v[0]>=1&&v[0]<=3650&&typeof v[1]=='number'&&v[1]>=1.3&&v[1]<=3))return false}
  return true}
 /* Kalibráció */
 let calQ=-1,calPick=-1
@@ -181,3 +182,8 @@ function srView(){let h='<p>'+t('Kitalált források és állítások. A cél a 
   return h+'<article><h3>'+srScore+' / '+SR.length*2+'</h3><p><b>'+msg+'</b></p>'+srLog.map((l,i)=>'<p><small>'+(i+1)+'. '+l+'</small></p>').join('')+btn(t('Újra','Again'),'srStep=0;srScore=0;srLog=[];go(24)')+btn(t('Forrás- és információértékelés','Source and information rating'),"openLesson('osint-reliability')")+'</article>'}
  let st=SR[srStep];return h+'<article><small>'+(srStep+1)+' / '+SR.length+'</small><h3>'+t(st.q[0],st.q[1])+'</h3>'+st.o.map((o,i)=>btn(t(o[0],o[1]),'srPick('+i+')','wide')).join('')+'</article>'}
 function srPick(i){let o=SR[srStep].o[i];srScore+=o[2];srLog.push((o[2]?'✓ ':'✗ ')+t(o[3][0],o[3][1]));srStep++;go(24)}
+
+/* Régi kártyák: SM-2 ismétlés (a s.due marad a mentési szerződés, az intervallum és a nehézség a tools.sm-ben) */
+function cardGrade(i,g){let m=tools().sm||(tools().sm={}),c=m[i]||[0,2.5],iv=c[0],e=c[1]
+ if(g===0){iv=1;e=Math.max(1.3,e-.2)}else if(g===1){iv=Math.max(1,Math.round(iv*1.2));e=Math.max(1.3,e-.15)}else{iv=iv?Math.round(iv*e):3;e=Math.min(3,e+.05)}
+ iv=Math.min(iv,3650);m[i]=[iv,Math.round(e*100)/100];s.due[i]=Date.now()+iv*day;save();go(3)}

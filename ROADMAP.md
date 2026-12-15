@@ -46,7 +46,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 
 ## 9.0 Mastery System 🟡
 ✅ XP, hét szint, vizsga, hibaismétlés. ✅ SM-2 alapú ismétlés a torzításkártyákon.
-⬜ Képességfa a 10 képességterülettel. ⬜ A régi kártyák átállítása SM-2-re. ⬜ Napi kihívás, fejlődési napló grafikonnal.
+⬜ Képességfa a 10 képességterülettel. ✅ A régi kártyák SM-2 ismétlése (Nem ment, Nehéz, Jó; a s.due mentési szerződés marad, az intervallum és nehézség a tools.sm-ben). ⬜ Napi kihívás, fejlődési napló grafikonnal.
 
 ## 10.0 Ultimate Edition ⬜
 ⬜ Állításszintű tartalmi audit. ⬜ Akadálymentességi audit (WCAG 2.1 AA). ⬜ Teljesítménymérés. ⬜ Független biztonsági vizsgálat. ⬜ Safari, Firefox, mobil telepítés.
