@@ -1,6 +1,6 @@
 // Bias atlas, spaced repetition and bias simulator. Content lives in biases.js under stable string keys (k);
 // progress is stored in s.kb so the legacy numeric lesson contract stays untouched.
-let kbOpen='',kbLevel='',kbCat='',kbQuery='',kbReview=false,kbRevealed=false,kbPick=-1,kbOrder=[0,1,2]
+let kbGrp={},kbOpen='',kbLevel='',kbCat='',kbQuery='',kbReview=false,kbRevealed=false,kbPick=-1,kbOrder=[0,1,2]
 let simLevel=1,simRound=null
 const KB_KEY=/^[a-z0-9-]{1,48}$/,LEVELS=['A','B','C','D','E']
 const CATS={judgment:['Ítélet és valószínűség','Judgment & probability'],decision:['Döntés és kockázat','Decisions & risk'],self:['Önértékelés','Self-assessment'],social:['Társas észlelés','Social perception'],memory:['Emlékezet és figyelem','Memory & attention'],belief:['Hiedelem és információ','Belief & information']}
@@ -37,7 +37,9 @@ function atlasView(){let k=kbState()
  return h+'<div id=kbgrid>'+kbTiles(shown)+'</div>'}
 function kbTiles(list){let k=kbState();list=list||biases.filter(b=>(!kbLevel||b.l===kbLevel)&&(!kbCat||b.c===kbCat)&&(!kbQuery||fold(JSON.stringify(bi(b))+' '+b.s.map(x=>x[0]).join(' ')).includes(fold(kbQuery))))
  if(!list.length)return '<p>'+t('Nincs találat','No results')+'</p>'
- return '<div class="grid kb">'+list.map(b=>btn('<small><span class="lvl lvl'+b.l+'">'+b.l+'</span> '+t(...CATS[b.c])+(k.done[b.k]?' ✓':'')+'</small><b>'+bi(b).n+'</b><p>'+bi(b).d.split('. ')[0].replace(/\.$/,'')+'.</p>',"openBias('"+b.k+"')",'tile')).join('')+'</div>'}
+ const tile=b=>btn('<small><span class="lvl lvl'+b.l+'">'+b.l+'</span> '+t(...CATS[b.c])+(k.done[b.k]?' ✓':'')+'</small><b>'+bi(b).n+'</b><p>'+bi(b).d.split('. ')[0].replace(/\.$/,'')+'.</p>',"openBias('"+b.k+"')",'tile')
+ if(kbCat||kbQuery)return '<div class="grid kb">'+list.map(tile).join('')+'</div>'
+ return Object.keys(CATS).map(c=>{let g=list.filter(b=>b.c===c);return g.length?'<details class=fold'+(kbGrp[c]?' open':'')+' ontoggle="kbGrp[\''+c+'\']=this.open"><summary>'+t(...CATS[c])+' · '+g.length+'</summary><div class="grid kb">'+g.map(tile).join('')+'</div></details>':''}).join('')}
 function biasDetail(b){let x=bi(b),k=kbState(),opts=kbOrder.map(i=>[i,x.a[i]])
  let h=btn(t('← Atlasz','← Atlas'),"kbOpen='';go(15)")+'<article class=bias><small>'+t(...CATS[b.c])+'</small><h2>'+x.n+'</h2><p class=lvlline><span class="lvl lvl'+b.l+'">'+b.l+'</span> '+lvlText(b.l).slice(4)+'</p>'
  h+='<p class=lead>'+x.d+'</p>'+biasFigure(b)

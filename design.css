@@ -29,7 +29,7 @@ article .wide{padding:18px;background:var(--bg)}article .wide:hover{border-color
 .bookshelf{color:var(--gold);border-left:3px solid var(--gold)}.longread{max-width:820px}.longread h1{font-size:clamp(32px,4vw,54px);line-height:1.12}.longread h2{margin:2em 0 0;scroll-margin-top:24px}.longread h2 small{color:var(--gold)}.longread>p{font:clamp(18px,1.42vw,21px)/1.8 Georgia,serif;color:var(--ink)}.longread .pin{font-size:14px;color:var(--mint);padding:4px 0;border:none}.longread .pin:hover{text-decoration:underline}.toc{border-bottom:1px solid var(--line)}.longread #saved:not(:empty){position:sticky;top:0;padding:10px 6px;background:var(--bg);color:var(--gold);font-size:14px}.longread h2:focus{outline:none}.longread .recall h3{line-height:1.5}#booklist .tile p{margin-bottom:0}#booklist .tile{min-height:180px}
 /* Bias atlas */
 .lvl{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;font:700 12px/1 monospace;color:#fff;margin-right:6px;padding:0 5px}
-.lvlA{background:#1f9d74}.lvlB{background:#2f7fd1}.lvlC{background:#b07a14}.lvlD{background:#b4512f}.lvlE{background:#8b2a4a}
+.lvlA{background:#0f7a58}.lvlB{background:#1f64b0}.lvlC{background:#8a5f00}.lvlD{background:#9a3f20}.lvlE{background:#8b2a4a}
 .kb .tile{min-height:150px;justify-content:flex-start}.kb .tile p{font-size:15px;margin:6px 0 0}
 .lvlline{display:flex;align-items:center}.bias .lead{font-size:19px;color:var(--ink)}
 .legend{margin:14px 0}.legend summary{cursor:pointer;color:var(--mint)}
@@ -45,7 +45,7 @@ article .wide{padding:18px;background:var(--bg)}article .wide:hover{border-color
 .lfig{margin:6px 0;overflow-x:auto}.lfig svg{position:static;width:100%;max-width:640px;min-width:560px;height:auto;font:13px system-ui;fill:var(--ink);opacity:1!important}
 .lfig text{fill:var(--ink)}.lfig .muted{fill:var(--low)}.lfig .small{font-size:13px;fill:var(--low)}.lfig .strong{font-weight:600}
 .lfig .ring{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 6}.lfig .node rect{fill:var(--card);stroke:var(--mint);stroke-width:1.5}.lfig .arc{fill:none;stroke:var(--mint);stroke-width:1.5}.lfig .fill-mint{fill:var(--mint)}
-.lfig .row-bg{fill:var(--card);stroke:var(--line)}.lfig .pill.ok{fill:#1f9d74}.lfig .pill.warn{fill:#b07a14}.lfig .pill.bad{fill:#8b2a4a}.lfig .pilltext{fill:#fff;font-weight:600;font-size:12px}
+.lfig .row-bg{fill:var(--card);stroke:var(--line)}.lfig .pill.ok{fill:#0f7a58}.lfig .pill.warn{fill:#8a5f00}.lfig .pill.bad{fill:#8b2a4a}.lfig .pilltext{fill:#fff;font-weight:600;font-size:12px}
 .lfig .best{fill:color-mix(in srgb,var(--mint) 10%,transparent);stroke:var(--mint)}.lfig .cell{stroke:var(--line);fill:var(--card)}.lfig .cK,.lfig .cC{fill:color-mix(in srgb,#1f9d74 30%,transparent)}.lfig .cI{fill:color-mix(in srgb,#8b2a4a 40%,transparent)}
 .lfig .vs{fill:var(--card);stroke:var(--line)}.lfig .vs.v1{stroke:var(--mint);stroke-width:2}
 .lfig .axis{stroke:var(--line);stroke-width:2}.lfig .dot{fill:var(--mint)}.lfig .d1{fill:#8b2a4a}.lfig .arc-back{fill:none;stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 5}.lfig .line{fill:none;stroke:var(--mint);stroke-width:2.5}
@@ -53,7 +53,7 @@ article .wide{padding:18px;background:var(--bg)}article .wide:hover{border-color
 
 .lesson .part{border:0;padding:0;margin:18px 0}.lesson .part.hero p{font-size:1.15em;line-height:1.55}
 .lesson .method{background:linear-gradient(135deg,rgba(242,202,139,.16),rgba(242,202,139,.04));border:1px solid #d9a441;border-radius:16px;padding:18px}
-.lesson .method small,.lesson .usenow small{color:#d9a441;font-weight:700;letter-spacing:.08em}
+.lesson .method small,.lesson .usenow small{color:#7a5600;font-weight:700;letter-spacing:.08em}
 .lesson .method h3{font-size:1.35em;margin:6px 0 10px}.lesson .method .mech{opacity:.9}
 .lesson .usenow{border-left:4px solid var(--mint);padding:4px 0 4px 14px}
 .lesson .prime{background:var(--card);border-radius:16px;padding:16px}
@@ -77,3 +77,5 @@ summary{min-height:44px;display:flex;align-items:center}details.module>summary,d
 textarea{width:100%;min-height:90px;font:inherit}table{border-collapse:collapse}td,th{padding:4px 10px}
 
 .lesson .method .steps{counter-reset:st;list-style:none;margin:10px 0;padding:0}.lesson .method .steps li{counter-increment:st;position:relative;padding:8px 8px 8px 42px;margin:6px 0;background:rgba(255,255,255,.55);border-radius:10px}.lesson .method .steps li:before{content:counter(st);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:#8a6500;color:#fff;font-weight:700;text-align:center;line-height:24px;font-size:13px}
+
+@media(max-width:640px){.lfig:after{content:'\2194';display:block;text-align:center;color:var(--low);font-size:14px}}
