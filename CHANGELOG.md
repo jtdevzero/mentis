@@ -91,3 +91,7 @@ Négy teljes lecke a 20 elemes szerkezetben: alkalmazkodó értékesítés (B), 
 ## Forrásértékelő
 
 Új gyakorlóoldal hat kitalált helyzettel: oldalirányú olvasás, a forrás és az információ külön értékelése, eredet-, hely- és időellenőrzés. Gyorsítótár: mentis-core-22.
+
+## Bizonyítékfal több dossziéval
+
+A Labor Bizonyítékfal fülén három dosszié választható: független és az okokat elkülönítő adatok kijelölése magyarázattal. Gyorsítótár: mentis-core-23.
