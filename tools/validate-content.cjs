@@ -34,6 +34,7 @@ for(const m of ctx.modules){if(!/^[a-z0-9-]{1,48}$/.test(m.k)||mk.has(m.k))error
   else if(JSON.stringify(l.fig.hu).length<20||Array.isArray(l.fig.hu)&&l.fig.hu.length!==l.fig.en.length)errors.push(id+': figure hu/en mismatch')
   for(const L of ['hu','en']){const x=l[L];if(!x){errors.push(id+': missing '+L);continue}
    for(const f of LF)if(typeof x[f]!=='string'||x[f].trim().length<(f==='t'?3:40))errors.push(id+'.'+L+': missing or too short '+f)
+   if(!Array.isArray(x.steps)||x.steps.length<3||x.steps.length>5||x.steps.some(q=>typeof q!=='string'||q.length<10))errors.push(id+'.'+L+': needs 3-5 method steps')
    if(!Array.isArray(x.goals)||x.goals.length!==3)errors.push(id+'.'+L+': needs 3 goals')
    if(!x.case?.t||!x.case?.x||x.case.x.length<200)errors.push(id+'.'+L+': case study missing or thin')
    if(!x.sim?.q||x.sim.o?.length!==3||x.sim.o.filter(o=>o.ok).length!==1||x.sim.o.some(o=>!o.t||!o.r))errors.push(id+'.'+L+': simulation needs 3 options with exactly one good outcome')
@@ -42,6 +43,6 @@ for(const m of ctx.modules){if(!/^[a-z0-9-]{1,48}$/.test(m.k)||mk.has(m.k))error
    if(!Array.isArray(x.cards)||x.cards.length<2||x.cards.some(c=>!c.f||!c.b))errors.push(id+'.'+L+': needs 2+ cards')
    if(/<|>/.test(JSON.stringify(x)))errors.push(id+'.'+L+': angle brackets (HTML) not allowed')
    if(['D','E'].includes(l.l)&&x.lim.length<120)errors.push(id+'.'+L+': contested technique needs a substantive limits note')}
-  if(l.hu&&l.en&&(l.hu.cards.length!==l.en.cards.length||!!l.hu.sales!==!!l.en.sales||l.hu.myths.length!==l.en.myths.length))errors.push(id+': hu/en structure mismatch')}}
+  if(l.hu&&l.en&&(l.hu.cards.length!==l.en.cards.length||(l.hu.steps||[]).length!==(l.en.steps||[]).length||!!l.hu.sales!==!!l.en.sales||l.hu.myths.length!==l.en.myths.length))errors.push(id+': hu/en structure mismatch')}}
 console.log(ctx.modules.length+' modules · '+lessonCount+' lessons')
 errors.forEach(e=>console.log('  ✗ '+e));warn.forEach(w=>console.log('  ! '+w));console.log(errors.length+' errors, '+warn.length+' warnings');if(errors.length)process.exitCode=1

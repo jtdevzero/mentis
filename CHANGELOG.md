@@ -71,3 +71,7 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 ## Mindhunter: a profilozás igaz története
 
 Új modul három leckével: az FBI interjúprojekt (C), a szervezett és szervezetlen tipológia kritikája (D), a profilozás pontossága (D). Új Profilozó-labor oldal: öt lépéses interjúszimuláció (PEACE-elvek) és Barnum-profilteszt. Források: Ressler és Burgess (1985), Canter és mtsai (2004), Snook és mtsai (2007, 2008), mind ellenőrizve. Nincs részletes erőszak, nincs módszer elkövetők azonosítására. Mérve: validátor 0 hiba (16 modul, 66 lecke), 250 DOI Crossref ellen 0 eltérés, test.cjs lefutott.
+
+## Módszer-lépések, négy új modul és Esetkönyv
+
+Minden lecke Módszer kártyáján 3–5 lépéses lista (validátor kényszeríti, hu/en azonos számmal). Új modulok: Tanulás és emlékezet, Kutatásmódszertan, Motiváció, Digitális dezinformáció (16 lecke), valamint az Esetkönyv: a 15 régi rövid eset teljes, forrásolt leckeként (a régi azonosítók és a mentés változatlan). Minden új DOI a Crossref ellen ellenőrizve. Mérve: validátor 0 hiba (21 modul, 97 lecke), 266 DOI 0 eltérés, test.cjs és upgrade.cjs lefutott, sw core-18.

@@ -75,3 +75,5 @@ summary{min-height:44px;display:flex;align-items:center}details.module>summary,d
 
 .achwrap{overflow-x:auto}table.ach{border-collapse:collapse;min-width:520px}table.ach th,table.ach td{border:1px solid var(--line);padding:6px;vertical-align:middle}table.ach input{width:100%;min-width:110px;font:inherit}button.mk{min-width:44px;padding:6px}button.mk.on{background:var(--mint);color:var(--bg)}.light button.mk.on{color:#fff}
 textarea{width:100%;min-height:90px;font:inherit}table{border-collapse:collapse}td,th{padding:4px 10px}
+
+.lesson .method .steps{counter-reset:st;list-style:none;margin:10px 0;padding:0}.lesson .method .steps li{counter-increment:st;position:relative;padding:8px 8px 8px 42px;margin:6px 0;background:rgba(255,255,255,.55);border-radius:10px}.lesson .method .steps li:before{content:counter(st);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:#8a6500;color:#fff;font-weight:700;text-align:center;line-height:24px;font-size:13px}
