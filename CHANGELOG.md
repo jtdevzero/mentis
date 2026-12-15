@@ -103,3 +103,7 @@ A Kártyák oldal fix +1/+3/+7 napos gombjai helyett három értékelés (Nem me
 ## Képességfa
 
 Új oldal a Tanulás csoportban: tíz képességterület, a teljesített leckék arányából számolt szinttel és a következő lecke gombjával. Nem ment új állapotot. Gyorsítótár: mentis-core-25.
+
+## Napi kihívás és fejlődési napló
+
+Új oldal: naponta egy kvízkérdés egy leckéből (UTC nap), egy válasz naponta, napi sorozat és 30 napos grafikon a teljesített leckékről és a kihívásokról. Az új tools.dc mező validált. Gyorsítótár: mentis-core-26.
