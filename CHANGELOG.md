@@ -107,3 +107,7 @@ A Kártyák oldal fix +1/+3/+7 napos gombjai helyett három értékelés (Nem me
 ## Napi kihívás és fejlődési napló
 
 Új oldal: naponta egy kvízkérdés egy leckéből (UTC nap), egy válasz naponta, napi sorozat és 30 napos grafikon a teljesített leckékről és a kihívásokról. Az új tools.dc mező validált. Gyorsítótár: mentis-core-26.
+
+## Állításjavítás: ACH-lecke
+
+A Strukturált elemzés ACH-leckéje a pontosságra vonatkozó megállapítást helyesen a Mandel, Karvetski és Dhami (2018) kísérlethez rendeli, a Dhami, Belton és Mandel (2019) cikkből csak a lépések követését idézi. Új forrás: Mandel et al. (2018). Gyorsítótár: mentis-core-27.
