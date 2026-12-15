@@ -1,4 +1,4 @@
-const key='mentis-core-21'
+const key='mentis-core-22'
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','./index.html','./mark.svg','./manifest.webmanifest'].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())))
 // Claim first, then delete old caches: deleting first left a window where the previous worker still controlled the page but its cache was gone.
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim().then(()=>caches.keys()).then(k=>Promise.all(k.filter(n=>n.startsWith('mentis-core-')&&n!==key).map(n=>caches.delete(n))))))
