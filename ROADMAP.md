@@ -34,7 +34,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 
 ## 6.0 Psychological Defense 🟡
 ✅ Határhúzás, sürgetés, bűntudatkeltés. ✅ Atlaszban: tekintély, szűkösség, ismétlés keltette igazság, alapértelmezés etikája, kölcsönösség, láb az ajtóban, ajtó az arcba, reaktancia, társas bizonyíték, igazság-alapállás.
-⬜ Manipulation Defense Simulator (gaslighting, DARVO, love bombing, kényszerítő kontroll felismerése). ⬜ Social engineering modul.
+✅ Védekező labor: 6 kitalált helyzet (sürgetés és social engineering, gaslighting-szerű tagadás, DARVO, love bombing jel, szűkösség, következetességi nyomás), csak felismerésre és védekezésre. ⬜ Social engineering modul.
 
 ## 7.0 Simulation Engine 🟡
 ✅ Torzítás-szimulátor 3 szinttel (felismerés, ellenlépés, bizonyíték-kalibráció). ✅ 8 labor, 24 párbeszéd.
