@@ -87,3 +87,7 @@ Négy teljes lecke a 20 elemes szerkezetben: alkalmazkodó értékesítés (B), 
 ## Védekező labor
 
 Új gyakorlóoldal hat kitalált helyzettel és pontozással. Csak felismerés és védekezés, egy helyzetből nem diagnosztizál. Gyorsítótár: mentis-core-21.
+
+## Forrásértékelő
+
+Új gyakorlóoldal hat kitalált helyzettel: oldalirányú olvasás, a forrás és az információ külön értékelése, eredet-, hely- és időellenőrzés. Gyorsítótár: mentis-core-22.
