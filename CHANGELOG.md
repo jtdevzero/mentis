@@ -79,3 +79,7 @@ Minden lecke Módszer kártyáján 3–5 lépéses lista (validátor kényszerí
 ## Használhatóság: atlasz csoportosítás, kontraszt, ábra-jelzés
 
 A torzítás-atlasz területenként összecsukható csoportokban (mobilon 22 896 px helyett 1 739 px). Szövegkontraszt: a Módszer és Használd most címke, a szintjelvények és az ábra-pillék sötétebb színt kaptak, a mért WCAG-kontraszt alatti elemek száma Kurzusok oldalon 88 → 0, atlaszban 90 → 0, leckén 2 → 0. Mobilon a görgethető ábra alatt jelzés. Mérve: 390 px, 0 konzolhiba, 0 vízszintes túlcsordulás, 0 kis érintési célpont, validátor 0 hiba, test.cjs és upgrade.cjs lefutott, sw core-19.
+
+## Értékesítési akadémia
+
+Négy teljes lecke a 20 elemes szerkezetben: alkalmazkodó értékesítés (B), SPIN-szerű kérdezés (C), BANT és MEDDPICC (D), Challenger (D). A gyakorlati keretekről kimondja, hogy független tesztet nem talált. Gyorsítótár: mentis-core-20.

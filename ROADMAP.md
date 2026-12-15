@@ -25,7 +25,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 
 ## 4.0 Sales & Negotiation 🟡
 ✅ Kifogáskezelés, árazás, BATNA, feltételes alku leckék és laborok.
-⬜ Sales Academy (SPIN, Challenger, MEDDPICC, BANT, értékalapú értékesítés). ⬜ Negotiation Room több körös, következményes forgatókönyvekkel. ⬜ Sales Arena.
+✅ Értékesítési akadémia modul: 4 lecke (vevőközpontú és alkalmazkodó értékesítés B, igényfeltárás és SPIN-szerű kérdezés C, BANT és MEDDPICC D, Challenger és insight-vezérelt értékesítés D), a gyakorlati keretek bizonyítékhiányának jelölésével. ⬜ Értékalapú értékesítés. ⬜ Negotiation Room több körös, következményes forgatókönyvekkel. ⬜ Sales Arena.
 
 ## 5.0 Intelligence Academy 🟡
 ✅ ACH, aktív hallgatás, bizonyítékfal.
