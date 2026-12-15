@@ -187,3 +187,19 @@ function srPick(i){let o=SR[srStep].o[i];srScore+=o[2];srLog.push((o[2]?'✓ ':'
 function cardGrade(i,g){let m=tools().sm||(tools().sm={}),c=m[i]||[0,2.5],iv=c[0],e=c[1]
  if(g===0){iv=1;e=Math.max(1.3,e-.2)}else if(g===1){iv=Math.max(1,Math.round(iv*1.2));e=Math.max(1.3,e-.15)}else{iv=iv?Math.round(iv*e):3;e=Math.min(3,e+.05)}
  iv=Math.min(iv,3650);m[i]=[iv,Math.round(e*100)/100];s.due[i]=Date.now()+iv*day;save();go(3)}
+/* Képességfa: tíz képességterület, a lecke-előrehaladásból számolva (nincs külön mentett állapot) */
+glyphs[25]='M12 21V10M12 10L6 5M12 10L18 5M12 14L8 11M12 14L16 11M5 21H19';
+const SKILLS=[
+{n:['Pszichológiai alapok','Psychology foundations'],m:['psych','personality','learning']},
+{n:['Döntés és torzítások','Decisions and biases'],m:['decision','forecasting','research']},
+{n:['Motiváció és érzelem','Motivation and emotion'],m:['motivation','emotion']},
+{n:['Társas hatás és csoportok','Social influence and groups'],m:['groups','persuasion','communication']},
+{n:['Interjú és megfigyelés','Interviewing and observation'],m:['interview','casebook']},
+{n:['Tárgyalás','Negotiation'],m:['negotiation']},
+{n:['Értékesítés','Selling'],m:['salespsych','salesacademy']},
+{n:['Védekezés a manipuláció ellen','Defence against manipulation'],m:['defence','darkpsych']},
+{n:['Elemzés és módszertan','Analysis and method'],m:['sat','profiling']},
+{n:['Forrásértékelés és dezinformáció','Source evaluation and disinformation'],m:['osint','disinfo']}]
+function skRank(p){return p>=1?t('Mester','Master'):p>=.67?t('Gyakorló','Practitioner'):p>=.34?t('Haladó','Advanced'):p>0?t('Alap','Foundation'):t('Nincs elkezdve','Not started')}
+function skData(){let st=acState();return SKILLS.map(a=>{let ls=modules.filter(m=>a.m.includes(m.k)).flatMap(m=>m.lessons),d=ls.filter(l=>st.done[l.k]).length,nx=ls.find(l=>!st.done[l.k]);return {n:a.n,total:ls.length,done:d,p:ls.length?d/ls.length:0,next:nx&&nx.k}})}
+function skView(){let d=skData();return '<p>'+t('Tíz képességterület. A szint a teljesített leckék arányából jön: Alap, Haladó (34%), Gyakorló (67%), Mester (100%). A szint a tanulást jelzi, nem szakértői minősítést.','Ten skill areas. The level comes from the share of completed lessons: Foundation, Advanced (34%), Practitioner (67%), Master (100%). It tracks study, not an expert qualification.')+'</p><div class=grid>'+d.map(a=>'<article><small>'+skRank(a.p)+'</small><h3>'+t(a.n[0],a.n[1])+'</h3><div class=bar role=progressbar aria-valuemin=0 aria-valuemax=100 aria-valuenow='+Math.round(a.p*100)+'><i style="width:'+Math.round(a.p*100)+'%"></i></div><p>'+a.done+' / '+a.total+' '+t('lecke','lessons')+'</p>'+(a.next?btn(t('Következő lecke','Next lesson'),"openLesson('"+a.next+"')"):'')+'</article>').join('')+'</div>'}
