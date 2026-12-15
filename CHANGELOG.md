@@ -75,3 +75,7 @@ Service worker: a telepítés megkerüli a HTTP-cache-t, és az aktiválás elő
 ## Módszer-lépések, négy új modul és Esetkönyv
 
 Minden lecke Módszer kártyáján 3–5 lépéses lista (validátor kényszeríti, hu/en azonos számmal). Új modulok: Tanulás és emlékezet, Kutatásmódszertan, Motiváció, Digitális dezinformáció (16 lecke), valamint az Esetkönyv: a 15 régi rövid eset teljes, forrásolt leckeként (a régi azonosítók és a mentés változatlan). Minden új DOI a Crossref ellen ellenőrizve. Mérve: validátor 0 hiba (21 modul, 97 lecke), 266 DOI 0 eltérés, test.cjs és upgrade.cjs lefutott, sw core-18.
+
+## Használhatóság: atlasz csoportosítás, kontraszt, ábra-jelzés
+
+A torzítás-atlasz területenként összecsukható csoportokban (mobilon 22 896 px helyett 1 739 px). Szövegkontraszt: a Módszer és Használd most címke, a szintjelvények és az ábra-pillék sötétebb színt kaptak, a mért WCAG-kontraszt alatti elemek száma Kurzusok oldalon 88 → 0, atlaszban 90 → 0, leckén 2 → 0. Mobilon a görgethető ábra alatt jelzés. Mérve: 390 px, 0 konzolhiba, 0 vízszintes túlcsordulás, 0 kis érintési célpont, validátor 0 hiba, test.cjs és upgrade.cjs lefutott, sw core-19.
