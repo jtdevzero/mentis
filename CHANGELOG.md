@@ -99,3 +99,7 @@ A Labor Bizonyítékfal fülén három dosszié választható: független és az
 ## Régi kártyák: SM-2
 
 A Kártyák oldal fix +1/+3/+7 napos gombjai helyett három értékelés (Nem ment, Nehéz, Jó), ugyanaz az SM-2 ütemezés, mint a torzításkártyáknál. A s.due mező változatlan, az intervallum és a nehézség a tools.sm alatt van, validálva. Gyorsítótár: mentis-core-24.
+
+## Képességfa
+
+Új oldal a Tanulás csoportban: tíz képességterület, a teljesített leckék arányából számolt szinttel és a következő lecke gombjával. Nem ment új állapotot. Gyorsítótár: mentis-core-25.
