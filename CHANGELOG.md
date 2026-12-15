@@ -83,3 +83,7 @@ A torzítás-atlasz területenként összecsukható csoportokban (mobilon 22 896
 ## Értékesítési akadémia
 
 Négy teljes lecke a 20 elemes szerkezetben: alkalmazkodó értékesítés (B), SPIN-szerű kérdezés (C), BANT és MEDDPICC (D), Challenger (D). A gyakorlati keretekről kimondja, hogy független tesztet nem talált. Gyorsítótár: mentis-core-20.
+
+## Védekező labor
+
+Új gyakorlóoldal hat kitalált helyzettel és pontozással. Csak felismerés és védekezés, egy helyzetből nem diagnosztizál. Gyorsítótár: mentis-core-21.

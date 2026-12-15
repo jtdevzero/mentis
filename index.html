@@ -1327,7 +1327,7 @@ function validBookmark(a){return a===undefined||(Array.isArray(a)&&a.length===2&
 ;
 const original='<!doctype html>'+document.documentElement.outerHTML;
 function offline(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([original],{type:'text/html;charset=utf-8'}));a.download='MENTIS.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-const NAV_GROUPS=[[['Tanulás','Learn'],[17,20,21,1,14,13]],[['Gyakorlás','Practice'],[9,16,22,18,19,10,11,2,12,8,3]],[['Tudástár','Library'],[15,5]],[['Napló','Journal'],[4,6]]],NAV_ORDER=[0,1,17,14,8,9,10,11,12,13,15,16,2,3,4,5,6],$=q=>document.querySelector(q),M=$('main'),day=86400000,empty=()=>({version:1,notes:{},done:{},due:{},en:false,light:true,still:false})
+const NAV_GROUPS=[[['Tanulás','Learn'],[17,20,21,1,14,13]],[['Gyakorlás','Practice'],[9,16,22,23,18,19,10,11,2,12,8,3]],[['Tudástár','Library'],[15,5]],[['Napló','Journal'],[4,6]]],NAV_ORDER=[0,1,17,14,8,9,10,11,12,13,15,16,2,3,4,5,6],$=q=>document.querySelector(q),M=$('main'),day=86400000,empty=()=>({version:1,notes:{},done:{},due:{},en:false,light:true,still:false})
 function valid(x){return x?.version===1&&validBookmark(x.bookmark)&&(!x.theme||['Intelligence','Classified','Neural','Academy','Jewel'].includes(x.theme))&&validTools(x.tools)&&['en','light','still'].every(k=>typeof x[k]=='boolean')&&['notes','done','due'].every(k=>x[k]?.constructor===Object&&Object.entries(x[k]).every(([i,v])=>/^(0|[1-9][0-9]*)$/.test(i)&&Number(i)<data.length/2&&(k=='notes'?typeof v=='string'&&v.length<=8000:Number.isSafeInteger(v)&&v>0&&v<8640000000000000)))}
 let s=empty(),page=0,id=0,L,step=0,choice=-1,flip=false
 try{let x=JSON.parse(localStorage.mentis1);if(valid(x))s=x}catch{}
@@ -1341,7 +1341,7 @@ function go(p){page=p;save();document.documentElement.dataset.theme=s.theme||'Je
 let keys=Object.keys(s.done),k=keys.length,next=L.findIndex((_,i)=>!s.done[i]),daily=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/day)%L.length;if(next<0)next=daily
 $('#xp').textContent=k*50+kbXP()+acXP()+' XP'
 let nav=t(['Kezdőlap','Akadémia','Esetek','Kártyák','Napló','Források','Beállítások'],['Home','Academy','Cases','Cards','Journal','Sources','Settings'])
-nav.push('',...t(['Emberismeret','Szimulátor','Labor','Élethelyzetek','Vizsga','Tudástérkép','Mélyolvasás'],['People','Simulator','Lab','Life coach','Exam','Map','Deep reading']),...t(['Torzítás-atlasz','Torzítás-szimulátor','Kurzusok','Kalibráció','Sablonok','Keresés','Gyorskártyák','Profilozó-labor'],['Bias atlas','Bias simulator','Courses','Calibration','Templates','Search','Quick cards','Profiling lab']));$('nav').innerHTML=btn(nav[0],'go(0)',p===0?'on':'')+NAV_GROUPS.map(([n,ps],gi)=>'<div class="grp'+(ps.includes(p)||(gi===0&&p===7)?' on':'')+'"><button class=gh onclick="go('+ps[0]+')">'+t(n[0],n[1])+'</button><div class=sub>'+ps.map(i=>btn(nav[i],i===14?'openBook(-1)':'go('+i+')',p===i?'on':'')).join('')+'</div></div>').join('')
+nav.push('',...t(['Emberismeret','Szimulátor','Labor','Élethelyzetek','Vizsga','Tudástérkép','Mélyolvasás'],['People','Simulator','Lab','Life coach','Exam','Map','Deep reading']),...t(['Torzítás-atlasz','Torzítás-szimulátor','Kurzusok','Kalibráció','Sablonok','Keresés','Gyorskártyák','Profilozó-labor','Védekező labor'],['Bias atlas','Bias simulator','Courses','Calibration','Templates','Search','Quick cards','Profiling lab','Defence lab']));$('nav').innerHTML=btn(nav[0],'go(0)',p===0?'on':'')+NAV_GROUPS.map(([n,ps],gi)=>'<div class="grp'+(ps.includes(p)||(gi===0&&p===7)?' on':'')+'"><button class=gh onclick="go('+ps[0]+')">'+t(n[0],n[1])+'</button><div class=sub>'+ps.map(i=>btn(nav[i],i===14?'openBook(-1)':'go('+i+')',p===i?'on':'')).join('')+'</div></div>').join('')
 let h=p>0&&p!==7?'<h2>'+nav[p]+'</h2>':''
 if(!p)h=homeView()
 if(p===1||p===2)h+='<input type=search aria-label="Search" placeholder="'+t('Keresés a tananyagban…','Search course…')+'" oninput="document.getElementById(\'results\').innerHTML=cards(this.value,'+(p-1)+')"><div id=results>'+cards('',p-1)+'</div>'
@@ -1381,6 +1381,7 @@ if(p===19)return tplView()
 if(p===20)return srchView()
 if(p===21)return qcView()
 if(p===22)return prfView()
+if(p===23)return dfView()
 if(p===10)return lab()
 if(p===12)return quiz()
 if(p===13)return mapView()
@@ -4517,4 +4518,37 @@ function bmView(){let h='<p>'+t('Egy kitalált esetsorozat: egy kisváros tűzgy
  return h}
 function bmSet(w,i){(w?bmB:bmA)[i]=!(w?bmB:bmA)[i];go(22)}
 function prfView(){return '<div class=row>'+btn(t('Interjúszimuláció','Interview simulation'),"prfTab='iv';go(22)",prfTab==='iv'?'on':'')+btn(t('Profilteszt','Profile test'),"prfTab='bm';go(22)",prfTab==='bm'?'on':'')+'</div>'+(prfTab==='iv'?ivView():bmView())}
+/* Védekező labor: manipulációs minták felismerése és védekezés (csak felismerés) */
+glyphs[23]='M12 3L4 6V12C4 17 8 20 12 21C16 20 20 17 20 12V6ZM9 12L11 14L15 10';
+let dfStep=0,dfScore=0,dfLog=[]
+const DF=[
+{q:['Üzenet érkezik „a bankodtól”: „Gyanús tranzakció! 10 percen belül lépj be a linken, különben letiltjuk a kártyát.” Mi a teendő?','A message arrives from “your bank”: “Suspicious transaction! Log in via the link within 10 minutes or we block your card.” What do you do?'],o:[
+['Nem kattintok, a bank hivatalos alkalmazásán vagy a kártyán lévő számon ellenőrzöm.','I do not click; I verify through the bank’s official app or the number on the card.',2,['Sürgetés és tekintély együtt: social engineering jele. Független csatornán ellenőrizz.','Urgency plus authority is a social engineering signal. Verify through an independent channel.']],
+['Gyorsan belépek, hogy ne tiltsák le.','I log in quickly so they do not block it.',0,['A sürgetés célja, hogy ne gondolkodj.','The urgency is meant to stop you thinking.']],
+['Visszaírok az üzenetre, hogy ez valódi-e.','I reply to the message asking if it is real.',0,['A támadó válasza nem ellenőrzés.','The attacker’s answer is not verification.']]]},
+{q:['Valaki tartósan azt állítja: „Ilyen sosem történt, csak képzeled.” Te másképp emlékszel. Mit teszel?','Someone persistently claims: “That never happened, you are imagining it.” You remember differently. What do you do?'],o:[
+['Leírom a dátummal, és ellenőrzöm üzenettel vagy egy megbízható harmadik személlyel.','I write it down with the date and check it against messages or a trusted third person.',2,['Dokumentálás és külső ellenőrzés védi az emlékezetet. Egy esetből nem diagnosztizálunk.','Documentation and outside checking protect memory. One episode is not a diagnosis.']],
+['Elhiszem, hogy tévedtem, és nem említem többé.','I accept that I was wrong and never mention it again.',0,['A tartós tagadás aláásta a bizalmat a saját emlékedben.','Persistent denial erodes trust in your own memory.']],
+['Azonnal kijelentem, hogy az illető manipulátor.','I declare right away that the person is a manipulator.',0,['Egy helyzetből nem következtetünk személyiségre. A mintázat ismétlődése számít.','One situation does not establish a trait. A repeated pattern is what matters.']]]},
+{q:['Szólsz egy kollégának egy hibáról. Ő ellentámad: „Te is mindig hibázol, és te vagy a bajkeverő.” Mi a következő lépés?','You point out a mistake to a colleague. He counterattacks: “You always make mistakes, and you are the troublemaker.” What is your next step?'],o:[
+['Nyugodtan visszatérek az eredeti kérdéshez, és írásban rögzítem.','I calmly return to the original issue and put it in writing.',2,['A DARVO-szerű minta a témát vádlóról vádlottra fordítja. Térj vissza a tényekhez.','A DARVO-like pattern turns the topic from accused to accuser. Return to the facts.']],
+['Védekezni kezdek a vádakkal szemben.','I start defending myself against the accusations.',0,['Így a téma elcsúszik az eredeti hibáról.','The topic drifts away from the original mistake.']],
+['Visszavágok egy ellenvádval.','I hit back with a counter-accusation.',0,['Az eszkaláció nem tisztázza a problémát.','Escalation does not clarify the problem.']]]},
+{q:['Egy új ismerős az első hetekben elárasztja a figyelmével, és már a harmadik héten közös jövőt emleget. Mit teszel?','A new acquaintance showers you with attention in the first weeks and talks about a shared future by week three. What do you do?'],o:[
+['Élvezem, de a tempót a saját ritmusomhoz igazítom, és figyelem, hogyan reagál a határaimra.','I enjoy it but set the pace to my own rhythm and watch how they react to my boundaries.',2,['A gyors közeledés önmagában nem bizonyíték, de a határokra adott reakció sokat mutat.','Fast closeness is not proof, but the reaction to boundaries shows a lot.']],
+['Azonnal elköteleződöm, mert ritka az ilyen figyelem.','I commit right away because such attention is rare.',0,['A tempó diktálása nélküled hozott döntés.','A decision made without you setting the pace.']],
+['Megszakítom a kapcsolatot, mert ez biztosan manipuláció.','I end contact because this is surely manipulation.',0,['Egy jel nem bizonyíték: a minta és a határokra adott reakció számít.','One sign is not proof: the pattern and the reaction to boundaries matter.']]]},
+{q:['Egy bolti eladó: „Már csak kettő maradt, és az akció tíz perc múlva véget ér.” Mit teszel?','A shop assistant says: “Only two left and the offer ends in ten minutes.” What do you do?'],o:[
+['Kilépek, megnézem az árat és az igényt máshol, és csak utána döntök.','I step out, check the price and my need elsewhere, and decide afterwards.',2,['Szűkösség és időkorlát: a szünet visszaadja az irányítást.','Scarcity and a deadline: a pause gives control back.']],
+['Megveszem, nehogy lemaradjak.','I buy it so as not to miss out.',0,['A lemaradástól való félelem a döntést a szűkösségre építi.','Fear of missing out ties the decision to scarcity.']],
+['Alkudni kezdek a hiány hirdetett okán.','I start haggling over the claimed shortage.',0,['A hiány állítása ellenőrizetlen marad.','The claim of shortage remains unchecked.']]]},
+{q:['Valaki először egy apró szívességet kér, majd egy jóval nagyobbat, és azt mondja: „Az előzőt is megcsináltad.” Mit teszel?','Someone first asks a small favour, then a much larger one, saying: “You did the last one too.” What do you do?'],o:[
+['A nagyobb kérést külön, a saját indokai alapján mérlegelem.','I weigh the larger request separately on its own merits.',2,['A következetesség nyomása az előző döntésre hivatkozik. Az új kérésnek önállóan kell megállnia.','Consistency pressure invokes the earlier decision. The new request has to stand on its own.']],
+['Teljesítem, hogy következetes maradjak.','I comply to stay consistent.',0,['A korábbi szívesség nem kötelez a nagyobbra.','The earlier favour does not oblige you to the larger one.']],
+['Megsértődöm, és elutasítom magyarázat nélkül.','I take offence and refuse without explanation.',0,['A nyugodt, indokolt nem jobb a sértődésnél.','A calm, reasoned no is better than taking offence.']]]}]
+function dfView(){let h='<p>'+t('Kitalált helyzetek. A cél a minták felismerése és a védekezés, nem mások manipulálása. Egyetlen helyzetből nem diagnosztizálunk senkit: a mintázat ismétlődése és a határokra adott reakció számít.','Fictional situations. The aim is recognising patterns and defending yourself, not manipulating others. One situation never diagnoses anyone: repetition of a pattern and the reaction to boundaries matter.')+'</p>'
+ if(dfStep>=DF.length){let msg=dfScore>=10?t('Kiváló: független ellenőrzés, dokumentálás, tempó és határ.','Excellent: independent checking, documentation, pace and boundaries.'):dfScore>=6?t('Jó, de volt sürgetésre vagy vádra adott reflexszerű válasz.','Good, but there were reflex responses to urgency or accusation.'):t('Több lépés a támadónak kedvezett. Nézd át a Manipuláció elleni védekezés kurzust.','Several steps favoured the manipulator. Review the Manipulation defence course.')
+  return h+'<article><h3>'+dfScore+' / '+DF.length*2+'</h3><p><b>'+msg+'</b></p>'+dfLog.map((l,i)=>'<p><small>'+(i+1)+'. '+l+'</small></p>').join('')+btn(t('Újra','Again'),'dfStep=0;dfScore=0;dfLog=[];go(23)')+btn(t('Befolyásolási elvek','Influence principles'),"openLesson('def-influence')")+btn(t('DARVO-lecke','DARVO lesson'),"openLesson('def-darvo')")+'</article>'}
+ let st=DF[dfStep];return h+'<article><small>'+(dfStep+1)+' / '+DF.length+'</small><h3>'+t(st.q[0],st.q[1])+'</h3>'+st.o.map((o,i)=>btn(t(o[0],o[1]),'dfPick('+i+')','wide')).join('')+'</article>'}
+function dfPick(i){let o=DF[dfStep].o[i];dfScore+=o[2];dfLog.push((o[2]?'✓ ':'✗ ')+t(o[3][0],o[3][1]));dfStep++;go(23)}
 ;go(0);if(location.protocol!=="file:"&&navigator.serviceWorker)navigator.serviceWorker.register("./sw.js").catch(()=>{});</script></html>
