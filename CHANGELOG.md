@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Állításellenőrzés: a maradék 22 A/B lecke
+
+Az eredeti abstracttal vagy a lecke saját forráslistájával igazolt javítások mindkét nyelven. Szintváltás B→C: fct-tournament, cb-familiarity, cb-frame, cb-firstprice, cb-leading, cb-quiet (egyetlen forrás vagy egyetlen kutatócsoport, független replikáció nélkül). Kulcsok változatlanok, sw: mentis-core-30.
+
 ## Állításellenőrzés: 40 lecke második és harmadik kör
 
 Crossref-abstract alapján javított állítások és szintek mindkét nyelven. Szintváltás: psy-memory, per-barnum, sat-probability, neg-anchor, psy-attention A→B; sat-indicators, neg-perspective, def-social-eng B→C. Új forrás: Lu, Yuan és McLeod (2012) a grp-hidden, Frazier és mtsai (2017) a grp-safety leckében. Kulcsok változatlanok, sw: mentis-core-29.
