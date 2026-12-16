@@ -17,6 +17,18 @@ Javítva: lrn-interleaving ("többség" kivéve), drk-viral (33,0% nevezője: 10
 Kör 4 javítva: fct-tournament (B→C), drk-triad ("közös mag" Furnham-állítás kivéve, Muris-abstract szerint), drk-silent (nem meta-analízis), lrn-techniques (Dunlosky: a besorolás indoka "nem javítja következetesen", nem "tartós előny"), lrn-spacing (optimum a megőrzési idővel nő), dis-spread (újszerűség mint lehetséges magyarázat), cb-gaze (d ≈ 0,40), cb-familiarity (B→C), cb-frame (valós pénzbeli feladat is volt; B→C), cb-firstprice (B→C), cb-leading (B→C), cb-quiet (B→C), cb-firstvoice (Cialdini–Goldstein három cél), cb-face, sal-adaptive (moderátorok forrásonként).
 Egyezik, nincs változtatás: per-mbti, cb-sayno, osint-inoculation (számok), dec-heuristics, dec-intuition, emo-faces (mítosz: lásd lent), grp-safety állításai.
 
+## Kör 5 eredménye (PubMed-/Crossref-abstract alapján, NCBI E-utilities)
+Javítva mindkét nyelven, ahol az elsődleges abstract eltért a lecke szövegétől vagy nem támasztotta alá:
+- sal-socialproof: Bohner–Schlüter szerint a leíró norma nem volt hatékonyabb a hagyományos üzenetnél (a 44,1% vs 35,1% az eredeti Goldstein-kísérlet adata); ev, lim, myths, quiz, fig javítva, B→C
+- per-situation: a "számos változatban megismétlődött" kivéve, B→C; def-influence: a hat elv nem az áttekintés szava, szint B→C
+- dec-prospect (A marad): Ruggeri et al. (2020) replikáció és Brown et al. (2024) metaelemzés forrásként felvéve; dec-defaults (B marad): Abadie & Gay (2006) felvéve
+- res-ioannidis, com-disclosure, res-phacking, mot-rewards, com-questions, cb-objection, cb-sensitive, res-replication, cb-gaze, cb-face, cb-firstvoice, drk-silent, lrn-spacing, osint-lateral, neg-perspective, int-cognitive, sat-dissent (Nemeth): állítások az abstracthoz igazítva
+- gyengítve, mert forrás nélküli volt: osint-verify (hatlépéses szerkezet), sat-cycle, cb-ach (lim), osint-reliability ("összemosódik"), prs-correction, per-bigfive (myths)
+- Egyezett, nincs csere: res-camerer
+
+Továbbra is nyitott (csak keresőösszefoglaló vagy nincs elérhető elsődleges abstract; ezeket nem módosítottam):
+- def-darvo (Harsey–Freyd: két kísérlet, "vádlott hitelesebb"), sat-kac, def-coercive, prf-bsu, cb-planb, cb-mirror, mot-burnout (WHO/ICD-11, hat terület), mot-goals, mot-efficacy, cb-feedback, prs-misinfo (Wood–Porter), sal-scarcity, sat-premortem, sat-dissent (Schwenk), neg-integrative (Thompson, Kong), emo-decision, prs-dual, grp-conformity, sal-adaptive (Verbeke), per-bigfive ("időskorig nő": plateau 50–70 évnél)
+
 ## Még ellenőrizendő (nyitott pontok)
 Az eredeti abstract nem volt elérhető (Crossrefben nincs, PubMed cikkoldal botellenőrzés, kiadói hostok tiltottak); kézi ellenőrzés kell:
 - res-ioannidis: teljes szöveg

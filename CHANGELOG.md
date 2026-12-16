@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Állításellenőrzés: PubMed-abstract alapú javítások (mentis-core-31)
+
+A PubMed- és Crossref-abstract alapján javított állítások mindkét nyelven. Szintváltás B→C: sal-socialproof (Bohner–Schlüter szerint a leíró norma előnye nem replikálódott), per-situation, def-influence. Új források: Ruggeri et al. (2020) és Brown et al. (2024) a dec-prospect, Abadie & Gay (2006) a dec-defaults leckében. Forrás nélküli mondatok gyengítve vagy kivéve: osint-verify, sat-cycle, cb-ach, osint-reliability, prs-correction.
+
 ## Állításellenőrzés: a maradék 22 A/B lecke
 
 Az eredeti abstracttal vagy a lecke saját forráslistájával igazolt javítások mindkét nyelven. Szintváltás B→C: fct-tournament, cb-familiarity, cb-frame, cb-firstprice, cb-leading, cb-quiet (egyetlen forrás vagy egyetlen kutatócsoport, független replikáció nélkül). Kulcsok változatlanok, sw: mentis-core-30.
