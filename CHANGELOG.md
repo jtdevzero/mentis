@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Állításellenőrzés: sat-premortem, sal-scarcity
+
+A premortem lecke bizonyíték-szövege igazodik Mitchell–Russo–Pennington (1989) absztraktjához: az első kísérletben az időperspektíva alig hatott, a kimenetel bizonytalansága alakította a magyarázatokat, ezért a premortem közvetlen kísérleti alátámasztása gyenge (szint marad C). A hiány-lecke Lynn (1991) metaanalíziséről szól, és a kereskedelmicikk-elméletet (Brock, 1968) idézi a forrásban nem szereplő veszteségkerülő magyarázat helyett. Kulcsok változatlanok, sw: mentis-core-28.
+
 ## Esetelemzések
 
 Minden korábbi témához részletes elemzés, hat új lecke, tizenkét új párbeszéd, ékezetfüggetlen keresés a részletes szövegben is. A mentés az eredeti kulcsokat használja. A szint a teljes tananyag arányát jelzi, a megszerzett XP megmarad.
