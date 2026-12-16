@@ -12,13 +12,30 @@
 ## Ellenőrizve (nincs teendő)
 sat-ach (javítva), sal-trust, lrn-mindset, grp-obedience, fct-intel (a "55%" fiktív példa), def/prf (Dutton–Painter stb.), dis-lazy, dis-prevalence, dis-prebunk, sal-needs, sal-qualify, sal-insight, emo-mood (C→D, javítva), sal-choice (Scheibehenne 2010: 63 feltétel, 50 kísérlet, N=5036), prs-sleeper (Kumkale–Albarracín 2004), int-evidence (Bond–DePaulo 54%), psy-stress (Jamieson 2010, "egy labor"), sat-premortem (javítva: Mitchell–Russo–Pennington 1989 absztrakt szerint az időperspektíva az 1. kísérletben alig hatott; a "kísérlet támasztja alá" mondat gyengítve, C marad), per-mbti (McCrae–Costa 1989 abstract egyezik: nincs támogatás a dichotóm típusokra, a négy MBTI-skála az öt faktorból négyet mér; a konkrét megfeleltetés és a "skála közepén átbillen" nem szerepel az abstractban; D marad), def-coercive (részben: Sweet 2019 abstract egyezik), sal-scarcity (részben: Lynn 1991 absztrakt egyezik, a veszteségkerülő magyarázat nem szerepelt a forrásban, kicserélve a Brock-féle commodity theory leírására).
 
-## Még ellenőrizendő
-- res-ioannidis (a kulcs létezik; a Crossref és a PubMed nem ad abstractot, a PubMed cikkoldal botellenőrzésen akad el: a szöveg nem ellenőrzött, kézi ellenőrzés kell)
-- sal-scarcity: a Worchel (1975) állítás ("kevés süti kedvezőbb értékelése") még nem ellenőrzött, mert a JPSP abstract nem volt elérhető
-- sat-premortem: a Veinott–Klein–Wiggins konferenciaanyag állítása még nem ellenőrzött
-- osint-verify (a Berkeley-protokoll és a Verification Handbook hatoslépéses leírása nem ellenőrzött: az ohchr.org és a verificationhandbook.com nem elérhető ebből a környezetből)
-- def-coercive: a Dutton–Goodman (2005) folyamat-leírás nem ellenőrzött, mert a Crossrefben nincs abstract
-- cb-planb, cb-sayno, cb-sensitive (Gottman–Levenson), mot-burnout, lrn-interleaving, prf-* leckék
+## Kör 2–3 eredménye (Crossref-abstract alapján javítva, ahol elsődleges abstract volt)
+Javítva: lrn-interleaving ("többség" kivéve), drk-viral (33,0% nevezője: 106/319; "bizonytalan kötődés" kivéve, mert a két másodlagos összefoglaló ellentmond), prf-accuracy (Snook 2007: két meta-analízis, "észlelések" → kognitív folyamatok, "megalapozott technika" idézet cserélve Snook 2008-ra, Kocsis-hivatkozás kivéve), fct-overconfidence (példa: nehéz feladatnál alulhelyezés), fct-average (3 kísérlet + 1 az okokról, MAD-pontosítás nincs még a figben), psy-habit (18–254 nap, egyetlen kihagyott alkalom), per-barnum (Dickson–Kelly: relevancia és kedvezőség; A→B), psy-memory (A→B), sat-probability (1500+ előrejelzés, Dhami–Mandel; A→B), sat-indicators (Mellers: training/teaming/tracking; B→C), neg-anchor (A→B, e-mail/megszűnés állítás kivéve), neg-perspective (empátia: nem "engedmény"; B→C), neg-batna (Brett 1996 pontos hivatkozás), def-social-eng (Workman terepvizsgálat; B→C), psy-attention (A→B), int-peace és int-rapport (Meissner: lab vs terep, előzetes), emo-regulation, prs-misinfo (backfire), grp-conformity (US-trend), grp-hidden (+Lu et al. 2012), grp-safety (+Frazier et al. 2017), com-listening.
+Egyezik, nincs változtatás: per-mbti, cb-sayno, osint-inoculation (számok), dec-heuristics, dec-intuition, emo-faces (mítosz: lásd lent), grp-safety állításai.
+
+## Még ellenőrizendő (nyitott pontok)
+Az eredeti abstract nem volt elérhető (Crossrefben nincs, PubMed cikkoldal botellenőrzés, kiadói hostok tiltottak); kézi ellenőrzés kell:
+- res-ioannidis: teljes szöveg
+- osint-verify, sat-cycle, sat-kac, cb-ach: Berkeley-protokoll, Verification Handbook, ICD 203 (45–55% és 55–80% sáv), CIA Primer, Kent 1964; a sat-cycle "kontrollált vizsgálat nem mérte" és "felesleges információ gyűjtéséről szóló vizsgálatok" forrás nélküli; a cb-ach hatékonysági állítása forrás nélküli
+- osint-reliability: A–F/1–6 skálák, "összemosódik" mondat; Irwin–Mandel csak keresőösszefoglaló
+- def-darvo: Harsey–Freyd teljes szöveg ("vádlott hitelesebb", "egyetlen vizsgálat": valójában két kísérlet; D vagy C szint)
+- def-coercive: Dutton–Goodman folyamat-leírás ("vágyott dolog megvonása"; másodlagos forrás szerint követelés + hiteles fenyegetés)
+- prf-bsu: "szexualizált" fantáziavilág (összefoglaló szerint "erőszakos, szadisztikus"), ojp.gov források
+- mot-burnout: három dimenzió, hat terület, WHO/ICD-11 állítás: az abstract egyiket sem igazolja
+- cb-planb (Pinkley 1994 módszer), cb-mirror ("nem elégedettség, nem megértve érzés" tagadó állítás a legkockázatosabb), cb-objection ("vezető kérdés ellenkező hatású"), cb-sensitive (Gottman–Levenson, PubMed 1403613)
+- sal-socialproof: Bohner–Schlüter teljes szöveg (PMC4118982): "két szálloda", 44,1% vs 35,1%, "mindkét üzenet jobb az alapállapotnál"
+- dec-prospect: A szinthez metaelemzés vagy replikációs forrás kell (különben B)
+- dec-defaults: donációs regresszió (Johnson–Goldstein) a "nem tényleges adományok" mondathoz
+- sat-dissent: Schwenk metaelemzés pontos eredménye (DA vs DI), Nemeth "érvei kevésbé hatottak" mondat
+- osint-lateral: Wineburg 2022 "cluster-randomizált", Brodsky "mérsékelt nyereség"
+- neg-integrative: Thompson (1990) mondat, neg-perspective: Galinsky–Mussweiler horgony-állítás (kivéve a szövegből)
+- def-influence: Cialdini–Goldstein hat elve nem az abstractból való, az elvenkénti "Alátámasztott" jelölés forrás nélküli (B vagy C)
+- int-cognitive: "terepvizsgálatokra is kiterjed"; psy-habit, per-bigfive ("fiatal felnőttkor"), per-situation (replikáció állítás, B vagy C), emo-decision (integral/incidental, fear/anger), prs-dual (motiváció/képesség állítás teljes szövegből), prs-correction (cáfolat vs figyelmeztetés), grp-conformity (hu "nagy minta" egyenetlenség), com-questions, com-disclosure (kultúra), com-feedback (feladat vs én irányú figyelem), prs-misinfo (második forrás Wood–Porter)
+- A következő 22 A/B lecke még nem ellenőrzött: fct-tournament, drk-triad, drk-silent, lrn-techniques, lrn-spacing, res-replication, res-phacking, res-camerer, mot-rewards, mot-goals, mot-efficacy, dis-spread, cb-gaze, cb-familiarity, cb-frame, cb-firstvoice, cb-face, cb-feedback, cb-quiet, cb-firstprice, cb-leading, sal-adaptive
+- A sal-scarcity (Worchel 1975 süti-állítás) és a sat-premortem (Veinott–Klein–Wiggins) korábbi nyitott pontjai maradnak
 
 ## Mérés még hiányzik
 - A 23–26. oldal CLS/LCP-je, asztali és TV-nézete

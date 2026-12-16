@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Állításellenőrzés: 40 lecke második és harmadik kör
+
+Crossref-abstract alapján javított állítások és szintek mindkét nyelven. Szintváltás: psy-memory, per-barnum, sat-probability, neg-anchor, psy-attention A→B; sat-indicators, neg-perspective, def-social-eng B→C. Új forrás: Lu, Yuan és McLeod (2012) a grp-hidden, Frazier és mtsai (2017) a grp-safety leckében. Kulcsok változatlanok, sw: mentis-core-29.
+
 ## Állításellenőrzés: sat-premortem, sal-scarcity
 
 A premortem lecke bizonyíték-szövege igazodik Mitchell–Russo–Pennington (1989) absztraktjához: az első kísérletben az időperspektíva alig hatott, a kimenetel bizonytalansága alakította a magyarázatokat, ezért a premortem közvetlen kísérleti alátámasztása gyenge (szint marad C). A hiány-lecke Lynn (1991) metaanalíziséről szól, és a kereskedelmicikk-elméletet (Brock, 1968) idézi a forrásban nem szereplő veszteségkerülő magyarázat helyett. Kulcsok változatlanok, sw: mentis-core-28.
