@@ -51,6 +51,7 @@ Az eredeti abstract nem volt elérhető (Crossrefben nincs, PubMed cikkoldal bot
 - A sal-scarcity (Worchel 1975 süti-állítás) és a sat-premortem (Veinott–Klein–Wiggins) korábbi nyitott pontjai maradnak
 
 ## Mérés még hiányzik
-- A 23–26. oldal CLS/LCP-je, asztali és TV-nézete
-- A Lab oldal (10) 1 kicsi érintési célpontja
+- Mérve (Chromium, 375×812 mobil, 1280×800 asztal, 1920×1080 TV, 23 oldal): kontrasztból 0 hiba, 0 vízszintes túlcsordulás, 0 darab 12 px alatti betű. CLS mobilon 0,066, asztalon és TV-n 0. LCP 2,7–2,8 s (helyi szerver, tömörítés nélkül; ennek oka még nem vizsgált)
+- Érintési célpont: a 24 px alatti elemek (mobil 39, asztal és TV 211, főleg az 5. oldal és a forráslinkek) CSS-sel 44 px magasra hozva, utána 0. A 44 px alatti elemek száma mobilon 23, asztalon és TV-n 115 (a WCAG 2.5.8 szerinti 24 px-es minimumot teljesítik; a 44 px csak ajánlás)
+- Hiányzik: Safari és Firefox, valódi TV-böngésző, képernyőolvasós vizsgálat, teljes WCAG 2.1 AA audit
 - Szakértői átnézés a C/D leckékre
