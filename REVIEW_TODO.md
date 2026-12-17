@@ -55,3 +55,7 @@ Az eredeti abstract nem volt elérhető (Crossrefben nincs, PubMed cikkoldal bot
 - Érintési célpont: a 24 px alatti elemek (mobil 39, asztal és TV 211, főleg az 5. oldal és a forráslinkek) CSS-sel 44 px magasra hozva, utána 0. A 44 px alatti elemek száma mobilon 23, asztalon és TV-n 115 (a WCAG 2.5.8 szerinti 24 px-es minimumot teljesítik; a 44 px csak ajánlás)
 - Hiányzik: Safari és Firefox, valódi TV-böngésző, képernyőolvasós vizsgálat, teljes WCAG 2.1 AA audit
 - Szakértői átnézés a C/D leckékre
+
+## Visszavonás-vizsgálat (mért)
+
+Mind a 274 repo-DOI Crossref-ellenőrzése: 0 visszavonás, 0 kivonás, 0 expression of concern; hat helyesbítés (normális). Ariely és Wertenbroch (2002, 10.1111/1467-9280.00441) VISSZAVONT: a repóban nem szerepel, nem szabad felhasználni. A tools/check-links.cjs ezt innentől automatikusan jelzi.

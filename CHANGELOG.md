@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Új modul: Önszabályozás és önismeret (mentis-core-35)
+
+Háromleckés modul (selfreg, 104 lecke): énkimerülés (E szint, két előre regisztrált nagy ismétlés alapján), pillecukor-teszt (C, Watts és mtsai. kontrollált ismétlése), Dunning–Kruger (C; a két kritika csak a cikkcím alapján szerepel, az abstract nem ellenőrzött, ezt a lecke kimondja). A modul a Pszichológiai alapok készségterületbe került. A link-ellenőrző mostantól jelzi a visszavont, kivont és aggodalmat jelző (expression of concern) DOI-kat.
+
 ## Három új forgatókönyv (mentis-core-34)
 
 A csendes tag (rejtett profil és pszichológiai biztonság), a magabiztos határidő (overconfidence, független becslések átlaga, premortem), az első beszélgetés a tanúval (kognitív interjú, vezető kérdés). Mindhárom meglévő, forrásolt leckéhez kötődik, a gráfot a validátor ellenőrzi.
