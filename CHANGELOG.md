@@ -3,6 +3,12 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Forgatókönyv-motor és mentés-javítás (mentis-core-33)
+
+Új közös motor (engine.js, scenarios.js, 27. oldal): elágazó állapotgép változókkal, feltételes következményekkel, utólagos értékeléssel (az utad, jobb lépés, tanulság) és adaptív nehézséggel (Vezetett, Önálló, Éles). Három kitalált forgatókönyv: sürgős utalás, az első szám az asztalon, lángol az üzem. A nehézség és a legjobb találati arány a mentésben van (tools.sc), a validátor ellenőrzi a gráfot és a mentést.
+
+Hiba javítva: ha a mentésben nem üres tools.tpl volt (a Sablonok oldal használata után), a betöltéskor a valid() a még nem inicializált const TPL-re hivatkozott, a hibát a try elnyelte, és a jegyzetek, haladás elvesztek. A betöltés mostantól a loadState()-ben fut az összes szkript után, regressziós teszttel.
+
 ## Hozzáférhetőség: forráslinkek érintési célpontja (mentis-core-32)
 
 A forráslisták linkjei 20 px magasak voltak (mobilon 39, asztalon és TV-n 211 elem 24 px alatt). CSS-sel 44 px magasra hoztam őket, a szövegközi linkek változatlanok. Mérés után 0 elem van 24 px alatt.

@@ -38,7 +38,8 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 
 ## 7.0 Simulation Engine 🟡
 ✅ Torzítás-szimulátor 3 szinttel (felismerés, ellenlépés, bizonyíték-kalibráció). ✅ 8 labor, 24 párbeszéd.
-⬜ A 15 laborból a többi. ⬜ Közös forgatókönyv-motor (állapotgép, következmények, utólagos értékelés). ⬜ Adaptív nehézség.
+✅ Közös forgatókönyv-motor (engine.js + scenarios.js): elágazó állapotgép, változók, feltételes következmények, utólagos értékelés, adaptív nehézség (3 szint, mentve: tools.sc), 3 forgatókönyv (sürgős utalás, első ajánlat, terjedő videó), a gráfot a validate-content.cjs ellenőrzi.
+⬜ A 15 laborból a többi (új forgatókönyvek az adatfájlba írhatók, a motor nem változik).
 
 ## 8.0 Visual Intelligence 🟡
 ✅ Lépésábrák, interaktív grafikonok, bizonyítékszint-sáv. ✅ Leckeábra-motor 7 típussal (ciklus, ellenőrzőlista, ACH-mátrix, összevetés, idővonal, valószínűségi skála, frissítési görbe), leckénként tartalmi adatokból.
@@ -57,7 +58,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 | Oktatási modul | 30 | 22 (az előző 17 + Döntéspszichológia + Érzelem + Meggyőzés + Csoportok + Kommunikáció) |
 | Teljes értékű lecke | 400 | 76 (21 régi + 55 teljes, 20 elemes) |
 | Kognitív torzítás | 100 | 100 ✅ |
-| Szimulátor | 15 | 9 (8 labor + torzítás-szimulátor) + 7 leckeszimuláció |
+| Szimulátor | 15 | 12 (8 labor + torzítás-szimulátor + 3 forgatókönyv) + 7 leckeszimuláció |
 | Tudásellenőrző kérdés | 2000 | 21 vizsga + 100 önellenőrzés + 21 kurzuskvíz + 21 eset |
 | Ismétlőkártya | 1000 | 21 + 100 + 14 |
 

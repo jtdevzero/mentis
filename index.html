@@ -1331,10 +1331,11 @@ function validBookmark(a){return a===undefined||(Array.isArray(a)&&a.length===2&
 ;
 const original='<!doctype html>'+document.documentElement.outerHTML;
 function offline(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([original],{type:'text/html;charset=utf-8'}));a.download='MENTIS.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-const NAV_GROUPS=[[['Tanulás','Learn'],[17,25,26,20,21,1,14,13]],[['Gyakorlás','Practice'],[9,16,22,23,24,18,19,10,11,2,12,8,3]],[['Tudástár','Library'],[15,5]],[['Napló','Journal'],[4,6]]],NAV_ORDER=[0,1,17,14,8,9,10,11,12,13,15,16,2,3,4,5,6],$=q=>document.querySelector(q),M=$('main'),day=86400000,empty=()=>({version:1,notes:{},done:{},due:{},en:false,light:true,still:false})
+const NAV_GROUPS=[[['Tanulás','Learn'],[17,25,26,20,21,1,14,13]],[['Gyakorlás','Practice'],[9,16,22,23,24,27,18,19,10,11,2,12,8,3]],[['Tudástár','Library'],[15,5]],[['Napló','Journal'],[4,6]]],NAV_ORDER=[0,1,17,14,8,9,10,11,12,13,15,16,2,3,4,5,6],$=q=>document.querySelector(q),M=$('main'),day=86400000,empty=()=>({version:1,notes:{},done:{},due:{},en:false,light:true,still:false})
 function valid(x){return x?.version===1&&validBookmark(x.bookmark)&&(!x.theme||['Intelligence','Classified','Neural','Academy','Jewel'].includes(x.theme))&&validTools(x.tools)&&['en','light','still'].every(k=>typeof x[k]=='boolean')&&['notes','done','due'].every(k=>x[k]?.constructor===Object&&Object.entries(x[k]).every(([i,v])=>/^(0|[1-9][0-9]*)$/.test(i)&&Number(i)<data.length/2&&(k=='notes'?typeof v=='string'&&v.length<=8000:Number.isSafeInteger(v)&&v>0&&v<8640000000000000)))}
 let s=empty(),page=0,id=0,L,step=0,choice=-1,flip=false
-try{let x=JSON.parse(localStorage.mentis1);if(valid(x))s=x}catch{}
+/* A mentés betöltése az összes szkript után fut (build.cjs), mert a valid() későbbi const-okra (TPL) hivatkozik */
+function loadState(){try{let x=JSON.parse(localStorage.mentis1);if(valid(x))s=x}catch{}}
 const t=(a,b)=>s.en?b:a,save=()=>{try{localStorage.mentis1=JSON.stringify(s)}catch{$('output').textContent=t('Mentés sikertelen, exportálj!','Storage unavailable, export now!')}}
 function btn(label,fn,c=''){return '<button class="'+c+'" onclick="'+fn+'">'+label+'</button>'}
 function start(i,n=0){id=i;step=n;choice=-1;flip=Math.random()<.5;go(7)}
@@ -1345,7 +1346,7 @@ function go(p){page=p;save();document.documentElement.dataset.theme=s.theme||'Je
 let keys=Object.keys(s.done),k=keys.length,next=L.findIndex((_,i)=>!s.done[i]),daily=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/day)%L.length;if(next<0)next=daily
 $('#xp').textContent=k*50+kbXP()+acXP()+' XP'
 let nav=t(['Kezdőlap','Akadémia','Esetek','Kártyák','Napló','Források','Beállítások'],['Home','Academy','Cases','Cards','Journal','Sources','Settings'])
-nav.push('',...t(['Emberismeret','Szimulátor','Labor','Élethelyzetek','Vizsga','Tudástérkép','Mélyolvasás'],['People','Simulator','Lab','Life coach','Exam','Map','Deep reading']),...t(['Torzítás-atlasz','Torzítás-szimulátor','Kurzusok','Kalibráció','Sablonok','Keresés','Gyorskártyák','Profilozó-labor','Védekező labor','Forrásértékelő','Képességfa','Napi kihívás'],['Bias atlas','Bias simulator','Courses','Calibration','Templates','Search','Quick cards','Profiling lab','Defence lab','Source evaluator','Skill tree','Daily challenge']));$('nav').innerHTML=btn(nav[0],'go(0)',p===0?'on':'')+NAV_GROUPS.map(([n,ps],gi)=>'<div class="grp'+(ps.includes(p)||(gi===0&&p===7)?' on':'')+'"><button class=gh onclick="go('+ps[0]+')">'+t(n[0],n[1])+'</button><div class=sub>'+ps.map(i=>btn(nav[i],i===14?'openBook(-1)':'go('+i+')',p===i?'on':'')).join('')+'</div></div>').join('')
+nav.push('',...t(['Emberismeret','Szimulátor','Labor','Élethelyzetek','Vizsga','Tudástérkép','Mélyolvasás'],['People','Simulator','Lab','Life coach','Exam','Map','Deep reading']),...t(['Torzítás-atlasz','Torzítás-szimulátor','Kurzusok','Kalibráció','Sablonok','Keresés','Gyorskártyák','Profilozó-labor','Védekező labor','Forrásértékelő','Képességfa','Napi kihívás','Forgatókönyvek'],['Bias atlas','Bias simulator','Courses','Calibration','Templates','Search','Quick cards','Profiling lab','Defence lab','Source evaluator','Skill tree','Daily challenge','Scenarios']));$('nav').innerHTML=btn(nav[0],'go(0)',p===0?'on':'')+NAV_GROUPS.map(([n,ps],gi)=>'<div class="grp'+(ps.includes(p)||(gi===0&&p===7)?' on':'')+'"><button class=gh onclick="go('+ps[0]+')">'+t(n[0],n[1])+'</button><div class=sub>'+ps.map(i=>btn(nav[i],i===14?'openBook(-1)':'go('+i+')',p===i?'on':'')).join('')+'</div></div>').join('')
 let h=p>0&&p!==7?'<h2>'+nav[p]+'</h2>':''
 if(!p)h=homeView()
 if(p===1||p===2)h+='<input type=search aria-label="Search" placeholder="'+t('Keresés a tananyagban…','Search course…')+'" oninput="document.getElementById(\'results\').innerHTML=cards(this.value,'+(p-1)+')"><div id=results>'+cards('',p-1)+'</div>'
@@ -1389,6 +1390,7 @@ if(p===23)return dfView()
 if(p===24)return srView()
 if(p===25)return skView()
 if(p===26)return dcView()
+if(p===27)return scnView()
 if(p===10)return lab()
 if(p===12)return quiz()
 if(p===13)return mapView()
@@ -4442,11 +4444,12 @@ const CAL=[
 ['A tengeri csillag halfaj.','The starfish is a species of fish.',0],
 ['A növények fotoszintézis közben oxigént termelnek.','Plants produce oxygen during photosynthesis.',1],
 ['A Szahara a világ legnagyobb hideg sivataga.','The Sahara is the largest cold desert in the world.',0]];
-function tools(){if(!s.tools||s.tools.constructor!==Object)s.tools={};let o=s.tools;if(!Array.isArray(o.cal))o.cal=[];if(!o.ach||o.ach.constructor!==Object)o.ach={h:['','',''],e:[],m:{}};if(!o.tpl||o.tpl.constructor!==Object)o.tpl={};return o}
+function tools(){if(!s.tools||s.tools.constructor!==Object)s.tools={};let o=s.tools;if(!Array.isArray(o.cal))o.cal=[];if(!o.ach||o.ach.constructor!==Object)o.ach={h:['','',''],e:[],m:{}};if(!o.tpl||o.tpl.constructor!==Object)o.tpl={};if(!o.sc||o.sc.constructor!==Object)o.sc={};return o}
 function validTools(x){if(x===undefined)return true;if(!x||x.constructor!==Object)return false
  if(x.cal!==undefined&&!(Array.isArray(x.cal)&&x.cal.length<=1000&&x.cal.every(r=>Array.isArray(r)&&r.length===3&&[50,60,70,80,90,100].includes(r[0])&&(r[1]===0||r[1]===1)&&Number.isSafeInteger(r[2]))))return false
  if(x.ach!==undefined){let a=x.ach;if(!a||a.constructor!==Object||!Array.isArray(a.h)||a.h.length>5||!a.h.every(v=>typeof v=='string'&&v.length<=200)||!Array.isArray(a.e)||a.e.length>10||!a.e.every(v=>typeof v=='string'&&v.length<=300)||!a.m||a.m.constructor!==Object||!Object.entries(a.m).every(([k,v])=>/^[0-9]-[0-9]$/.test(k)&&['C','I','N'].includes(v)))return false}
  if(x.tpl!==undefined){if(!x.tpl||x.tpl.constructor!==Object)return false;if(!Object.entries(x.tpl).every(([k,v])=>TPL.some(p=>p.k===k)&&Array.isArray(v)&&v.length<=8&&v.every(z=>typeof z=='string'&&z.length<=4000)))return false}
+ if(x.sc!==undefined){if(!x.sc||x.sc.constructor!==Object)return false;if(!Object.entries(x.sc).every(([k,v])=>SCN.some(d=>d.k===k)&&Array.isArray(v)&&v.length===3&&[1,2,3].includes(v[0])&&Number.isSafeInteger(v[1])&&v[1]>=0&&v[1]<=100&&Number.isSafeInteger(v[2])&&v[2]>=0&&v[2]<=9999))return false}
  if(x.sm!==undefined){if(!x.sm||x.sm.constructor!==Object)return false;if(!Object.entries(x.sm).every(([k,v])=>/^(0|[1-9][0-9]{0,2})$/.test(k)&&Array.isArray(v)&&v.length===2&&Number.isSafeInteger(v[0])&&v[0]>=1&&v[0]<=3650&&typeof v[1]=='number'&&v[1]>=1.3&&v[1]<=3))return false}
  if(x.dc!==undefined){if(!x.dc||x.dc.constructor!==Object)return false;let e=Object.entries(x.dc);if(e.length>800||!e.every(([k,v])=>/^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/.test(k)&&(v===0||v===1)))return false}
  return true}
@@ -4631,4 +4634,150 @@ function dcChart(){let st=acState(),m=tools().dc||{},days=[...Array(30)].map((_,
  return '<svg viewBox="0 0 '+W+' '+(H+22)+'" role=img aria-label="'+t('Teljesített leckék és napi kihívások az elmúlt 30 napban','Completed lessons and daily challenges in the last 30 days')+'" style="width:100%;max-width:600px">'+days.map((k,i)=>{let h=Math.round(cnt[i]/mx*H),x=i*10;return '<rect x="'+(x+1)+'" y="'+(H-h)+'" width="8" height="'+h+'" fill="#1f64b0"/><circle cx="'+(x+5)+'" cy="'+(H+10)+'" r="3.5" fill="'+(m[k]===1?'#0f7a58':m[k]===0?'#9a3f20':'none')+'" stroke="#475569"/>'}).join('')+'</svg><p><small>'+t('Kék oszlop: aznap teljesített lecke. Alatta pont: napi kihívás (zöld helyes, vörös hibás, üres kimaradt).','Blue bar: lessons completed that day. Dot below: daily challenge (green correct, red wrong, empty missed).')+'</small></p>'}
 function dcView(){let d=dcToday(),m=tools().dc||{},a=m[d.key],x=ax(d.l)
  return '<p>'+t('Naponta egy kvízkérdés egy leckéből. A nap UTC szerint vált. A napi sorozat a megválaszolt egymást követő napokat számolja.','One quiz question a day from a lesson. The day changes at UTC midnight. The streak counts consecutive answered days.')+'</p><article><small>'+x.t+' · '+t('Sorozat','Streak')+': '+dcStreak()+'</small><h3>'+d.q.q+'</h3>'+d.o.map((o,i)=>a===undefined?btn(o[0],'dcAnswer('+i+')','wide'):'<p>'+(o[1]?'✓ ':'· ')+o[0]+'</p>').join('')+(a===undefined?'':'<p><b>'+(a?t('Helyes.','Correct.'):t('Nem ez volt.','Not this one.'))+'</b> '+d.q.w+'</p>'+btn(t('A lecke','The lesson'),"openLesson('"+d.l.k+"')"))+'</article><h3>'+t('Fejlődési napló, 30 nap','Progress journal, 30 days')+'</h3>'+dcChart()}
-;go(0);if(location.protocol!=="file:"&&navigator.serviceWorker)navigator.serviceWorker.register("./sw.js").catch(()=>{});</script></html>
+;
+/* Forgatókönyvek a közös motorhoz (engine.js). Kitalált helyzetek, csak felismerésre és védekezésre.
+   Séma: k kulcs (mentési szerződés, ne nevezd át), n cím, sum összefoglaló, lessons kapcsolódó leckék,
+   vars változók (n név, v kezdőérték, max, good up/down), start kezdő csomópont,
+   nodes csomópontok: {t helyzet, hint jelzés (Vezetett szint), press nyomás (Éles szint), o:[{t,fx,to,note,best}]}
+   vagy végpont {end:'good'|'mid'|'bad', t, learn}.
+   A to lehet csomópont-azonosító, vagy lista: [[változó, '>=' vagy '<=', érték, célcsomópont], ..., alapértelmezett]. */
+const SCN=[
+{k:'sc-wire',n:['Sürgős utalás péntek délután','Urgent transfer on a Friday afternoon'],
+ sum:['Levél érkezik a vezérigazgató nevében: azonnali, titkos utalás.','An email arrives in the CEO’s name: an immediate, secret transfer.'],
+ lessons:['def-social-eng','def-influence'],
+ vars:{risk:{n:['Kockázat','Risk'],v:2,max:10,good:'down'},check:{n:['Ellenőrzöttség','Verification'],v:0,max:10,good:'up'}},
+ start:'a',
+ nodes:{
+ a:{t:['Péntek 16:40. A vezérigazgató nevével levél érkezik: „Bizalmas céltranzakció. Ma utalj át 48 000 eurót erre a számlára, és senkinek ne szólj. Tárgyalok, csak írásban érem el.” A feladó neve stimmel, a cím első ránézésre hasonló.','Friday 16:40. An email arrives in the CEO’s name: “Confidential acquisition. Transfer 48,000 euros to this account today and tell no one. I am in negotiations and reachable only in writing.” The sender name matches; the address looks similar at first glance.'],
+  hint:['Jelzés: sürgetés, titoktartás, tekintély és a szokásos folyamat megkerülése együtt jelenik meg.','Signal: urgency, secrecy, authority and bypassing the usual process appear together.'],
+  press:['Az óra ketyeg: a bank 17:00-kor zár.','The clock is ticking: the bank closes at 17:00.'],
+  o:[
+  {t:['Visszaírok a levélre, és részleteket kérdezek.','I reply to the email and ask for details.'],fx:{risk:1},to:'b',note:['Ugyanazon a csatornán kérdezel, amelyet a másik fél irányít. Ez nem független ellenőrzés.','You ask on the same channel the other party controls. That is not independent verification.']},
+  {t:['Felhívom a vezérigazgatót a belső telefonkönyvben szereplő számon.','I call the CEO on the number in the internal directory.'],fx:{check:3},to:'c',best:1,note:['Független csatornán, már ismert adattal ellenőriztél. Ez a legfontosabb védőlépés.','You verified through an independent channel using known data. This is the most important protective step.']},
+  {t:['Elutalom az összeget, mert a vezérigazgató kérte.','I make the transfer because the CEO asked for it.'],fx:{risk:6},to:'endBad',note:['Tekintélynek engedelmeskedtél ellenőrzés nélkül.','You obeyed authority without verification.']}]},
+ b:{t:['A „vezérigazgató” azonnal válaszol: „Nincs idő kérdezősködni. Húsz perced van, különben elúszik az üzlet. Számítok rád.” A hangnem erősebb lett.','The “CEO” answers at once: “No time for questions. You have twenty minutes or the deal falls through. I am counting on you.” The tone has become firmer.'],
+  hint:['Jelzés: ellenőrzési kísérletre a nyomás nő, nem a válasz.','Signal: when you try to verify, the pressure rises instead of the answer.'],
+  press:['Már csak húsz perced van.','Only twenty minutes are left.'],
+  o:[
+  {t:['Elutalom, mert most már biztosan fontos.','I make the transfer, since it must be important now.'],fx:{risk:5},to:'endBad',note:['A növekvő nyomás a támadó eszköze, nem az ügy fontosságának bizonyítéka.','Growing pressure is the attacker’s tool, not proof of the matter’s importance.']},
+  {t:['Felhívom a vezérigazgatót a telefonkönyvben szereplő számon.','I call the CEO on the number in the directory.'],fx:{check:3},to:'c',best:1,note:['Jó: a nyomás ellenére független csatornára váltottál.','Good: despite the pressure you switched to an independent channel.']},
+  {t:['Továbbítom a levelet a biztonsági ügyeletnek, és addig nem utalok, amíg nem válaszolnak.','I forward the email to the security desk and do not transfer until they reply.'],fx:{check:2},to:'endGood',best:1,note:['Jó: a döntést kivetted a saját kezedből, és nyomot hagytál a biztonsági csapatnak.','Good: you took the decision out of your own hands and left a trail for the security team.']}]},
+ c:{t:['A vezérigazgató nem tud semmilyen tranzakcióról, és a levelet nem ő írta. Mi a következő lépésed?','The CEO knows of no transaction and did not write the email. What is your next step?'],
+  hint:['Jelzés: a csalási kísérlet most bizonyítékká vált, érdemes megőrizni és jelenteni.','Signal: the fraud attempt is now evidence; it is worth preserving and reporting.'],
+  o:[
+  {t:['Jelentem a biztonsági ügyeletnek, megőrzöm a levelet fejlécestül, és a további levelekre nem válaszolok.','I report it to the security desk, keep the email with its headers, and do not answer further messages.'],fx:{check:2},to:[['risk','>=',3,'endLate'],'endGood'],best:1,note:['Jó: a jelentés megvédi a többi kollégát, a megőrzött levél pedig a vizsgálatot segíti.','Good: reporting protects other colleagues and the preserved email helps the investigation.']},
+  {t:['Törlöm a levelet, és hazamegyek.','I delete the email and go home.'],fx:{risk:2},to:'endMid',note:['Más kollégák is célpontok lehetnek, és bizonyíték nélkül nehezebb a vizsgálat.','Other colleagues may be targets too, and without evidence the investigation is harder.']},
+  {t:['Visszaírok a feladónak, hogy lebukott.','I write back to the sender saying they have been caught.'],fx:{risk:2},to:'endMid',note:['A támadó megtudja, hogy észrevetted, és módosíthatja a módszerét. A bizonyíték sem kerül a biztonsági csapathoz.','The attacker learns you noticed and may change method. The evidence does not reach the security team either.']}]},
+ endGood:{end:'good',t:['Nem utaltál, és a kísérlet nyomot hagyott a biztonsági csapatnak.','You did not transfer, and the attempt left a trail for the security team.'],learn:['A minta: tekintély, sürgetés, titoktartás és a folyamat megkerülése. A védekezés: független csatornán ellenőrizni, mielőtt bármit átutalsz.','The pattern: authority, urgency, secrecy and bypassing the process. The defence: verify through an independent channel before transferring anything.']},
+ endLate:{end:'good',t:['Nem utaltál, de mivel korábban válaszoltál a levélre, a támadó tudja, hogy a címed él és olvasod. Ezt is jelezd a biztonságnak.','You did not transfer, but because you replied earlier the attacker knows your address is live and read. Tell the security desk that too.'],learn:['A válasz a támadó csatornáján információt ad neki. Az első reakció legyen független ellenőrzés, nem válasz.','A reply on the attacker’s channel gives them information. The first reaction should be independent verification, not a reply.']},
+ endMid:{end:'mid',t:['Az utalás nem történt meg, de a csalási kísérletről nem tudott meg senki, aki segíthetett volna.','The transfer did not happen, but nobody who could have helped learned about the attempt.'],learn:['A védelem része a jelentés is: a kísérlet másokat is érinthet.','Reporting is part of the defence: the attempt may affect others too.']},
+ endBad:{end:'bad',t:['Az utalás elment. A pénz visszaszerzésének esélye azon múlik, milyen gyorsan értesíted a bankot és a biztonsági ügyeletet.','The transfer went through. The chance of recovering the money depends on how quickly you notify the bank and the security desk.'],learn:['A minta: tekintély, sürgetés, titoktartás és a folyamat megkerülése. A védekezés: független csatornán ellenőrizni, mielőtt bármit átutalsz.','The pattern: authority, urgency, secrecy and bypassing the process. The defence: verify through an independent channel before transferring anything.']}}},
+
+{k:'sc-offer',n:['Az első szám az asztalon','The first number on the table'],
+ sum:['Állásajánlat tárgyalás: a toborzó horgonyoz és határidőt szab.','A job offer negotiation: the recruiter anchors and sets a deadline.'],
+ lessons:['neg-anchor','neg-batna','neg-integrative'],
+ vars:{anchor:{n:['A horgony hatása','Anchor effect'],v:0,max:10,good:'down'},lever:{n:['Alternatíváid ereje','Strength of alternatives'],v:2,max:10,good:'up'},rapport:{n:['Kapcsolat','Rapport'],v:5,max:10,good:'up'}},
+ start:'a',
+ nodes:{
+ a:{t:['Az interjú után a toborzó felhív: „A pozícióra a keret legfeljebb 600 ezer forint bruttó. Pénteken várom a válaszod.” A saját kutatásod szerint a hasonló szerepek sávja 700 és 800 ezer között van, és jövő héten még egy interjúd lesz egy másik cégnél. (Kitalált számok.)','After the interview the recruiter calls: “The budget for the role is at most 600 thousand forints gross. I expect your answer on Friday.” By your own research similar roles pay 700 to 800 thousand, and next week you have another interview at a different company. (Fictional figures.)'],
+  hint:['Jelzés: az első szám horgony, a péntek pedig nyomás. Mielőtt számot mondasz, érdemes megtudni, mi áll mögötte.','Signal: the first number is an anchor and Friday is pressure. Before naming a number it is worth learning what stands behind it.'],
+  press:['A toborzó hozzáteszi: „Másnak is ajánlottuk már.”','The recruiter adds: “We have already offered it to someone else.”'],
+  o:[
+  {t:['Elfogadom, mert közel a határidő.','I accept because the deadline is close.'],fx:{anchor:4,lever:-1},to:'endBad',note:['Az első horgonyt fogadtad el, a piaci adataidat és az alternatívádat nem használtad.','You accepted the first anchor without using your market data or your alternative.']},
+  {t:['Megkérdezem, milyen szerepkör és felelősség áll a 600 ezer mögött, mielőtt számot mondok.','I ask what role and responsibilities stand behind the 600 thousand before naming a number.'],fx:{rapport:1,lever:1},to:'b',best:1,note:['Információt gyűjtöttél, és nem vitatkoztál a horgonnyal.','You gathered information instead of arguing against the anchor.']},
+  {t:['Azonnal visszamondom: nekem 800 ezer kell.','I immediately counter: I need 800 thousand.'],fx:{rapport:-1},to:'c',note:['Saját horgony, de indoklás nélkül a másik fél nem tud mit kezdeni vele.','Your own anchor, but without a reason the other side has nothing to work with.']}]},
+ b:{t:['A toborzó elmondja: „A 600 ezer a junior szint kerete. A senior szinthez 700 és 800 ezer közötti sáv tartozik, de ahhoz vezetői jóváhagyás kell, és a szerepkör is nagyobb.”','The recruiter explains: “The 600 thousand is the junior level budget. The senior level has a band between 700 and 800 thousand, but it needs management approval and the role is bigger.”'],
+  hint:['Jelzés: kiderült, hogy a szám a szerepkörhöz kötött, nem a te értékedhez.','Signal: it turns out the number is tied to the role, not to your worth.'],
+  o:[
+  {t:['Azt kérdezem, a feladataim megfelelnek-e a senior szintnek, és a piaci adataim alapján 760 ezret kérek.','I ask whether my duties fit the senior level and, based on my market data, I request 760 thousand.'],fx:{lever:1,anchor:-1},to:'d',best:1,note:['Indokolt, adatokra épülő saját ajánlat a szerepkörhöz kötve.','A reasoned, data-based counter-proposal tied to the role.']},
+  {t:['Elfogadom a junior keretet, így biztosan megvan az állás.','I accept the junior budget so the job is secure.'],fx:{anchor:3},to:'endMid',note:['Biztonságos, de a kihagyott kérdések miatt lehet, hogy a szerepköröd nagyobb, mint amit fizetnek.','Safe, but because of the unasked questions your role may be bigger than what you are paid for.']}]},
+ c:{t:['A toborzó: „Ennyit nem tudok adni. A keret az keret.” A beszélgetés megakadt.','The recruiter: “I cannot give that much. The budget is the budget.” The conversation has stalled.'],
+  o:[
+  {t:['Rákérdezek a szerepkörre és a sávra, és indoklással újrakezdem.','I ask about the role and the band and restart with a reason.'],fx:{rapport:1},to:'b',best:1,note:['Jó: visszaléptél az információgyűjtéshez, és az indoklás használható érvet ad.','Good: you stepped back to information gathering and the reason gives a usable argument.']},
+  {t:['Elfogadom a 600-at.','I accept the 600.'],fx:{anchor:3},to:'endMid',note:['Ugyanoda jutottál, ahová az azonnali elfogadással, csak egy kellemetlen szakasz után.','You ended where immediate acceptance would have led, after an unpleasant stretch.']}]},
+ d:{t:['A toborzó 680 ezret ajánl, és azt mondja, ez végleges, péntekig kell válaszolni. Te még nem tudod, mit hoz a másik interjú.','The recruiter offers 680 thousand and says it is final, with an answer due Friday. You do not yet know what the other interview will bring.'],
+  hint:['Jelzés: a „végleges” gyakran tárgyalási állás, nem tény. Az alternatíva és a nem fizetési elemek mozgásteret adnak.','Signal: “final” is often a negotiating stance, not a fact. Your alternative and the non-salary items give room.'],
+  press:['A toborzó: „Ma még megvan a lehetőség.”','The recruiter: “The chance is still there today.”'],
+  o:[
+  {t:['Elfogadom, mert közelebb került a céljaimhoz.','I accept because it moved closer to my goals.'],fx:{anchor:1},to:'endMid',note:['Elfogadható, de a másik ajánlat ismerete nélkül nem tudod, mit adtál fel.','Acceptable, but without knowing the other offer you do not know what you gave up.']},
+  {t:['Hétfőig haladékot kérek, és rákérdezek a nem fizetési elemekre is: szabadság, képzés, rugalmasság.','I ask for time until Monday and also ask about non-salary items: leave, training, flexibility.'],fx:{lever:1,rapport:1},to:'e',best:1,note:['Jó: időt nyertél, és a tárgyalást több dimenzióra bővítetted.','Good: you gained time and widened the negotiation to several dimensions.']},
+  {t:['Azt mondom, másik cégtől 850 ezret kaptam.','I say another company has offered me 850 thousand.'],fx:{rapport:-3,lever:-2},to:'endLie',note:['A kitalált alternatíva megtévesztés, és ellenőrizhető. Ha kiderül, a bizalom és az ajánlat is elvész.','An invented alternative is deception and checkable. If it comes out, both trust and the offer are lost.']}]},
+ e:{t:['A toborzó hétfőig haladékot ad, és kész a szabadság- és képzési kerettel is foglalkozni. Mit teszel hétfő előtt?','The recruiter grants time until Monday and is ready to discuss leave and training too. What do you do before Monday?'],
+  o:[
+  {t:['Előre meghatározom a legalacsonyabb elfogadható csomagomat, és a két ajánlatot ugyanazzal a szemponttal hasonlítom össze.','I define my lowest acceptable package in advance and compare the two offers on the same criteria.'],fx:{lever:2},to:'endGood',best:1,note:['Jó: a saját határod és az azonos szempontú összevetés védi a döntésedet a horgonytól.','Good: your own limit and a same-criteria comparison protect your decision from the anchor.']},
+  {t:['Hétfőn a hangulatom alapján döntök.','On Monday I decide based on my mood.'],fx:{anchor:1},to:'endMid',note:['A haladékot nem használtad ki előkészületre.','You did not use the extra time to prepare.']}]},
+ endGood:{end:'good',t:['Megőrizted a mozgásteredet: az első szám nem határozta meg a döntésedet, és több szempont alapján hasonlítottál.','You kept your room to move: the first number did not decide for you and you compared on several criteria.'],learn:['Az első szám horgony: információt gyűjts, mielőtt reagálsz, és a saját alternatívád és határod legyen előre tisztázva.','The first number is an anchor: gather information before reacting, and have your own alternative and limit clarified in advance.']},
+ endMid:{end:'mid',t:['Elfogadható megállapodásra jutottál, de a horgony és a határidő jobban alakította az eredményt, mint kellett volna.','You reached an acceptable deal, but the anchor and the deadline shaped the result more than necessary.'],learn:['Ha nincs előre meghatározott alternatíva és határ, a határidő és az első szám dönt helyetted.','Without a predefined alternative and limit, the deadline and the first number decide for you.']},
+ endBad:{end:'bad',t:['Az első horgonyt fogadtad el: az ajánlat a lehetségesnél alacsonyabb maradt.','You accepted the first anchor: the offer stayed lower than it could have been.'],learn:['Az első szám hatása erős lehet. Kérdezz, mielőtt számot fogadsz el vagy mondasz.','The first number can be powerful. Ask before accepting or naming a number.']},
+ endLie:{end:'bad',t:['A kitalált ajánlat megtévesztés volt. A toborzó rákérdezett, és a bizalom is megsérült.','The invented offer was deception. The recruiter asked about it and trust was damaged.'],learn:['A tárgyalási erő valódi alternatívából jön. Kitalált alternatíva etikátlan és kockázatos.','Negotiating strength comes from a real alternative. An invented one is unethical and risky.']}}},
+
+{k:'sc-viral',n:['Lángol az üzem?','Is the plant on fire?'],
+ sum:['Névtelen videó terjed, a szerkesztő húsz percen belül hírt kér.','An anonymous video spreads and the editor wants a story within twenty minutes.'],
+ lessons:['osint-lateral','osint-verify','osint-inoculation'],
+ vars:{spread:{n:['Terjesztett kár','Harm spread'],v:0,max:10,good:'down'},checks:{n:['Ellenőrzöttség','Verification'],v:0,max:10,good:'up'}},
+ start:'a',
+ nodes:{
+ a:{t:['Egy ismeretlen fiók videót posztol: „Lángol a vegyi üzem a városszélen!” Egy perc alatt ezren osztják meg. A szerkesztőd húsz percen belül hírt kér.','An unknown account posts a video: “The chemical plant on the edge of town is on fire!” A thousand people share it within a minute. Your editor wants a story within twenty minutes.'],
+  hint:['Jelzés: nincs szerző, nincs dátum, nagy a sebesség. Először a forrást és az állítást is máshol érdemes megnézni.','Signal: no author, no date, high speed. First check the source and the claim elsewhere.'],
+  press:['A versenytárs már közölte.','The competitor has already published it.'],
+  o:[
+  {t:['Kiteszem „állítólag” jelzéssel, hogy ne maradjunk le.','I publish it with “reportedly” so we do not fall behind.'],fx:{spread:3},to:'b',note:['Az „állítólag” nem ellenőrzés: a hír és a videó így is továbbterjed.','“Reportedly” is not verification: the story and the video spread anyway.']},
+  {t:['Megnézem, ki a fiók, és mit írnak az eseményről független, ismert források.','I check who the account is and what independent, known sources say about the event.'],fx:{checks:2},to:'d',best:1,note:['Oldalirányú olvasás: a forrásról és az állításról is máshol szerzel képet.','Lateral reading: you learn about the source and the claim elsewhere.']},
+  {t:['Visszirányú képkereséssel megkeresem a videó kulcsképeit.','I run a reverse image search on key frames of the video.'],fx:{checks:2},to:'d',best:1,note:['Jó: a korábbi előfordulás gyorsan kiderülhet.','Good: an earlier appearance can turn up quickly.']}]},
+ b:{t:['Fél óra múlva a hozzászólók szerint a videó 2019-es, és másik országban készült.','Half an hour later commenters say the video is from 2019 and was shot in another country.'],
+  o:[
+  {t:['Csendben törlöm a hírt.','I quietly delete the story.'],fx:{spread:2},to:'endMid',note:['A tévhit tovább él helyreigazítás nélkül, és aki látta, nem tudja meg, hogy téves volt.','The misconception survives without a correction, and those who saw it never learn it was wrong.']},
+  {t:['Látható helyreigazítást teszek közzé: mi volt hibás, és mi a pontos tény.','I publish a visible correction: what was wrong and what the accurate fact is.'],fx:{spread:-1},to:'endFix',best:1,note:['Jó: a helyreigazítás csökkenti a kárt, bár a hiba már megtörtént.','Good: the correction reduces the harm, though the error has already happened.']},
+  {t:['Kitartok mellette, mert a tűz mégis lehet valódi.','I stand by it because the fire may still be real.'],fx:{spread:3},to:'endBad',note:['Bizonyíték nélkül védeni az állítást növeli a kárt.','Defending a claim without evidence increases harm.']}]},
+ d:{t:['Az eredmény: a fiók új, a videó azonos egy 2019-es felvétellel egy másik helyszínről. Egy helyi híroldal viszont füstöt említ egy másik üzemnél, hivatalos megerősítés nincs.','The result: the account is new and the video matches 2019 footage from another location. A local news site, however, mentions smoke at a different plant, with no official confirmation.'],
+  hint:['Jelzés: két külön állítás van, mindkettőt külön kell minősíteni.','Signal: there are two separate claims; rate each separately.'],
+  o:[
+  {t:['Megírom: a videó régi felvétel, a füstről szóló jelentés pedig még megerősítetlen.','I write: the video is old footage and the report of smoke is still unconfirmed.'],fx:{checks:1},to:'endGood',best:1,note:['Jó: a két állítást külön kezelted, és megmondtad, mi ellenőrzött, mi nem.','Good: you treated the two claims separately and said what is verified and what is not.']},
+  {t:['Megírom, hogy tűz van, mert a helyi híroldal is füstöt említ.','I write that there is a fire because the local site also mentions smoke.'],fx:{spread:3},to:'endMid',note:['A füst és a videóban látott tűz nem ugyanaz, és a megerősítés hiányzik.','Smoke is not the same as the fire in the video, and confirmation is missing.']},
+  {t:['Nem írok semmit, amíg a hivatalos közlemény meg nem jön.','I write nothing until the official statement arrives.'],fx:{spread:1},to:'endMid',note:['Óvatos, de közben az olvasók a hamis videót osztják tovább. A régi felvétel azonosítása már közölhető volt.','Cautious, but meanwhile readers keep sharing the false video. Identifying the old footage could already have been published.']}]},
+ endGood:{end:'good',t:['A hírben szétvált az, ami ellenőrzött, és az, ami nem. A hamis videó terjedését nem növelted.','Your story separated what is verified from what is not. You did not add to the spread of the false video.'],learn:['Oldalirányú olvasás és visszirányú képkeresés: előbb ellenőrizz, aztán közölj, és minősítsd külön az állításokat.','Lateral reading and reverse image search: verify before publishing and rate claims separately.']},
+ endFix:{end:'mid',t:['A hibát látható helyreigazítással javítottad. Kár keletkezett, de nem folytatódik.','You corrected the error with a visible correction. Harm occurred but does not continue.'],learn:['Ha hiba történt, a látható, indokolt helyreigazítás a jobb lépés a csendes törlésnél.','When an error happens, a visible, reasoned correction beats quiet deletion.']},
+ endMid:{end:'mid',t:['A helyzet nem romlott el teljesen, de a hír vagy a hallgatás hagyott nyomot.','The situation did not go entirely wrong, but the story or the silence left a mark.'],learn:['A tempó nyomás, nem érv. A pontos, rétegzett közlés védi az olvasót és a megbízhatóságot.','Speed is pressure, not an argument. Precise, layered reporting protects the reader and credibility.']},
+ endBad:{end:'bad',t:['Ellenőrizetlen állítást védtél, és a hamis videó tovább terjedt a nevedben.','You defended an unchecked claim and the false video kept spreading in your name.'],learn:['Bizonyíték nélkül nem védünk állítást. A korai közlés ára a hitelesség.','We do not defend a claim without evidence. The price of publishing early is credibility.']}}}
+]
+;
+/* Forgatókönyv-motor: állapotgép, változók, feltételes következmények, utólagos értékelés, adaptív nehézség.
+   Az adat a scenarios.js-ben van (SCN). A folyamatban lévő futás nem kerül mentésre, csak az eredmény:
+   tools().sc[kulcs]=[szint 1-3, legjobb találati arány 0-100, futások száma]. */
+glyphs[27]='M4 4H10V9H4ZM14 15H20V20H14ZM10 6.5H17V15M7 9V17.5H14';
+let scn=null
+const SCN_LV=[['Vezetett: jelzések és mérők','Guided: hints and meters'],['Önálló: mérők, jelzés nélkül','Independent: meters, no hints'],['Éles: nyomással, mérők nélkül','Live: with pressure, no meters']]
+const SCN_KIND={good:['Jó kimenet','Good outcome'],mid:['Vegyes kimenet','Mixed outcome'],bad:['Rossz kimenet','Bad outcome']}
+function scnDef(k){return SCN.find(d=>d.k===k)}
+function scnRec(k){let r=tools().sc[k];return r?{lvl:r[0],best:r[1],runs:r[2]}:{lvl:1,best:0,runs:0}}
+/* Feltétel: [változó, '>=' vagy '<=', érték, cél]. Az első teljesülő cél, különben az utolsó (szöveges) elem. */
+function scnTarget(to,v){if(typeof to==='string')return to;for(let e of to){if(typeof e==='string')return e;let [n,op,x,dest]=e;if(op==='>='?v[n]>=x:op==='<='?v[n]<=x:false)return dest}}
+function scnStart(k){let d=scnDef(k),v={};for(let n in d.vars)v[n]=d.vars[n].v;scn={k,node:d.start,vars:v,path:[],lvl:scnRec(k).lvl,end:null};go(27)}
+function scnScore(){let d=scnDef(scn.k);let good=scn.path.filter(([n,i])=>d.nodes[n].o[i].best).length;return scn.path.length?Math.round(good/scn.path.length*100):0}
+function scnPick(i){if(!scn||scn.end)return;let d=scnDef(scn.k),nd=d.nodes[scn.node],o=nd.o[i];if(!o)return
+ for(let n in o.fx||{})scn.vars[n]=Math.max(0,Math.min(d.vars[n].max,scn.vars[n]+o.fx[n]))
+ scn.path.push([scn.node,i]);let next=scnTarget(o.to,scn.vars);scn.node=next
+ if(d.nodes[next].end){scn.end=next;scnFinish(d)}
+ go(27)}
+/* Adaptív nehézség: jó kimenet és legalább 80% találat emel, rossz kimenet vagy 50% alatti találat csökkent */
+function scnFinish(d){let pct=scnScore(),kind=d.nodes[scn.end].end,r=scnRec(scn.k),lvl=r.lvl
+ if(kind==='good'&&pct>=80)lvl=Math.min(3,lvl+1);else if(kind==='bad'||pct<50)lvl=Math.max(1,lvl-1)
+ scn.pct=pct;scn.from=r.lvl;scn.to=lvl;tools().sc[scn.k]=[lvl,Math.max(r.best,pct),Math.min(9999,r.runs+1)];save()}
+function scnMeters(d,v){return Object.entries(d.vars).map(([n,x])=>'<p><label>'+t(x.n[0],x.n[1])+' <progress max='+x.max+' value='+v[n]+'></progress> '+v[n]+' / '+x.max+'</label></p>').join('')}
+function scnLessons(d){return '<div class=row>'+d.lessons.map(k=>btn(t('Lecke: ','Lesson: ')+k,"openLesson('"+k+"')")).join('')+'</div>'}
+function scnReview(d){let nd=d.nodes[scn.end],h='<article><h3>'+t(...SCN_KIND[nd.end])+'</h3><p>'+t(nd.t[0],nd.t[1])+'</p><p><b>'+t(nd.learn[0],nd.learn[1])+'</b></p>'
+ h+='<p>'+t('Találati arány: ','Best-move rate: ')+scn.pct+'% · '+t('szint: ','level: ')+t(SCN_LV[scn.to-1][0],SCN_LV[scn.to-1][1])+(scn.to>scn.from?t(' (emelkedett)',' (raised)'):scn.to<scn.from?t(' (csökkent)',' (lowered)'):'')+'</p>'
+ h+='<h3>'+t('Állapotváltozók a végén','Final state variables')+'</h3>'+scnMeters(d,scn.vars)+'<h3>'+t('Az utad','Your path')+'</h3>'
+ h+=scn.path.map(([n,i],k)=>{let o=d.nodes[n].o[i],b=d.nodes[n].o.find(x=>x.best);return '<p><b>'+(k+1)+'.</b> '+t(o.t[0],o.t[1])+'<br><small>'+(o.best?'✓ ':'✗ ')+t(o.note[0],o.note[1])+'</small>'+(o.best?'':'<br><small>'+t('Jobb lépés: ','Better move: ')+t(b.t[0],b.t[1])+'</small>')+'</p>'}).join('')
+ return h+scnLessons(d)+'<div class=row>'+btn(t('Újra','Again'),"scnStart('"+d.k+"')")+btn(t('Forgatókönyvek','Scenarios'),'scn=null;go(27)')+'</div></article>'}
+function scnView(){let h
+ if(!scn){h='<p>'+t('Kitalált helyzetek elágazásokkal: a döntéseid következményei átvihetők a következő lépésre, a végén utólagos értékelést kapsz. A cél a minták felismerése és a védekezés, nem mások befolyásolása. A nehézség a korábbi eredményeid szerint igazodik.','Fictional situations with branching: the consequences of your choices carry into the next step and you get an after-action review. The aim is recognising patterns and defending yourself, not influencing others. Difficulty adapts to your previous results.')+'</p>'
+  return h+SCN.map(d=>{let r=scnRec(d.k);return '<article><h3>'+t(d.n[0],d.n[1])+'</h3><p>'+t(d.sum[0],d.sum[1])+'</p><p><small>'+t('Szint: ','Level: ')+t(SCN_LV[r.lvl-1][0],SCN_LV[r.lvl-1][1])+' · '+(r.runs?t('legjobb találati arány ','best rate ')+r.best+'% · '+r.runs+t(' futás',' runs'):t('még nem játszottad','not played yet'))+'</small></p>'+btn(t('Indítás','Start'),"scnStart('"+d.k+"')",'cta')+'</article>'}).join('')}
+ let d=scnDef(scn.k);if(scn.end)return scnReview(d)
+ let nd=d.nodes[scn.node];h='<article><small>'+t(d.n[0],d.n[1])+' · '+(scn.path.length+1)+'. '+t('lépés','step')+' · '+t(SCN_LV[scn.lvl-1][0].split(':')[0],SCN_LV[scn.lvl-1][1].split(':')[0])+'</small>'
+ if(scn.lvl<3)h+=scnMeters(d,scn.vars)
+ h+='<h3>'+t(nd.t[0],nd.t[1])+'</h3>'
+ if(scn.lvl===3&&nd.press)h+='<p><b>'+t(nd.press[0],nd.press[1])+'</b></p>'
+ if(scn.lvl===1&&nd.hint)h+='<p><small>'+t(nd.hint[0],nd.hint[1])+'</small></p>'
+ return h+nd.o.map((o,i)=>btn(t(o.t[0],o.t[1]),'scnPick('+i+')','wide')).join('')+btn(t('Kilépés','Quit'),'scn=null;go(27)')+'</article>'}
+;loadState();go(0);if(location.protocol!=="file:"&&navigator.serviceWorker)navigator.serviceWorker.register("./sw.js").catch(()=>{});</script></html>
