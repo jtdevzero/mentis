@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Három új forgatókönyv (mentis-core-34)
+
+A csendes tag (rejtett profil és pszichológiai biztonság), a magabiztos határidő (overconfidence, független becslések átlaga, premortem), az első beszélgetés a tanúval (kognitív interjú, vezető kérdés). Mindhárom meglévő, forrásolt leckéhez kötődik, a gráfot a validátor ellenőrzi.
+
 ## Forgatókönyv-motor és mentés-javítás (mentis-core-33)
 
 Új közös motor (engine.js, scenarios.js, 27. oldal): elágazó állapotgép változókkal, feltételes következményekkel, utólagos értékeléssel (az utad, jobb lépés, tanulság) és adaptív nehézséggel (Vezetett, Önálló, Éles). Három kitalált forgatókönyv: sürgős utalás, az első szám az asztalon, lángol az üzem. A nehézség és a legjobb találati arány a mentésben van (tools.sc), a validátor ellenőrzi a gráfot és a mentést.
