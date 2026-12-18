@@ -192,7 +192,7 @@ function cardGrade(i,g){let m=tools().sm||(tools().sm={}),c=m[i]||[0,2.5],iv=c[0
 /* Képességfa: tíz képességterület, a lecke-előrehaladásból számolva (nincs külön mentett állapot) */
 glyphs[25]='M12 21V10M12 10L6 5M12 10L18 5M12 14L8 11M12 14L16 11M5 21H19';
 const SKILLS=[
-{n:['Pszichológiai alapok','Psychology foundations'],m:['psych','personality','learning','selfreg','metacog']},
+{n:['Pszichológiai alapok','Psychology foundations'],m:['psych','personality','learning','selfreg','metacog','devpsych']},
 {n:['Döntés és torzítások','Decisions and biases'],m:['decision','forecasting','research']},
 {n:['Motiváció és érzelem','Motivation and emotion'],m:['motivation','emotion']},
 {n:['Társas hatás és csoportok','Social influence and groups'],m:['groups','persuasion','communication']},

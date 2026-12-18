@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Új modul: Fejlődéslélektan (mentis-core-38)
+
+Háromleckés modul (devpsych, 112 lecke): a téves hiedelem metaelemzése (Wellman és mtsai. 2001, B), a bukaresti véletlen elosztásos vizsgálat (Nelson és mtsai. 2007, C; az érzékeny időszak a szerzők szerint lehetséges, nem bizonyított) és az ACE-vizsgálat (Felitti és mtsai. 1998, C; megfigyeléses, csoportszintű, egyéni jóslatra nem alkalmas). Az állítások PubMed-abstractból; az ACE-abstract záró konklúziója a kapott szövegben csonka volt, ezért nem idézzük.
+
 ## Új modul: Kihallgatás és hamis beismerés (mentis-core-37)
 
 Háromleckés modul (interrogation, 109 lecke), védekező és kritikus értékelő szemlélettel, útmutató nélkül: minimalizálás és alku (Russano és mtsai. 2005), kockázati körök és rögzítés (Kassin és mtsai. 2010; az ajánlás a szerzőké, nem mért hatás), kemény vs kapcsolatépítő megközelítés (Vrij és mtsai. 2017; hatásméretek az abstractból nem ellenőrizhetők). Mind C szint. Javítva: a metacog modul met-retrieval ábrája rossz alakú volt, és a lecke megnyitásakor hibát dobott; a validátor mostantól típusonként ellenőrzi az ábra adatainak alakját. A link-ellenőrző kiírja a nem ellenőrizhető DOI-kat.

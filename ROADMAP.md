@@ -55,7 +55,7 @@ A mérce a MENTIS Enterprise Master Development Prompt v1.0 10 kiadása. Egy kia
 ## Célértékek (spec 13. pont)
 | Mérőszám | Cél | Most |
 |---|---|---|
-| Oktatási modul | 30 | 25 (+ Kihallgatás és hamis beismerés: minimalizálás C, kockázati körök C, kemény vs kapcsolatépítő C; + Metakogníció: gördülékenység-illúzió B, felidézéses gyakorlás B; az előző 22 + Önszabályozás és önismeret: énkimerülés E, pillecukor C, Dunning–Kruger C) |
+| Oktatási modul | 30 | 26 (+ Fejlődéslélektan: téves hiedelem B, bukaresti vizsgálat C, ACE C; + Kihallgatás és hamis beismerés: minimalizálás C, kockázati körök C, kemény vs kapcsolatépítő C; + Metakogníció: gördülékenység-illúzió B, felidézéses gyakorlás B; az előző 22 + Önszabályozás és önismeret: énkimerülés E, pillecukor C, Dunning–Kruger C) |
 | Teljes értékű lecke | 400 | 76 (21 régi + 55 teljes, 20 elemes) |
 | Kognitív torzítás | 100 | 100 ✅ |
 | Szimulátor | 15 | 15 (8 labor + torzítás-szimulátor + 6 forgatókönyv) + 7 leckeszimuláció |
