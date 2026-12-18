@@ -16,8 +16,8 @@ async function meta([cite,u]){const doi=decodeURIComponent(u.replace('https://do
  let p=[];if(!fam.some(f=>f.includes(want)||want.includes(f)))p.push('author '+want+' ∉ '+fam.slice(0,3).join('/'));if(cy&&year&&Math.abs(+cy-+year)>1)p.push('year '+cy+'≠'+year);/* visszavonás: a cím vagy az updated-by/update-to bejegyzés alapján (a helyesbítés nem hiba) */const ti=(m.title||[''])[0],bad=[...(m['updated-by']||[]),...(m['update-to']||[])].filter(u=>['retraction','withdrawal','removal','expression_of_concern'].includes(u.type));if(/^(RETRACTED|RETRACTION|WITHDRAWN)\b/i.test(ti)||bad.length)p.push('RETRACTED/WITHDRAWN/concern per Crossref'+(bad.length?' ('+bad.map(u=>u.type).join(',')+')':''));return p.length?p.join('; ')+' · "'+(m.title||[''])[0].slice(0,70)+'"':''}catch{return null}}
 ;(async()=>{let bad=[],blocked=[],list=[...urls]
  for(let i=0;i<list.length;i+=8){const part=list.slice(i,i+8),res=await Promise.all(part.map(check));part.forEach((u,j)=>{if(res[j][0]==='fail')bad.push(u+' → '+res[j][1]);if(res[j][0]==='blocked')blocked.push(u+' → '+res[j][1])})}
- const dois=cites.filter(c=>c[1].startsWith('https://doi.org/')),mism=[];let unchecked=0
- for(let i=0;i<dois.length;i+=2){const part=dois.slice(i,i+2),res=await Promise.all(part.map(meta));await sleep(250);part.forEach((c,j)=>{if(res[j]===null)unchecked++;else if(res[j])mism.push(c[0]+' → '+res[j])})}
+ const dois=cites.filter(c=>c[1].startsWith('https://doi.org/')),mism=[],unl=[];let unchecked=0
+ for(let i=0;i<dois.length;i+=2){const part=dois.slice(i,i+2),res=await Promise.all(part.map(meta));await sleep(250);part.forEach((c,j)=>{if(res[j]===null){unchecked++;unl.push(c[1])}else if(res[j])mism.push(c[0]+' → '+res[j])})}
  console.log(list.length+' links: '+bad.length+' failed, '+blocked.length+' unverified (bot block or timeout)');bad.forEach(x=>console.log('  ✗ '+x));blocked.forEach(x=>console.log('  ? '+x))
- console.log(dois.length+' DOIs vs Crossref: '+mism.length+' mismatched, '+unchecked+' not checkable');mism.forEach(x=>console.log('  ≠ '+x))
+ console.log(dois.length+' DOIs vs Crossref: '+mism.length+' mismatched, '+unchecked+' not checkable');unl.forEach(x=>console.log('  ? '+x));mism.forEach(x=>console.log('  ≠ '+x))
  if(bad.length||mism.length)process.exitCode=1})()

@@ -32,6 +32,9 @@ for(const m of ctx.modules){if(!/^[a-z0-9-]{1,48}$/.test(m.k)||mk.has(m.k))error
   for(const k of l.rel||[])if(!keys.has(k))errors.push(id+': related bias key not found: '+k)
   if(!FIG.includes(l.fig?.type)||!l.fig.hu||!l.fig.en)errors.push(id+': figure missing or unknown type')
   else if(JSON.stringify(l.fig.hu).length<20||Array.isArray(l.fig.hu)&&l.fig.hu.length!==l.fig.en.length)errors.push(id+': figure hu/en mismatch')
+  else for(const L of ['hu','en']){const d=l.fig[L],T=l.fig.type,rows=(n,len)=>Array.isArray(d)&&d.length>=1&&d.length<=n&&d.every(r=>Array.isArray(r)&&r.length===len&&r.every(c=>typeof c==='string'&&c))
+   const ok=T==='versus'?rows(99,3):T==='checklist'?rows(99,2):T==='timeline'?Array.isArray(d)&&d.length>=2&&d.every(c=>typeof c==='string'&&c):T==='scale'?Array.isArray(d)&&d.length>=1&&d.every(r=>Array.isArray(r)&&r.length===3&&typeof r[0]==='string'&&Number.isFinite(r[1])&&Number.isFinite(r[2])):T==='matrix'?!!(d&&Array.isArray(d.h)&&Array.isArray(d.e)&&d.key):T==='signal'?!!(d&&d.label&&Array.isArray(d.steps)):T==='cycle'?Array.isArray(d)&&d.length>=3&&d.every(c=>typeof c==='string'):true
+   if(!ok)errors.push(id+'.'+L+': figure data has the wrong shape for type '+T)}
   for(const L of ['hu','en']){const x=l[L];if(!x){errors.push(id+': missing '+L);continue}
    for(const f of LF)if(typeof x[f]!=='string'||x[f].trim().length<(f==='t'?3:40))errors.push(id+'.'+L+': missing or too short '+f)
    if(!Array.isArray(x.steps)||x.steps.length<3||x.steps.length>5||x.steps.some(q=>typeof q!=='string'||q.length<10))errors.push(id+'.'+L+': needs 3-5 method steps')

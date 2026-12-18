@@ -196,7 +196,7 @@ const SKILLS=[
 {n:['Döntés és torzítások','Decisions and biases'],m:['decision','forecasting','research']},
 {n:['Motiváció és érzelem','Motivation and emotion'],m:['motivation','emotion']},
 {n:['Társas hatás és csoportok','Social influence and groups'],m:['groups','persuasion','communication']},
-{n:['Interjú és megfigyelés','Interviewing and observation'],m:['interview','casebook']},
+{n:['Interjú és megfigyelés','Interviewing and observation'],m:['interview','casebook','interrogation']},
 {n:['Tárgyalás','Negotiation'],m:['negotiation']},
 {n:['Értékesítés','Selling'],m:['salespsych','salesacademy']},
 {n:['Védekezés a manipuláció ellen','Defence against manipulation'],m:['defence','darkpsych']},

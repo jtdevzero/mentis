@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Új modul: Kihallgatás és hamis beismerés (mentis-core-37)
+
+Háromleckés modul (interrogation, 109 lecke), védekező és kritikus értékelő szemlélettel, útmutató nélkül: minimalizálás és alku (Russano és mtsai. 2005), kockázati körök és rögzítés (Kassin és mtsai. 2010; az ajánlás a szerzőké, nem mért hatás), kemény vs kapcsolatépítő megközelítés (Vrij és mtsai. 2017; hatásméretek az abstractból nem ellenőrizhetők). Mind C szint. Javítva: a metacog modul met-retrieval ábrája rossz alakú volt, és a lecke megnyitásakor hibát dobott; a validátor mostantól típusonként ellenőrzi az ábra adatainak alakját. A link-ellenőrző kiírja a nem ellenőrizhető DOI-kat.
+
 ## Új modul: Metakogníció (mentis-core-36)
 
 Kétleckés modul (metacog, 106 lecke): a gördülékenység illúziója (Roediger és Karpicke 2006, Kornell és Bjork 2008, Bjork és mtsai. 2013 áttekintés) és a felidézéses gyakorlás (Karpicke és Blunt 2011). Mindkettő B szint, az állítások PubMed-abstractból. A Dunlosky-áttekintésnél csak az szerepel, hogy a gyakorlóteszt a vizsgált technikák között volt; a rangsor nem ellenőrzött, és a lecke ezt kimondja.
