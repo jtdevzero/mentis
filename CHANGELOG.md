@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Új modul: Metakogníció (mentis-core-36)
+
+Kétleckés modul (metacog, 106 lecke): a gördülékenység illúziója (Roediger és Karpicke 2006, Kornell és Bjork 2008, Bjork és mtsai. 2013 áttekintés) és a felidézéses gyakorlás (Karpicke és Blunt 2011). Mindkettő B szint, az állítások PubMed-abstractból. A Dunlosky-áttekintésnél csak az szerepel, hogy a gyakorlóteszt a vizsgált technikák között volt; a rangsor nem ellenőrzött, és a lecke ezt kimondja.
+
 ## Új modul: Önszabályozás és önismeret (mentis-core-35)
 
 Háromleckés modul (selfreg, 104 lecke): énkimerülés (E szint, két előre regisztrált nagy ismétlés alapján), pillecukor-teszt (C, Watts és mtsai. kontrollált ismétlése), Dunning–Kruger (C; a két kritika csak a cikkcím alapján szerepel, az abstract nem ellenőrzött, ezt a lecke kimondja). A modul a Pszichológiai alapok készségterületbe került. A link-ellenőrző mostantól jelzi a visszavont, kivont és aggodalmat jelző (expression of concern) DOI-kat.
