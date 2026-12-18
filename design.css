@@ -63,7 +63,7 @@ article .wide{padding:18px;background:var(--bg)}article .wide:hover{border-color
 
 nav .grp{display:contents}nav .gh{order:1;font-weight:700}nav .sub{display:none;order:2;flex-basis:100%;gap:5px;overflow-x:auto}nav .grp.on .sub{display:flex}nav .grp.on .gh{color:var(--mint)}nav>button:first-child{order:1}
 nav{flex-wrap:wrap}nav button,header button{min-height:44px}header button{min-width:44px}
-@media(min-width:1050px){nav .grp{display:block;margin-top:14px}nav .gh{display:block;width:100%;text-align:left;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;opacity:.65;min-height:32px;pointer-events:none;padding:4px 12px}nav .sub{display:flex;flex-direction:column;gap:0;overflow:visible}}
+@media(min-width:1050px){nav{flex-wrap:nowrap}nav .grp{display:block;margin-top:14px}nav .gh{display:block;width:100%;text-align:left;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;opacity:.65;min-height:32px;pointer-events:none;padding:4px 12px}nav .sub{display:flex;flex-direction:column;gap:0;overflow:visible}}
 details.module{border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin:12px 0;background:var(--card)}details.module>summary{cursor:pointer;list-style:none;padding:10px 0;min-height:44px}details.module>summary h2{margin:2px 0 8px}details.module>summary::after{content:'▾';float:right;color:var(--mint);margin-top:-44px}details.module[open]>summary::after{content:'▴'}
 details.more>summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;color:var(--mint)}
 html[data-theme=Jewel] body.light{--bg:#f1f5f9;--card:#ffffff;--ink:#0f172a;--low:#334155;--line:#cbd5e1;--mint:#046c4e;--gold:#8a6500}

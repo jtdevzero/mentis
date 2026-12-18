@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Asztali menü javítása (mentis-core-40)
+
+Asztali nézetben a bal oldali menü több oszlopba tört (a Gyakorlás és a Tudástár a Tanulás mellé, a sávon kívülre), mert a magasságkorlátos oszlopos menü hullámzó sortöréssel volt beállítva. Most egy oszlop, amely függőlegesen görget. Új teszt (desktop menu single column): 1280×800 és 1920×1080 mellett minden menügomb ugyanabban az oszlopban áll; a régi CSS-sel elbukik.
+
 ## Ábrák javítása (mentis-core-39)
 
 A lecke-ábrák rajzolója hibás volt: a több mint két soros „versus” ábrából csak az első kettő látszott (például per-bigfive: 5-ből 2), az összes idővonalon felesleges premortem-ív és „okok visszafelé” felirat jelent meg, a hosszabb szövegek levágódtak, és az ábra balra tolva állt a széles oldalon. Most a versus két oszlopban tördel és minden sort mutat, az idővonal pontjai szétosztva, a magasság a szöveghez igazodva, az ív csak a premortem leckén (arc), az ábra középre igazítva. Új teszt (figure geometry): minden lecke ábráján minden sor és pont jelen van, és a rajzvásznon belül marad; a régi rajzolóval a teszt elbukik.
