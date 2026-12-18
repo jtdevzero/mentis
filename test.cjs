@@ -64,6 +64,9 @@ await p.evaluate(()=>{s=empty();let d=dcToday();if(d.o.filter(o=>o[1]).length!==
  await p.evaluate(k=>{s=JSON.parse(k);save();go(26)},keep);
  await p.evaluate(()=>{s=empty();tools().sc['sc-viral']=[2,80,3];save()});await p.reload();if(await p.evaluate(()=>JSON.stringify(s.tools&&s.tools.sc))!=='{"sc-viral":[2,80,3]}')throw Error('scenario progress lost on reload');await p.evaluate(k=>{s=JSON.parse(k);save();go(26)},keep);console.log('scenario engine: graph, branching, levels, review, validation and reload passed')}
 {let keep=await p.evaluate(()=>{let k=JSON.stringify(s);s=empty();s.notes[1]='megmarad';tools().tpl[TPL[0].k]=['x'];save();return k});await p.reload();assert.equal(await p.evaluate(()=>s.notes[1]),'megmarad');assert.equal(await p.evaluate(()=>JSON.stringify(tools().tpl)),await p.evaluate(()=>JSON.stringify({[TPL[0].k]:['x']})));await p.evaluate(k=>{s=JSON.parse(k);save();go(26)},keep);console.log('state with templates survives reload passed')}
+await p.evaluate(()=>{for(let en of [false,true]){s=empty();s.en=en;for(let {l} of acLessons()){let f=l.fig,d=en?f.en:f.hu,h=lessonFigure(l),dom=new DOMParser().parseFromString(h,'text/html'),vb=dom.querySelector('svg').getAttribute('viewBox').split(' ').map(Number),n=f=>dom.querySelectorAll(f).length
+ if(f.type==='versus'&&n('.vs')!==d.length)throw Error('versus rows cut off '+l.k);if(f.type==='timeline'&&n('.dot')!==d.length)throw Error('timeline points '+l.k)
+ if(f.type==='versus'){for(let r of dom.querySelectorAll('.vs')){if(+r.getAttribute('x')+300>vb[2]||+r.getAttribute('y')+150>vb[3])throw Error('versus outside viewBox '+l.k)}}}}s=empty()});console.log('figure geometry passed')
 await p.evaluate(()=>navigator.serviceWorker.ready);await c.setOffline(true);await p.reload();assert.equal(await p.locator('section button').count(),1);assert.deepEqual(errors,[]);console.log('offline passed')
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})
 

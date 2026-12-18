@@ -42,7 +42,7 @@ article .wide{padding:18px;background:var(--bg)}article .wide:hover{border-color
 .part{border-top:1px solid var(--line);padding:18px 0 6px;scroll-margin-top:16px}.part h3{display:flex;gap:10px;align-items:center;margin:0 0 8px}.part h3 span{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--mint) 16%,transparent);color:var(--mint);font:600 12px monospace}
 .part ul{color:var(--low);padding-left:20px}.part li{margin:5px 0;max-width:73ch}.quizq{margin:8px 0 18px}
 .flash summary{cursor:pointer;font-weight:600;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.flash p{padding:6px 14px}
-.lfig{margin:6px 0;overflow-x:auto}.lfig svg{position:static;width:100%;max-width:640px;min-width:560px;height:auto;font:13px system-ui;fill:var(--ink);opacity:1!important}
+.lfig{margin:6px 0;overflow-x:auto}.lfig svg{display:block;margin:0 auto;position:static;width:100%;max-width:640px;min-width:560px;height:auto;font:13px system-ui;fill:var(--ink);opacity:1!important}
 .lfig text{fill:var(--ink)}.lfig .muted{fill:var(--low)}.lfig .small{font-size:13px;fill:var(--low)}.lfig .strong{font-weight:600}
 .lfig .ring{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 6}.lfig .node rect{fill:var(--card);stroke:var(--mint);stroke-width:1.5}.lfig .arc{fill:none;stroke:var(--mint);stroke-width:1.5}.lfig .fill-mint{fill:var(--mint)}
 .lfig .row-bg{fill:var(--card);stroke:var(--line)}.lfig .pill.ok{fill:#0f7a58}.lfig .pill.warn{fill:#8a5f00}.lfig .pill.bad{fill:#8b2a4a}.lfig .pilltext{fill:#fff;font-weight:600;font-size:12px}
