@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Új modul: Tanulási és kognitív mítoszok (mentis-core-42)
+
+Háromleckés modul (learnmyths, 115 lecke): tanulási stílusok (Pashler és mtsai. 2008, D: az összeillesztési hipotézisre gyakorlatilag nincs bizonyíték, de a szerzők szerint sok változatot nem teszteltek), agytréning (Simons és mtsai. 2016, D: a gyakorolt feladaton javulás igazolt, a távoli és mindennapi transzferre kevés a bizonyíték) és a jutalom–belső motiváció (Cerasoli és mtsai. 2014, B: 183 vizsgálat, N = 212 468, korrelációs, okságot nem bizonyít). Az állítások PubMed-abstractból.
+
 ## Menü és ábrák finomítása (mentis-core-41)
 
 Asztali nézetben a Kezdőlap gomb a menü elejére került (korábban a végén állt). Telefonon a „versus” ábra egy oszlopban, görgetés nélkül jelenik meg. Mind a hét ábratípust (cycle, checklist, matrix, versus, timeline, scale, signal) megmértem 375 és 1280 px szélességen: egyetlen elem sem lóg ki a rajzvászonból. Új tesztek: Kezdőlap az első gomb; mobil versus egy oszlop.
