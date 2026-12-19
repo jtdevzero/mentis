@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Menü és ábrák finomítása (mentis-core-41)
+
+Asztali nézetben a Kezdőlap gomb a menü elejére került (korábban a végén állt). Telefonon a „versus” ábra egy oszlopban, görgetés nélkül jelenik meg. Mind a hét ábratípust (cycle, checklist, matrix, versus, timeline, scale, signal) megmértem 375 és 1280 px szélességen: egyetlen elem sem lóg ki a rajzvászonból. Új tesztek: Kezdőlap az első gomb; mobil versus egy oszlop.
+
 ## Asztali menü javítása (mentis-core-40)
 
 Asztali nézetben a bal oldali menü több oszlopba tört (a Gyakorlás és a Tudástár a Tanulás mellé, a sávon kívülre), mert a magasságkorlátos oszlopos menü hullámzó sortöréssel volt beállítva. Most egy oszlop, amely függőlegesen görget. Új teszt (desktop menu single column): 1280×800 és 1920×1080 mellett minden menügomb ugyanabban az oszlopban áll; a régi CSS-sel elbukik.
