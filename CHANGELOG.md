@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Új modul: Stressz és alvás (mentis-core-43)
+
+Háromleckés modul (stresssleep, 118 lecke): rövid távú teljes alváshiány és a kognitív területek (Lim és Dinges 2010, B; csak a 48 óránál rövidebb teljes megvonásra, nem a mindennapi részlegesre), meditációs programok aktív kontrollos metaelemzése (Goyal és mtsai. 2014, B; mérsékelt bizonyíték szorongásra, depresszióra, fájdalomra, alacsony vagy nem elégséges a többire) és a stressz-szemlélet (Crum és mtsai. 2013, C; társulás, védő hatás nem bizonyított). Az állítások PubMed-abstractból, orvosi tanács nélkül.
+
 ## Új modul: Tanulási és kognitív mítoszok (mentis-core-42)
 
 Háromleckés modul (learnmyths, 115 lecke): tanulási stílusok (Pashler és mtsai. 2008, D: az összeillesztési hipotézisre gyakorlatilag nincs bizonyíték, de a szerzők szerint sok változatot nem teszteltek), agytréning (Simons és mtsai. 2016, D: a gyakorolt feladaton javulás igazolt, a távoli és mindennapi transzferre kevés a bizonyíték) és a jutalom–belső motiváció (Cerasoli és mtsai. 2014, B: 183 vizsgálat, N = 212 468, korrelációs, okságot nem bizonyít). Az állítások PubMed-abstractból.
