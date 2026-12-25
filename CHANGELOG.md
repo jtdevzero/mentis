@@ -3,6 +3,88 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Elérhetetlen hivatkozás törölve (mentis-core-48)
+
+A sat-premortem leckéből kikerült a hbr.org premortem-cikkének linkje (503-at adott). A módszer Gary Klein nevéhez kötése a szövegben megmaradt, ehhez most nincs link a leckében.
+
+## Független tartalomellenőrzés: a többi 101 lecke (mentis-core-46, core-47)
+
+Hat ügynök vetette össze a régebbi leckéket az elérhető abstractokkal (PubMed, Crossref) és hivatalos oldalakkal, mindkét nyelven; 260 csere. Jellemző hibák: a CIA Tradecraft Primernek tulajdonított, benne nem szereplő lépések (sat-kac, sat-indicators), a premortem-kísérlet eredményének téves leírása, a BATNA magyar meghatározása, B szintet kérdező kvíz C szintű leckéknél, megfigyeléses adatra írt oksági megfogalmazás, hu/en eltérések és magyartalanságok. A neg-batna ábra többé nem kap „Valószínűségi skála (ICD 203)” feliratot és százalékjeleket (cap mező). Core-47: telefonon a sat-indicators és a sat-ach ábra szélesebb betűtípusnál (a CI gépén) kilógott; javítva, a teszt most szélesebb betűvel mér. A grp-hidden és grp-safety forráslistája megkapta a szövegben hivatkozott metaelemzést (Lu 2012, Frazier 2017). Amihez nem volt olvasható abstract, ott az állítás változatlan.
+
+## Független tartalomellenőrzés: 20 lecke (mentis-core-45)
+
+Három ügynök vetette össze a selfreg, metacog, interrogation, devpsych, learnmyths, stresssleep és loneliness leckéket a PubMed-abstractokkal, mindkét nyelven (teljes szövegek nélkül). Javítva a nem alátámasztott vagy túlzó állítások, a hu/en eltérések és a magyar nyelvi hibák, többek között: a Dunlosky-áttekintés rangsorolása (a lecke azt írta, nem ellenőrizhető, pedig az abstract közli), a „független” kísérletsorozatok (közös szerző), a stressz-szemlélet eset kitalált kísérleti elrendezése, a Vohs-vizsgálatnak tulajdonított konfidenciaintervallum és az ACE-abstract következtetése. Nem ellenőrizhető abstract alapján: Shoda 1990, Nuhfer 2016, Gignac 2020 (csak cím).
+
+## Magány-modul és ábrák telefonon (mentis-core-44)
+
+Háromleckés modul (loneliness, 121 lecke): magány, elszigeteltség és halálozás (Holt-Lunstad és mtsai. 2015, B; megfigyeléses kapcsolat, nem egyéni jóslat), magányellenes beavatkozások (Masi és mtsai. 2011, C) és beszélgetés idegenekkel (Epley és Schroeder 2014, C). Telefonon (640 px alatt) mind a hét ábratípus 320 széles elrendezést kap, vízszintes görgetés nélkül. Javítva: a hosszú állapotszöveg asztali nézetben is kilógott a checklist címkéjéből (sal-scarcity), a jelölés színe a sorrendet követte a jelentés helyett (cls mező), a hosszú versus-sor kilógott a kártyából. Az új teszt (figures fit) minden leckét 375 és 1280 px-en, mindkét nyelven ellenőriz.
+
+## Új modul: Stressz és alvás (mentis-core-43)
+
+Háromleckés modul (stresssleep, 118 lecke): rövid távú teljes alváshiány és a kognitív területek (Lim és Dinges 2010, B; csak a 48 óránál rövidebb teljes megvonásra, nem a mindennapi részlegesre), meditációs programok aktív kontrollos metaelemzése (Goyal és mtsai. 2014, B; mérsékelt bizonyíték szorongásra, depresszióra, fájdalomra, alacsony vagy nem elégséges a többire) és a stressz-szemlélet (Crum és mtsai. 2013, C; társulás, védő hatás nem bizonyított). Az állítások PubMed-abstractból, orvosi tanács nélkül.
+
+## Új modul: Tanulási és kognitív mítoszok (mentis-core-42)
+
+Háromleckés modul (learnmyths, 115 lecke): tanulási stílusok (Pashler és mtsai. 2008, D: az összeillesztési hipotézisre gyakorlatilag nincs bizonyíték, de a szerzők szerint sok változatot nem teszteltek), agytréning (Simons és mtsai. 2016, D: a gyakorolt feladaton javulás igazolt, a távoli és mindennapi transzferre kevés a bizonyíték) és a jutalom–belső motiváció (Cerasoli és mtsai. 2014, B: 183 vizsgálat, N = 212 468, korrelációs, okságot nem bizonyít). Az állítások PubMed-abstractból.
+
+## Menü és ábrák finomítása (mentis-core-41)
+
+Asztali nézetben a Kezdőlap gomb a menü elejére került (korábban a végén állt). Telefonon a „versus” ábra egy oszlopban, görgetés nélkül jelenik meg. Mind a hét ábratípust (cycle, checklist, matrix, versus, timeline, scale, signal) megmértem 375 és 1280 px szélességen: egyetlen elem sem lóg ki a rajzvászonból. Új tesztek: Kezdőlap az első gomb; mobil versus egy oszlop.
+
+## Asztali menü javítása (mentis-core-40)
+
+Asztali nézetben a bal oldali menü több oszlopba tört (a Gyakorlás és a Tudástár a Tanulás mellé, a sávon kívülre), mert a magasságkorlátos oszlopos menü hullámzó sortöréssel volt beállítva. Most egy oszlop, amely függőlegesen görget. Új teszt (desktop menu single column): 1280×800 és 1920×1080 mellett minden menügomb ugyanabban az oszlopban áll; a régi CSS-sel elbukik.
+
+## Ábrák javítása (mentis-core-39)
+
+A lecke-ábrák rajzolója hibás volt: a több mint két soros „versus” ábrából csak az első kettő látszott (például per-bigfive: 5-ből 2), az összes idővonalon felesleges premortem-ív és „okok visszafelé” felirat jelent meg, a hosszabb szövegek levágódtak, és az ábra balra tolva állt a széles oldalon. Most a versus két oszlopban tördel és minden sort mutat, az idővonal pontjai szétosztva, a magasság a szöveghez igazodva, az ív csak a premortem leckén (arc), az ábra középre igazítva. Új teszt (figure geometry): minden lecke ábráján minden sor és pont jelen van, és a rajzvásznon belül marad; a régi rajzolóval a teszt elbukik.
+
+## Új modul: Fejlődéslélektan (mentis-core-38)
+
+Háromleckés modul (devpsych, 112 lecke): a téves hiedelem metaelemzése (Wellman és mtsai. 2001, B), a bukaresti véletlen elosztásos vizsgálat (Nelson és mtsai. 2007, C; az érzékeny időszak a szerzők szerint lehetséges, nem bizonyított) és az ACE-vizsgálat (Felitti és mtsai. 1998, C; megfigyeléses, csoportszintű, egyéni jóslatra nem alkalmas). Az állítások PubMed-abstractból; az ACE-abstract záró konklúziója a kapott szövegben csonka volt, ezért nem idézzük.
+
+## Új modul: Kihallgatás és hamis beismerés (mentis-core-37)
+
+Háromleckés modul (interrogation, 109 lecke), védekező és kritikus értékelő szemlélettel, útmutató nélkül: minimalizálás és alku (Russano és mtsai. 2005), kockázati körök és rögzítés (Kassin és mtsai. 2010; az ajánlás a szerzőké, nem mért hatás), kemény vs kapcsolatépítő megközelítés (Vrij és mtsai. 2017; hatásméretek az abstractból nem ellenőrizhetők). Mind C szint. Javítva: a metacog modul met-retrieval ábrája rossz alakú volt, és a lecke megnyitásakor hibát dobott; a validátor mostantól típusonként ellenőrzi az ábra adatainak alakját. A link-ellenőrző kiírja a nem ellenőrizhető DOI-kat.
+
+## Új modul: Metakogníció (mentis-core-36)
+
+Kétleckés modul (metacog, 106 lecke): a gördülékenység illúziója (Roediger és Karpicke 2006, Kornell és Bjork 2008, Bjork és mtsai. 2013 áttekintés) és a felidézéses gyakorlás (Karpicke és Blunt 2011). Mindkettő B szint, az állítások PubMed-abstractból. A Dunlosky-áttekintésnél csak az szerepel, hogy a gyakorlóteszt a vizsgált technikák között volt; a rangsor nem ellenőrzött, és a lecke ezt kimondja.
+
+## Új modul: Önszabályozás és önismeret (mentis-core-35)
+
+Háromleckés modul (selfreg, 104 lecke): énkimerülés (E szint, két előre regisztrált nagy ismétlés alapján), pillecukor-teszt (C, Watts és mtsai. kontrollált ismétlése), Dunning–Kruger (C; a két kritika csak a cikkcím alapján szerepel, az abstract nem ellenőrzött, ezt a lecke kimondja). A modul a Pszichológiai alapok készségterületbe került. A link-ellenőrző mostantól jelzi a visszavont, kivont és aggodalmat jelző (expression of concern) DOI-kat.
+
+## Három új forgatókönyv (mentis-core-34)
+
+A csendes tag (rejtett profil és pszichológiai biztonság), a magabiztos határidő (overconfidence, független becslések átlaga, premortem), az első beszélgetés a tanúval (kognitív interjú, vezető kérdés). Mindhárom meglévő, forrásolt leckéhez kötődik, a gráfot a validátor ellenőrzi.
+
+## Forgatókönyv-motor és mentés-javítás (mentis-core-33)
+
+Új közös motor (engine.js, scenarios.js, 27. oldal): elágazó állapotgép változókkal, feltételes következményekkel, utólagos értékeléssel (az utad, jobb lépés, tanulság) és adaptív nehézséggel (Vezetett, Önálló, Éles). Három kitalált forgatókönyv: sürgős utalás, az első szám az asztalon, lángol az üzem. A nehézség és a legjobb találati arány a mentésben van (tools.sc), a validátor ellenőrzi a gráfot és a mentést.
+
+Hiba javítva: ha a mentésben nem üres tools.tpl volt (a Sablonok oldal használata után), a betöltéskor a valid() a még nem inicializált const TPL-re hivatkozott, a hibát a try elnyelte, és a jegyzetek, haladás elvesztek. A betöltés mostantól a loadState()-ben fut az összes szkript után, regressziós teszttel.
+
+## Hozzáférhetőség: forráslinkek érintési célpontja (mentis-core-32)
+
+A forráslisták linkjei 20 px magasak voltak (mobilon 39, asztalon és TV-n 211 elem 24 px alatt). CSS-sel 44 px magasra hoztam őket, a szövegközi linkek változatlanok. Mérés után 0 elem van 24 px alatt.
+
+## Állításellenőrzés: PubMed-abstract alapú javítások (mentis-core-31)
+
+A PubMed- és Crossref-abstract alapján javított állítások mindkét nyelven. Szintváltás B→C: sal-socialproof (Bohner–Schlüter szerint a leíró norma előnye nem replikálódott), per-situation, def-influence. Új források: Ruggeri et al. (2020) és Brown et al. (2024) a dec-prospect, Abadie & Gay (2006) a dec-defaults leckében. Forrás nélküli mondatok gyengítve vagy kivéve: osint-verify, sat-cycle, cb-ach, osint-reliability, prs-correction.
+
+## Állításellenőrzés: a maradék 22 A/B lecke
+
+Az eredeti abstracttal vagy a lecke saját forráslistájával igazolt javítások mindkét nyelven. Szintváltás B→C: fct-tournament, cb-familiarity, cb-frame, cb-firstprice, cb-leading, cb-quiet (egyetlen forrás vagy egyetlen kutatócsoport, független replikáció nélkül). Kulcsok változatlanok, sw: mentis-core-30.
+
+## Állításellenőrzés: 40 lecke második és harmadik kör
+
+Crossref-abstract alapján javított állítások és szintek mindkét nyelven. Szintváltás: psy-memory, per-barnum, sat-probability, neg-anchor, psy-attention A→B; sat-indicators, neg-perspective, def-social-eng B→C. Új forrás: Lu, Yuan és McLeod (2012) a grp-hidden, Frazier és mtsai (2017) a grp-safety leckében. Kulcsok változatlanok, sw: mentis-core-29.
+
+## Állításellenőrzés: sat-premortem, sal-scarcity
+
+A premortem lecke bizonyíték-szövege igazodik Mitchell–Russo–Pennington (1989) absztraktjához: az első kísérletben az időperspektíva alig hatott, a kimenetel bizonytalansága alakította a magyarázatokat, ezért a premortem közvetlen kísérleti alátámasztása gyenge (szint marad C). A hiány-lecke Lynn (1991) metaanalíziséről szól, és a kereskedelmicikk-elméletet (Brock, 1968) idézi a forrásban nem szereplő veszteségkerülő magyarázat helyett. Kulcsok változatlanok, sw: mentis-core-28.
+
 ## Esetelemzések
 
 Minden korábbi témához részletes elemzés, hat új lecke, tizenkét új párbeszéd, ékezetfüggetlen keresés a részletes szövegben is. A mentés az eredeti kulcsokat használja. A szint a teljes tananyag arányát jelzi, a megszerzett XP megmarad.

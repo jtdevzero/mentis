@@ -25,11 +25,12 @@ const CAL=[
 ['A tengeri csillag halfaj.','The starfish is a species of fish.',0],
 ['A növények fotoszintézis közben oxigént termelnek.','Plants produce oxygen during photosynthesis.',1],
 ['A Szahara a világ legnagyobb hideg sivataga.','The Sahara is the largest cold desert in the world.',0]];
-function tools(){if(!s.tools||s.tools.constructor!==Object)s.tools={};let o=s.tools;if(!Array.isArray(o.cal))o.cal=[];if(!o.ach||o.ach.constructor!==Object)o.ach={h:['','',''],e:[],m:{}};if(!o.tpl||o.tpl.constructor!==Object)o.tpl={};return o}
+function tools(){if(!s.tools||s.tools.constructor!==Object)s.tools={};let o=s.tools;if(!Array.isArray(o.cal))o.cal=[];if(!o.ach||o.ach.constructor!==Object)o.ach={h:['','',''],e:[],m:{}};if(!o.tpl||o.tpl.constructor!==Object)o.tpl={};if(!o.sc||o.sc.constructor!==Object)o.sc={};return o}
 function validTools(x){if(x===undefined)return true;if(!x||x.constructor!==Object)return false
  if(x.cal!==undefined&&!(Array.isArray(x.cal)&&x.cal.length<=1000&&x.cal.every(r=>Array.isArray(r)&&r.length===3&&[50,60,70,80,90,100].includes(r[0])&&(r[1]===0||r[1]===1)&&Number.isSafeInteger(r[2]))))return false
  if(x.ach!==undefined){let a=x.ach;if(!a||a.constructor!==Object||!Array.isArray(a.h)||a.h.length>5||!a.h.every(v=>typeof v=='string'&&v.length<=200)||!Array.isArray(a.e)||a.e.length>10||!a.e.every(v=>typeof v=='string'&&v.length<=300)||!a.m||a.m.constructor!==Object||!Object.entries(a.m).every(([k,v])=>/^[0-9]-[0-9]$/.test(k)&&['C','I','N'].includes(v)))return false}
  if(x.tpl!==undefined){if(!x.tpl||x.tpl.constructor!==Object)return false;if(!Object.entries(x.tpl).every(([k,v])=>TPL.some(p=>p.k===k)&&Array.isArray(v)&&v.length<=8&&v.every(z=>typeof z=='string'&&z.length<=4000)))return false}
+ if(x.sc!==undefined){if(!x.sc||x.sc.constructor!==Object)return false;if(!Object.entries(x.sc).every(([k,v])=>SCN.some(d=>d.k===k)&&Array.isArray(v)&&v.length===3&&[1,2,3].includes(v[0])&&Number.isSafeInteger(v[1])&&v[1]>=0&&v[1]<=100&&Number.isSafeInteger(v[2])&&v[2]>=0&&v[2]<=9999))return false}
  if(x.sm!==undefined){if(!x.sm||x.sm.constructor!==Object)return false;if(!Object.entries(x.sm).every(([k,v])=>/^(0|[1-9][0-9]{0,2})$/.test(k)&&Array.isArray(v)&&v.length===2&&Number.isSafeInteger(v[0])&&v[0]>=1&&v[0]<=3650&&typeof v[1]=='number'&&v[1]>=1.3&&v[1]<=3))return false}
  if(x.dc!==undefined){if(!x.dc||x.dc.constructor!==Object)return false;let e=Object.entries(x.dc);if(e.length>800||!e.every(([k,v])=>/^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/.test(k)&&(v===0||v===1)))return false}
  return true}
@@ -191,11 +192,11 @@ function cardGrade(i,g){let m=tools().sm||(tools().sm={}),c=m[i]||[0,2.5],iv=c[0
 /* Képességfa: tíz képességterület, a lecke-előrehaladásból számolva (nincs külön mentett állapot) */
 glyphs[25]='M12 21V10M12 10L6 5M12 10L18 5M12 14L8 11M12 14L16 11M5 21H19';
 const SKILLS=[
-{n:['Pszichológiai alapok','Psychology foundations'],m:['psych','personality','learning']},
+{n:['Pszichológiai alapok','Psychology foundations'],m:['psych','personality','learning','selfreg','metacog','devpsych','learnmyths']},
 {n:['Döntés és torzítások','Decisions and biases'],m:['decision','forecasting','research']},
-{n:['Motiváció és érzelem','Motivation and emotion'],m:['motivation','emotion']},
-{n:['Társas hatás és csoportok','Social influence and groups'],m:['groups','persuasion','communication']},
-{n:['Interjú és megfigyelés','Interviewing and observation'],m:['interview','casebook']},
+{n:['Motiváció és érzelem','Motivation and emotion'],m:['motivation','emotion','stresssleep']},
+{n:['Társas hatás és csoportok','Social influence and groups'],m:['groups','persuasion','communication','loneliness']},
+{n:['Interjú és megfigyelés','Interviewing and observation'],m:['interview','casebook','interrogation']},
 {n:['Tárgyalás','Negotiation'],m:['negotiation']},
 {n:['Értékesítés','Selling'],m:['salespsych','salesacademy']},
 {n:['Védekezés a manipuláció ellen','Defence against manipulation'],m:['defence','darkpsych']},
