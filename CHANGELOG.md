@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Független tartalomellenőrzés: 20 lecke (mentis-core-45)
+
+Három ügynök vetette össze a selfreg, metacog, interrogation, devpsych, learnmyths, stresssleep és loneliness leckéket a PubMed-abstractokkal, mindkét nyelven (teljes szövegek nélkül). Javítva a nem alátámasztott vagy túlzó állítások, a hu/en eltérések és a magyar nyelvi hibák, többek között: a Dunlosky-áttekintés rangsorolása (a lecke azt írta, nem ellenőrizhető, pedig az abstract közli), a „független” kísérletsorozatok (közös szerző), a stressz-szemlélet eset kitalált kísérleti elrendezése, a Vohs-vizsgálatnak tulajdonított konfidenciaintervallum és az ACE-abstract következtetése. Nem ellenőrizhető abstract alapján: Shoda 1990, Nuhfer 2016, Gignac 2020 (csak cím).
+
 ## Magány-modul és ábrák telefonon (mentis-core-44)
 
 Háromleckés modul (loneliness, 121 lecke): magány, elszigeteltség és halálozás (Holt-Lunstad és mtsai. 2015, B; megfigyeléses kapcsolat, nem egyéni jóslat), magányellenes beavatkozások (Masi és mtsai. 2011, C) és beszélgetés idegenekkel (Epley és Schroeder 2014, C). Telefonon (640 px alatt) mind a hét ábratípus 320 széles elrendezést kap, vízszintes görgetés nélkül. Javítva: a hosszú állapotszöveg asztali nézetben is kilógott a checklist címkéjéből (sal-scarcity), a jelölés színe a sorrendet követte a jelentés helyett (cls mező), a hosszú versus-sor kilógott a kártyából. Az új teszt (figures fit) minden leckét 375 és 1280 px-en, mindkét nyelven ellenőriz.
