@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Gyorsabb első betöltés (mentis-core-49)
+
+A leckék és a torzítás-atlasz szövege külön lessons.js fájlba került; az index.html csak a kulcsokat, címeket és kártyaszámokat kapja, ezért a kezdőlap és a mentett haladás a teljes szöveg nélkül is működik. A többi oldal a betöltésig „Betöltés…” feliratot mutat, hiba esetén újratöltés gombot. A service worker a tartalom-hash-es lessons.js-t a gyorsítótárból adja. A „HTML letöltése” továbbra is egyetlen, teljes fájlt ad. Mérve (helyi szerver, gzip, 1,6 Mbit/s, CPU/4, 375×812, 3 futás mediánja): a kezdőlap 3,6 s helyett 1,2 s; a teljes szöveg 3,7 s körül érkezik meg.
+
 ## Elérhetetlen hivatkozás törölve (mentis-core-48)
 
 A sat-premortem leckéből kikerült a hbr.org premortem-cikkének linkje (503-at adott). A módszer Gary Klein nevéhez kötése a szövegben megmaradt, ehhez most nincs link a leckében.

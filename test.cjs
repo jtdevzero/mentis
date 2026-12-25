@@ -69,6 +69,22 @@ await p.evaluate(()=>{s=empty();let d=dcToday();if(d.o.filter(o=>o[1]).length!==
 await p.evaluate(()=>{for(let en of [false,true]){s=empty();s.en=en;for(let {l} of acLessons()){let f=l.fig,d=en?f.en:f.hu,h=lessonFigure(l),dom=new DOMParser().parseFromString(h,'text/html'),vb=dom.querySelector('svg').getAttribute('viewBox').split(' ').map(Number),n=f=>dom.querySelectorAll(f).length
  if(f.type==='versus'&&n('.vs')!==d.length)throw Error('versus rows cut off '+l.k);if(f.type==='timeline'&&n('.dot')!==d.length)throw Error('timeline points '+l.k)
  if(f.type==='versus'){for(let r of dom.querySelectorAll('.vs')){if(+r.getAttribute('x')+300>vb[2]||+r.getAttribute('y')+ +r.getAttribute('height')>vb[3])throw Error('versus outside viewBox '+l.k)}}}}s=empty()});console.log('figure geometry passed')
-await p.evaluate(()=>navigator.serviceWorker.ready);await c.setOffline(true);await p.reload();assert.equal(await p.locator('section button').count(),1);assert.deepEqual(errors,[]);console.log('offline passed')
+await p.evaluate(()=>navigator.serviceWorker.ready);await c.setOffline(true);await p.reload();assert.equal(await p.locator('section button').count(),1);await p.waitForFunction(()=>dataReady&&!!modules[0].lessons[0].hu.theory,null,{timeout:5000});assert.deepEqual(errors,[]);console.log('offline passed')
+// Lesson texts arrive later than the page: saved progress must survive, the home page must work, other pages must wait.
+{const c2=await b.newContext({serviceWorkers:'block'}),q=await c2.newPage(),errs=[];q.on('pageerror',e=>errs.push(e.stack))
+await q.goto('http://127.0.0.1:4330');const saved=await q.evaluate(()=>{const l=modules[3].lessons[1];s=empty();s.ac={done:{[l.k]:Date.now()},quiz:{[l.k+'#0']:1},cards:{[l.k+'#1']:[Date.now()-1,1,2.5]},notes:{[l.k]:'saját'}};kbState().cards[biases[5].k]=[Date.now()-1,1,2.5];save();return JSON.stringify([s.ac,s.kb])})
+const state=()=>q.evaluate(()=>JSON.stringify([s.ac,s.kb])),homeText=()=>q.locator('main').innerText()
+const full=await (async()=>{await q.reload();return homeText()})()
+let release,gate=new Promise(r=>release=r);await q.route(/lessons\.js/,async route=>{await gate;await route.continue()})
+await q.reload({waitUntil:'commit'});await q.locator('section button').waitFor()
+assert.equal(await q.evaluate(()=>dataReady),false);assert.equal(await homeText(),full,'home before data');assert.equal(await state(),saved,'progress before data')
+await q.locator('section button').click();assert.equal(await q.locator('main [role=status]').count(),1,'loading notice')
+release();await q.locator('article.lesson').waitFor();assert.equal(await state(),saved,'progress after data')
+await q.unroute(/lessons\.js/);await q.route(/lessons\.js/,route=>route.abort());await q.reload();await q.locator('main [role=alert]').waitFor();assert.equal(await state(),saved,'progress after failed load')
+await q.unroute(/lessons\.js/);await q.reload()
+// The downloaded single file contains the lesson texts.
+const [dl]=await Promise.all([q.waitForEvent('download'),q.evaluate(()=>offline())]);const file=require('path').join(require('os').tmpdir(),'mentis-standalone.html');await dl.saveAs(file)
+const q2=await c2.newPage();q2.on('pageerror',e=>errs.push(e.stack));await c2.setOffline(true);await q2.goto('file://'+file);assert.equal(await q2.evaluate(()=>dataReady&&biases.every(x=>x.hu&&x.en)&&acLessons().every(({l})=>l.hu.theory&&l.en.theory)),true,'standalone file is complete')
+assert.deepEqual(errs,[]);await c2.close();console.log('split data passed')}
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})
 

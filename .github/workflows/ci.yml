@@ -21,7 +21,7 @@ jobs:
       - name: Build
         run: node build.cjs
       - name: Committed index.html matches the build
-        run: git diff --exit-code index.html
+        run: git diff --exit-code index.html lessons.js
       - name: Content audit
         run: node tools/validate-content.cjs
       - name: Browser tests
@@ -38,4 +38,5 @@ jobs:
           if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then echo "no base commit"; exit 0; fi
           mkdir -p /tmp/prev
           for f in index.html sw.js manifest.webmanifest mark.svg; do git show "$BASE:$f" > /tmp/prev/$f; done
+          if git cat-file -e "$BASE:lessons.js"; then git show "$BASE:lessons.js" > /tmp/prev/lessons.js; fi
           MENTIS_PREVIOUS_DIST=/tmp/prev/ node upgrade.cjs
