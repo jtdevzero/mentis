@@ -195,7 +195,7 @@ const SKILLS=[
 {n:['Pszichológiai alapok','Psychology foundations'],m:['psych','personality','learning','selfreg','metacog','devpsych','learnmyths']},
 {n:['Döntés és torzítások','Decisions and biases'],m:['decision','forecasting','research']},
 {n:['Motiváció és érzelem','Motivation and emotion'],m:['motivation','emotion','stresssleep']},
-{n:['Társas hatás és csoportok','Social influence and groups'],m:['groups','persuasion','communication']},
+{n:['Társas hatás és csoportok','Social influence and groups'],m:['groups','persuasion','communication','loneliness']},
 {n:['Interjú és megfigyelés','Interviewing and observation'],m:['interview','casebook','interrogation']},
 {n:['Tárgyalás','Negotiation'],m:['negotiation']},
 {n:['Értékesítés','Selling'],m:['salespsych','salesacademy']},

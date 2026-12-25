@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Magány-modul és ábrák telefonon (mentis-core-44)
+
+Háromleckés modul (loneliness, 121 lecke): magány, elszigeteltség és halálozás (Holt-Lunstad és mtsai. 2015, B; megfigyeléses kapcsolat, nem egyéni jóslat), magányellenes beavatkozások (Masi és mtsai. 2011, C) és beszélgetés idegenekkel (Epley és Schroeder 2014, C). Telefonon (640 px alatt) mind a hét ábratípus 320 széles elrendezést kap, vízszintes görgetés nélkül. Javítva: a hosszú állapotszöveg asztali nézetben is kilógott a checklist címkéjéből (sal-scarcity), a jelölés színe a sorrendet követte a jelentés helyett (cls mező), a hosszú versus-sor kilógott a kártyából. Az új teszt (figures fit) minden leckét 375 és 1280 px-en, mindkét nyelven ellenőriz.
+
 ## Új modul: Stressz és alvás (mentis-core-43)
 
 Háromleckés modul (stresssleep, 118 lecke): rövid távú teljes alváshiány és a kognitív területek (Lim és Dinges 2010, B; csak a 48 óránál rövidebb teljes megvonásra, nem a mindennapi részlegesre), meditációs programok aktív kontrollos metaelemzése (Goyal és mtsai. 2014, B; mérsékelt bizonyíték szorongásra, depresszióra, fájdalomra, alacsony vagy nem elégséges a többire) és a stressz-szemlélet (Crum és mtsai. 2013, C; társulás, védő hatás nem bizonyított). Az állítások PubMed-abstractból, orvosi tanács nélkül.
