@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Független tartalomellenőrzés: a többi 101 lecke (mentis-core-46)
+
+Hat ügynök vetette össze a régebbi leckéket az elérhető abstractokkal (PubMed, Crossref) és hivatalos oldalakkal, mindkét nyelven; 260 csere. Jellemző hibák: a CIA Tradecraft Primernek tulajdonított, benne nem szereplő lépések (sat-kac, sat-indicators), a premortem-kísérlet eredményének téves leírása, a BATNA magyar meghatározása, B szintet kérdező kvíz C szintű leckéknél, megfigyeléses adatra írt oksági megfogalmazás, hu/en eltérések és magyartalanságok. A neg-batna ábra többé nem kap „Valószínűségi skála (ICD 203)” feliratot és százalékjeleket (cap mező). A grp-hidden és grp-safety forráslistája megkapta a szövegben hivatkozott metaelemzést (Lu 2012, Frazier 2017). Amihez nem volt olvasható abstract, ott az állítás változatlan.
+
 ## Független tartalomellenőrzés: 20 lecke (mentis-core-45)
 
 Három ügynök vetette össze a selfreg, metacog, interrogation, devpsych, learnmyths, stresssleep és loneliness leckéket a PubMed-abstractokkal, mindkét nyelven (teljes szövegek nélkül). Javítva a nem alátámasztott vagy túlzó állítások, a hu/en eltérések és a magyar nyelvi hibák, többek között: a Dunlosky-áttekintés rangsorolása (a lecke azt írta, nem ellenőrizhető, pedig az abstract közli), a „független” kísérletsorozatok (közös szerző), a stressz-szemlélet eset kitalált kísérleti elrendezése, a Vohs-vizsgálatnak tulajdonított konfidenciaintervallum és az ACE-abstract következtetése. Nem ellenőrizhető abstract alapján: Shoda 1990, Nuhfer 2016, Gignac 2020 (csak cím).
