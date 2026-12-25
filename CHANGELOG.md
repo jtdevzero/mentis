@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Elérhetetlen hivatkozás törölve (mentis-core-48)
+
+A sat-premortem leckéből kikerült a hbr.org premortem-cikkének linkje (503-at adott). A módszer Gary Klein nevéhez kötése a szövegben megmaradt, ehhez most nincs link a leckében.
+
 ## Független tartalomellenőrzés: a többi 101 lecke (mentis-core-46, core-47)
 
 Hat ügynök vetette össze a régebbi leckéket az elérhető abstractokkal (PubMed, Crossref) és hivatalos oldalakkal, mindkét nyelven; 260 csere. Jellemző hibák: a CIA Tradecraft Primernek tulajdonított, benne nem szereplő lépések (sat-kac, sat-indicators), a premortem-kísérlet eredményének téves leírása, a BATNA magyar meghatározása, B szintet kérdező kvíz C szintű leckéknél, megfigyeléses adatra írt oksági megfogalmazás, hu/en eltérések és magyartalanságok. A neg-batna ábra többé nem kap „Valószínűségi skála (ICD 203)” feliratot és százalékjeleket (cap mező). Core-47: telefonon a sat-indicators és a sat-ach ábra szélesebb betűtípusnál (a CI gépén) kilógott; javítva, a teszt most szélesebb betűvel mér. A grp-hidden és grp-safety forráslistája megkapta a szövegben hivatkozott metaelemzést (Lu 2012, Frazier 2017). Amihez nem volt olvasható abstract, ott az állítás változatlan.
