@@ -1,4 +1,4 @@
-const key='mentis-core-49'
+const key='mentis-core-50'
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(async c=>{await c.addAll(['./','./index.html','./mark.svg','./manifest.webmanifest'].map(u=>new Request(u,{cache:'reload'})))
 // The lesson texts have a content hash in their URL; take the exact one the cached page asks for.
 const m=(await (await c.match('./index.html')).text()).match(/<script src="(lessons\.js\?v=[0-9a-f]+)"/);if(m)await c.add('./'+m[1])}).then(()=>self.skipWaiting())))

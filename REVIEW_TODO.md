@@ -31,7 +31,9 @@ Továbbra is nyitott (csak keresőösszefoglaló vagy nincs elérhető elsődleg
 
 ## 101 lecke független ellenőrzése (core-46)
 
-A lenti nyitott pontok egy részét ez a kör a szövegben gyengítette vagy javította; a lista nincs pontonként újraegyeztetve. Abstract nélkül maradt többek között: Hulnick 2006, Chang 2017, Schwenk 1990, Memon 2010 (az A szint erre az egy metaelemzésre épül), Wineburg 2022, Irwin–Mandel 2019, Wood–Porter 2019, Bond–Smith 1996, Stasser–Titus 1985, Kluger–DeNisi 1996, Forer 1949, Kahneman–Tversky 1979, Johnson–Goldstein 2003, Loftus–Palmer 1974, Harsey–Freyd, Dutton–Goodman, Pinkley 1994.
+A lenti nyitott pontok egy részét ez a kör a szövegben gyengítette vagy javította; a lista nincs pontonként újraegyeztetve. Abstract nélkül maradt többek között: Hulnick 2006, Chang 2017, Schwenk 1990, Wineburg 2022, Irwin–Mandel 2019, Wood–Porter 2019, Bond–Smith 1996, Stasser–Titus 1985, Kluger–DeNisi 1996, Forer 1949, Kahneman–Tversky 1979, Johnson–Goldstein 2003, Loftus–Palmer 1974, Harsey–Freyd, Dutton–Goodman, Pinkley 1994.
+
+Memon 2010: a teljes kézirat elolvasva (core-50), az A szint indokolt. Bond–Smith 1996 (grp-conformity, A): nincs elérhető abstract; az A szint a metaelemzés műfajából következik, a konkrét számok (133 vizsgálat, 17 ország) csak keresőösszefoglalóval egyeztek.
 
 ## Még ellenőrizendő (nyitott pontok)
 Az eredeti abstract nem volt elérhető (Crossrefben nincs, PubMed cikkoldal botellenőrzés, kiadói hostok tiltottak); kézi ellenőrzés kell:
