@@ -6,7 +6,9 @@ const NAV_GROUPS=[[['Tanulás','Learn'],[17,25,26,20,21,1,14,13]],[['Gyakorlás'
 function valid(x){return x?.version===1&&validBookmark(x.bookmark)&&(!x.theme||['Intelligence','Classified','Neural','Academy','Jewel'].includes(x.theme))&&validTools(x.tools)&&['en','light','still'].every(k=>typeof x[k]=='boolean')&&['notes','done','due'].every(k=>x[k]?.constructor===Object&&Object.entries(x[k]).every(([i,v])=>/^(0|[1-9][0-9]*)$/.test(i)&&Number(i)<data.length/2&&(k=='notes'?typeof v=='string'&&v.length<=8000:Number.isSafeInteger(v)&&v>0&&v<8640000000000000)))}
 let s=empty(),page=0,id=0,L,step=0,choice=-1,flip=false
 /* A mentés betöltése az összes szkript után fut (build.cjs), mert a valid() későbbi const-okra (TPL) hivatkozik */
-function loadState(){try{let x=JSON.parse(localStorage.mentis1);if(valid(x))s=x}catch{}}
+function loadState(){let raw;try{raw=localStorage.mentis1;let x=JSON.parse(raw);if(valid(x)){s=x;return}}catch{}
+ /* az érvénytelen mentést az első save() felülírná: egy példánya megmarad, és a felhasználó üzenetet kap */
+ if(raw){try{localStorage.mentis1_rejected=raw}catch{};setTimeout(()=>{$('output').textContent=t('A korábbi mentés sérült volt. Egy példánya megmaradt a böngészőben (mentis1_rejected).','The earlier save was invalid. A copy was kept in this browser (mentis1_rejected).')},0)}}
 const t=(a,b)=>s.en?b:a,save=()=>{try{localStorage.mentis1=JSON.stringify(s)}catch{$('output').textContent=t('Mentés sikertelen, exportálj!','Storage unavailable, export now!')}}
 function btn(label,fn,c=''){return '<button class="'+c+'" onclick="'+fn+'">'+label+'</button>'}
 function start(i,n=0){id=i;step=n;choice=-1;flip=Math.random()<.5;go(7)}

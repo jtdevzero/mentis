@@ -56,6 +56,10 @@ Az eredeti abstract nem volt elérhető (Crossrefben nincs, PubMed cikkoldal bot
 - Kör 4 (a maradék 22 A/B lecke) nyitott pontjai: res-phacking ("egy kísérlet" vs két kísérlet: csak keresőösszefoglaló, a Simmons-cikk teljes szövege kell), mot-rewards ("következetes" gyengítendő, 128 vizsgálat, d-értékek), mot-goals (a konkrét és nehéz célok állítás, moderátorok: Locke–Latham teljes szöveg), mot-efficacy (kétirányúság, r = .38 és 114 vizsgálat csak keresőösszefoglaló), res-replication (97% vs 36% csak keresőösszefoglaló), res-camerer ("előre regisztrált" szó az abstractból), cb-gaze (tekintet-specifikus számot a forrás nem ad), cb-feedback (d = .41 és "több mint harmad" csak keresőösszefoglaló), cb-face ("személy elbeszélése" a fig-ben gyakorlati javaslat, nem a review eredménye), cb-firstvoice (a "két terminus" nem a review szava; fig/myths megtartva), drk-silent (laboratóriumi kitétel), lrn-spacing (Cepeda abstract: PubMed 16719566 kézzel), sal-adaptive (Verbeke moderátorok csak keresőösszefoglaló)
 - A sal-scarcity (Worchel 1975 süti-állítás) és a sat-premortem (Veinott–Klein–Wiggins) korábbi nyitott pontjai maradnak
 
+## Független QA (core-51) nyitott megjegyzései
+- A valid() elfogad ismeretlen kulcsokat bármekkora mérettel (mért kár nincs; javaslat: ismeretlen kulcsok eldobása)
+- Nem vizsgált: git-történet titkokra, a scenarios/engine/labs/learning/reader/design fájlok teljes olvasása, nem Chromium böngészők; axe és Lighthouse nem futott
+
 ## Mérés még hiányzik
 - Mérve (Chromium, 375×812 mobil, 1280×800 asztal, 1920×1080 TV, 23 oldal): kontrasztból 0 hiba, 0 vízszintes túlcsordulás, 0 darab 12 px alatti betű. CLS mobilon 0,066, asztalon és TV-n 0. LCP 2,7–2,8 s (helyi szerver, tömörítés nélkül). A core-49 óta a leckeszöveg külön fájlban van, az új mérés a CHANGELOG-ban
 - Helyesbítés (core-51): a fenti LCP 2,7–2,8 s és CLS 0,066 a mérőszkript lapváltásaiból adódott, nem valódi betöltési érték. Valódi betöltés lapváltás nélkül (375×812, gzip, 1,6 Mbit/s, CPU/4, 3 futás): CLS 0, LCP 1,16–1,26 s

@@ -86,5 +86,12 @@ await q.unroute(/lessons\.js/);await q.reload()
 const [dl]=await Promise.all([q.waitForEvent('download'),q.evaluate(()=>offline())]);const file=require('path').join(require('os').tmpdir(),'mentis-standalone.html');await dl.saveAs(file)
 const q2=await c2.newPage();q2.on('pageerror',e=>errs.push(e.stack));await c2.setOffline(true);await q2.goto('file://'+file);assert.equal(await q2.evaluate(()=>dataReady&&biases.every(x=>x.hu&&x.en)&&acLessons().every(({l})=>l.hu.theory&&l.en.theory)),true,'standalone file is complete')
 assert.deepEqual(errs,[]);await c2.close();console.log('split data passed')}
+// Hardening found by the independent QA: user text never becomes markup, the daily log cannot outgrow its own validator, a rejected save is kept.
+{const c3=await b.newContext({serviceWorkers:'block'}),q=await c3.newPage(),errs=[];q.on('pageerror',e=>errs.push(e.stack));await q.goto('http://127.0.0.1:4330');await q.waitForFunction(()=>dataReady)
+assert.deepEqual(await q.evaluate(()=>{s=empty();tools().ach={h:['<img src=x onerror="window.__x=1">','H2'],e:['E'],m:{'0-0':'C','0-1':'I'}};if(!valid(s))throw Error('state');go(19);return [document.querySelectorAll('main img').length,document.querySelector('main').textContent.includes('<img src=x')]}),[0,true],'hypothesis name is escaped')
+assert.equal(await q.evaluate(()=>{s=empty();const m=tools().dc={};for(let i=1;i<=800;i++)m[new Date(Date.UTC(2020,0,i)).toISOString().slice(0,10)]=1;dcAnswer(0);return Object.keys(tools().dc).length===800&&valid(s)&&tools().dc[dcToday().key]!==undefined&&tools().dc['2020-01-01']===undefined}),true,'daily log is pruned')
+await q.evaluate(()=>{localStorage.mentis1=JSON.stringify({version:1,notes:{0:'fontos jegyzet'},done:{},due:{},en:false,light:true,still:false,theme:'Foo'})});await q.reload();await q.waitForFunction(()=>dataReady)
+assert.equal(await q.evaluate(()=>(localStorage.mentis1_rejected||'').includes('fontos jegyzet')&&!s.notes[0]&&document.querySelector('output').textContent.length>0),true,'rejected save is kept')
+assert.deepEqual(errs,[]);await c3.close();console.log('hardening passed')}
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})
 

@@ -1347,7 +1347,9 @@ const NAV_GROUPS=[[['Tanulás','Learn'],[17,25,26,20,21,1,14,13]],[['Gyakorlás'
 function valid(x){return x?.version===1&&validBookmark(x.bookmark)&&(!x.theme||['Intelligence','Classified','Neural','Academy','Jewel'].includes(x.theme))&&validTools(x.tools)&&['en','light','still'].every(k=>typeof x[k]=='boolean')&&['notes','done','due'].every(k=>x[k]?.constructor===Object&&Object.entries(x[k]).every(([i,v])=>/^(0|[1-9][0-9]*)$/.test(i)&&Number(i)<data.length/2&&(k=='notes'?typeof v=='string'&&v.length<=8000:Number.isSafeInteger(v)&&v>0&&v<8640000000000000)))}
 let s=empty(),page=0,id=0,L,step=0,choice=-1,flip=false
 /* A mentés betöltése az összes szkript után fut (build.cjs), mert a valid() későbbi const-okra (TPL) hivatkozik */
-function loadState(){try{let x=JSON.parse(localStorage.mentis1);if(valid(x))s=x}catch{}}
+function loadState(){let raw;try{raw=localStorage.mentis1;let x=JSON.parse(raw);if(valid(x)){s=x;return}}catch{}
+ /* az érvénytelen mentést az első save() felülírná: egy példánya megmarad, és a felhasználó üzenetet kap */
+ if(raw){try{localStorage.mentis1_rejected=raw}catch{};setTimeout(()=>{$('output').textContent=t('A korábbi mentés sérült volt. Egy példánya megmaradt a böngészőben (mentis1_rejected).','The earlier save was invalid. A copy was kept in this browser (mentis1_rejected).')},0)}}
 const t=(a,b)=>s.en?b:a,save=()=>{try{localStorage.mentis1=JSON.stringify(s)}catch{$('output').textContent=t('Mentés sikertelen, exportálj!','Storage unavailable, export now!')}}
 function btn(label,fn,c=''){return '<button class="'+c+'" onclick="'+fn+'">'+label+'</button>'}
 function start(i,n=0){id=i;step=n;choice=-1;flip=Math.random()<.5;go(7)}
@@ -1753,7 +1755,7 @@ function achView(){let a=tools().ach,H=a.h.length,E=a.e.length,mk=(r,c)=>a.m[r+'
  let nd=[];for(let r=0;r<E;r++){let v=a.h.map((_,c)=>mk(r,c));if(v.every(x=>x)&&new Set(v).size===1)nd.push(r+1)}
  h+='<div class=row>'+(E<10?btn(t('+ Bizonyíték','+ Evidence'),'achAdd(1)'):'')+(H<5?btn(t('+ Hipotézis','+ Hypothesis'),'achAdd(0)'):'')+btn(t('Törlés','Clear'),'achClear()')+'</div>'
  let filled=E&&a.h.every(x=>x)&&Object.keys(a.m).length>=E*H
- if(filled){let best=Math.min(...inc);h+='<p><b>'+t('Legkevesebb ellentmondás: ','Fewest inconsistencies: ')+a.h.filter((_,c)=>inc[c]===best).join(', ')+'</b></p>'+(nd.length?'<p>'+t('Nem diagnosztikus bizonyíték (minden hipotézisnél ugyanaz): ','Non-diagnostic evidence (same for every hypothesis): ')+nd.map(n=>'E'+n).join(', ')+'</p>':'')+'<p><small>'+t('A rangsor nem bizonyítja a nyertest, csak azt mutatja, melyik hipotézist cáfolja a legkevesebb adat. Gondold végig, mi hiányzik.','The ranking does not prove the winner, it shows which hypothesis the fewest data contradict. Think about what is missing.')+'</small></p>'}
+ if(filled){let best=Math.min(...inc);h+='<p><b>'+t('Legkevesebb ellentmondás: ','Fewest inconsistencies: ')+a.h.filter((_,c)=>inc[c]===best).map(esc).join(', ')+'</b></p>'+(nd.length?'<p>'+t('Nem diagnosztikus bizonyíték (minden hipotézisnél ugyanaz): ','Non-diagnostic evidence (same for every hypothesis): ')+nd.map(n=>'E'+n).join(', ')+'</p>':'')+'<p><small>'+t('A rangsor nem bizonyítja a nyertest, csak azt mutatja, melyik hipotézist cáfolja a legkevesebb adat. Gondold végig, mi hiányzik.','The ranking does not prove the winner, it shows which hypothesis the fewest data contradict. Think about what is missing.')+'</small></p>'}
  return h}
 function esc(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function achAdd(e){let a=tools().ach;(e?a.e:a.h).push('');save();go(19)}
@@ -1899,7 +1901,7 @@ function skView(){let d=skData();return '<p>'+t('Tíz képességterület. A szin
 glyphs[26]='M4 20H20M7 20V13M12 20V6M17 20V10M4 4L9 8L14 3L20 7';
 const dkey=ts=>new Date(ts).toISOString().slice(0,10)
 function dcToday(){let n=Math.floor(Date.now()/day),all=acLessons(),{l}=all[n%all.length],q=ax(l).quiz[n%3],o=q.a.map((v,i)=>[v,i===0]),r=n%3;return {key:dkey(Date.now()),l,q,o:o.map((_,i)=>o[(i+r)%3])}}
-function dcAnswer(j){let d=dcToday(),m=tools().dc||(tools().dc={});if(m[d.key]!==undefined)return;m[d.key]=d.o[j][1]?1:0;save();go(26)}
+function dcAnswer(j){let d=dcToday(),m=tools().dc||(tools().dc={});if(m[d.key]!==undefined)return;m[d.key]=d.o[j][1]?1:0;/* a validTools 800 napot enged: a legrégebbi napok kiesnek, különben a 801. válasz után az egész mentés érvénytelen lenne */let ks=Object.keys(m).sort();while(ks.length>800)delete m[ks.shift()];save();go(26)}
 function dcStreak(){let m=tools().dc||{},n=0,t0=Date.now();if(m[dkey(t0)]===undefined)t0-=day;while(m[dkey(t0)]!==undefined){n++;t0-=day}return n}
 function dcChart(){let st=acState(),m=tools().dc||{},days=[...Array(30)].map((_,i)=>dkey(Date.now()-(29-i)*day)),cnt=days.map(k=>Object.values(st.done).filter(v=>dkey(v)===k).length),mx=Math.max(1,...cnt),W=300,H=90
  return '<svg viewBox="0 0 '+W+' '+(H+22)+'" role=img aria-label="'+t('Teljesített leckék és napi kihívások az elmúlt 30 napban','Completed lessons and daily challenges in the last 30 days')+'" style="width:100%;max-width:600px">'+days.map((k,i)=>{let h=Math.round(cnt[i]/mx*H),x=i*10;return '<rect x="'+(x+1)+'" y="'+(H-h)+'" width="8" height="'+h+'" fill="#1f64b0"/><circle cx="'+(x+5)+'" cy="'+(H+10)+'" r="3.5" fill="'+(m[k]===1?'#0f7a58':m[k]===0?'#9a3f20':'none')+'" stroke="#475569"/>'}).join('')+'</svg><p><small>'+t('Kék oszlop: aznap teljesített lecke. Alatta pont: napi kihívás (zöld helyes, vörös hibás, üres kimaradt).','Blue bar: lessons completed that day. Dot below: daily challenge (green correct, red wrong, empty missed).')+'</small></p>'}
