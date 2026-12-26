@@ -3,6 +3,10 @@
 A héttémás korábbi kiadáshoz képest nyolc új téma, 24 párbeszéd, nyolc laborfeladat, négy témastílus, vizsga és helyi állapotmentés került be. Javítva a leckeazonosító és a gomb HTML-id ütközése.
 
 
+## Mért audit és apró javítások (mentis-core-51)
+
+Mérés (Chromium, 375×812 és 1280×800, 33 nézet, két nyelv): 0 konzolhiba, 0 sikertelen kérés, 0 névtelen vezérlő, 0 duplikált azonosító, a billentyűs fókusz minden elemen látszik; kontraszt, 12 px alatti betű és vízszintes túlcsordulás: 0. Javítva telefonon: a csempék 15 px-es szövege 16 px lett, a menü és a fejléc gombjai között 2–6 px helyett 8 px a távolság, a fejléc kattintható neve 44 px magas érintési területet kapott. A validátor új szabálya hibát jelez, ha egy kvízkérdés más bizonyítékszintet nevez meg, mint a lecke szintje. Nem változott: az egymás alatti, teljes szélességű sorok (lenyíló címsorok, csempék) között 8 px-nél kisebb a távolság; ezek mind legalább 44 px magasak.
+
 ## Kognitív interjú a teljes szöveggel ellenőrizve (mentis-core-50)
 
 A Memon és mtsai. (2010) cikk elfogadott kéziratát (Royal Holloway adattár) elolvastam: az A szint a metaelemzés alapján indokolt. A lecke megkapta a hatásnagyságokat (d = 1,20 / 0,24 / 0,08) és a hiányzó korlátokat (laboratóriumi vizsgálatok, kevés hivatásos kérdező, megrázó események hiánya, késleltetés).

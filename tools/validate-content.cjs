@@ -83,4 +83,6 @@ for(const m of ctx.modules){if(!/^[a-z0-9-]{1,48}$/.test(m.k)||mk.has(m.k))error
   if(!N[x]||N[x].end!=='good')errors.push(id+': following the best options must reach a good end (reached '+x+')')}
  console.log(sc.SCN.length+' scenarios')}
 console.log(ctx.modules.length+' modules · '+lessonCount+' lessons')
+// A kvízkérdésben megnevezett bizonyítékszint egyezzen a lecke szintjével (pl. „Miért B szintű a lecke?” egy C szintű leckénél hiba).
+for(const m of ctx.modules)for(const l of m.lessons)for(const [L,re] of [['hu',/\b([A-E])[ -]szint/g],['en',/\blevel ([A-E])\b/g]])for(const q of l[L].quiz||[])for(const r of q.q.matchAll(re))if(r[1]!==l.l)errors.push(l.k+'.'+L+': quiz names level '+r[1]+' but the lesson is level '+l.l)
 errors.forEach(e=>console.log('  ✗ '+e));warn.forEach(w=>console.log('  ! '+w));console.log(errors.length+' errors, '+warn.length+' warnings');if(errors.length)process.exitCode=1

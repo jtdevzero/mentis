@@ -85,3 +85,8 @@ textarea{width:100%;min-height:90px;font:inherit}table{border-collapse:collapse}
 main li>a[target=_blank]:only-child,main>a[target=_blank],main p>a[target=_blank]:first-child{display:inline-block;padding:12px 0}
 .lfig.narrow svg{min-width:0;max-width:340px}
 .lfig.narrow:after{display:none}
+/* telefon: törzsszöveg legalább 16 px, a menü és a fejléc gombjai között legalább 8 px (mért küszöbök) */
+@media(max-width:1049px){nav,nav .sub,header{gap:8px}}
+@media(max-width:680px){.tile p,.kb .tile p{font-size:16px}}
+/* a fejléc kattintható neve: 44 px magas érintési terület, az elrendezés változása nélkül */
+header strong{padding-block:4px}
